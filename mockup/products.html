@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("gegaz-theme");
+        if (t !== "light" && t !== "dark") t = "light";
+        document.documentElement.setAttribute("data-theme", t);
+        var m = document.querySelector('meta[name="color-scheme"]');
+        if (m) m.content = t;
+      } catch (e) {}
+    })();
+  </script>
+  <title>Produk &amp; Spesifikasi Gokart | GEGAZ Karting</title>
+  <meta name="description" content="Cadet Honda 4-tak 160 cc, Rental Dewasa 200/270 cc (135 kg), dan Racing Custom. Sasis OD 32 mm, guard bemper HDPE, rem hidrolik, axle 30 mm, ban Deli Tire, garansi rangka 1 tahun.">
+  <link rel="icon" type="image/webp" href="../site/public/images/logo/GEGAZ_KART_Logo_dark.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./gegaz-theme.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skip">Langsung ke konten utama</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="./home-v4.html" aria-label="GEGAZ Karting">
+        <img class="brand-logo logo-light" src="../site/public/images/logo/GEGAZ_KART_Logo_transparent.webp" alt="GEGAZ Karting" width="1200" height="520" loading="eager" decoding="async">
+        <img class="brand-logo logo-dark" src="../site/public/images/logo/GEGAZ_KART_Logo_dark.webp" alt="GEGAZ Karting" width="1200" height="520" loading="eager" decoding="async">
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navigasi utama" data-i18n-aria="navLabel">
+        <div class="nav-item">
+          <button type="button" class="nav-drop-btn" id="produk-trigger" data-active="true" popovertarget="produk-menu" aria-expanded="false" aria-controls="produk-menu">
+            <span data-i18n="navProducts">Produk</span>
+            <svg class="nav-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke-linecap="square" stroke-linejoin="miter"/></svg>
+          </button>
+          <div class="nav-dropdown" id="produk-menu" popover="auto">
+            <a class="drop-link" href="#produk-dewasa"><span data-i18n="dropAdult">Rental Dewasa</span><span class="drop-meta tabular">200 / 270 cc</span></a>
+            <a class="drop-link" href="#produk-cadet"><span data-i18n="dropCadet">Cadet Anak</span><span class="drop-meta tabular">160 cc</span></a>
+            <a class="drop-link" href="#produk-racing"><span data-i18n="dropRacing">Racing &amp; Custom</span><span class="drop-meta">OD 32 mm</span></a>
+            <a class="drop-link drop-link--all" href="#spesifikasi"><span data-i18n="dropSpecs">Tabel Spesifikasi</span><span aria-hidden="true">-&gt;</span></a>
+          </div>
+        </div>
+        <div class="nav-item"><a class="nav-link" href="./business-package.html" data-i18n="navBusiness">Paket Bisnis</a></div>
+        <div class="nav-item"><a class="nav-link" href="./contact.html" data-i18n="navContact">Kontak</a></div>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Pilih bahasa" data-i18n-aria="langLabel">
+          <button type="button" class="lang-btn" data-lang="id" aria-pressed="true">ID</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Aktifkan tema gelap">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+        <div class="social-row">
+          <a class="social-btn" href="https://www.instagram.com/gegazkarting/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @gegazkarting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a class="social-btn" href="https://www.youtube.com/@gegazkarting2753" target="_blank" rel="noopener noreferrer" aria-label="YouTube @gegazkarting2753"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="3"/><polygon points="10,9 15.5,12 10,15" fill="currentColor" stroke="none"/></svg></a>
+          <a class="social-btn" href="./contact.html" aria-label="Facebook gegazmanufactura"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8a1 1 0 0 1 1-1z"/></svg></a>
+        </div>
+        <a class="btn-primary" data-wa="general" href="https://wa.me/6281511977397?text=Halo%20GEGAZ%20Karting%2C%20saya%20ingin%20menanyakan%20informasi%20unit%20dan%20penawaran%20harga." target="_blank" rel="noopener noreferrer" data-i18n="headerCta">Minta Penawaran</a>
+        <button type="button" class="mobile-menu-btn" id="menu-open" aria-expanded="false" aria-controls="mobile-drawer" data-i18n="menuOpen">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Menu navigasi" hidden>
+    <div class="drawer-head">
+      <img class="brand-logo logo-light" src="../site/public/images/logo/GEGAZ_KART_Logo_transparent.webp" alt="GEGAZ Karting" width="1200" height="520" loading="eager" decoding="async">
+      <img class="brand-logo logo-dark" src="../site/public/images/logo/GEGAZ_KART_Logo_dark.webp" alt="GEGAZ Karting" width="1200" height="520" loading="eager" decoding="async">
+      <button type="button" class="mobile-menu-btn" id="menu-close" style="display:inline-flex" data-i18n="menuClose">Tutup</button>
+    </div>
+    <nav class="drawer-nav" aria-label="Menu mobile">
+      <a class="drawer-link" href="./home-v4.html" data-i18n="footHome">Beranda</a>
+      <span class="drawer-group-label" data-i18n="navProducts">Produk</span>
+      <a class="drawer-link sub" href="#produk-dewasa" data-i18n="dropAdult">Rental Dewasa</a>
+      <a class="drawer-link sub" href="#produk-cadet" data-i18n="dropCadet">Cadet Anak</a>
+      <a class="drawer-link sub" href="#produk-racing" data-i18n="dropRacing">Racing &amp; Custom</a>
+      <a class="drawer-link" href="./business-package.html" data-i18n="navBusiness">Paket Bisnis</a>
+      <a class="drawer-link" href="./factory.html" data-i18n="navFactory">Pabrik &amp; Profil</a>
+      <a class="drawer-link" href="./contact.html" data-i18n="navContact">Kontak</a>
+    </nav>
+    <div class="drawer-foot">
+      <a class="btn-primary" data-wa="general" href="https://wa.me/6281511977397?text=Halo%20GEGAZ%20Karting%2C%20saya%20ingin%20menanyakan%20informasi%20unit%20dan%20penawaran%20harga." target="_blank" rel="noopener noreferrer" data-i18n="headerCta">Minta Penawaran</a>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <p class="breadcrumb"><a href="./home-v4.html" data-i18n="footHome">Beranda</a> <span>/</span> <span data-i18n="navProducts">Produk</span></p>
+        <div class="page-hero-grid">
+          <div>
+            <h1 class="page-h1" data-i18n="pHeroH1">Produk dan spesifikasi gokart</h1>
+            <p class="section-lead tabular" style="margin-top:14px" data-i18n="pHeroSub">Seluruh unit dirakit di workshop Cikarang dengan harga mulai dari Rp 35 juta. Kirim pesan WhatsApp ke +62 815 1197 7397 untuk daftar harga lengkap dan spec sheet resmi sesuai kategori unit.</p>
+          </div>
+          <div>
+            <p class="price-datum tabular" data-i18n="pPriceIndicator">Mulai dari Rp 35 juta</p>
+            <div class="page-hero-actions">
+              <a class="btn-primary" data-wa="unit" href="https://wa.me/6281511977397?text=Halo%20Pak%20Antok%2C%20saya%20tertarik%20membeli%20unit%20gokart%20GEGAZ." target="_blank" rel="noopener noreferrer" data-i18n="pCtaQuote">Minta Penawaran via WhatsApp</a>
+              <a class="btn-outline" data-wa="spec" href="https://wa.me/6281511977397?text=Halo%20Pak%20Antok%2C%20mohon%20kirimkan%20spec%20sheet%20resmi%20unit%20gokart%20GEGAZ." target="_blank" rel="noopener noreferrer" data-i18n="pCtaSpec">Minta Spec Sheet via WhatsApp</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5-Point Quick-Spec Telemetry Strip -->
+        <div class="tele-5" style="margin-top:32px" aria-label="Ringkasan 5 poin spesifikasi" data-i18n-aria="tele5Aria">
+          <div class="tele-5-cell">
+            <span class="tele-5-idx tabular">01</span>
+            <span class="tele-5-lbl" data-i18n="t5_1l">Kategori</span>
+            <span class="tele-5-val" data-i18n="t5_1v">Cadet (Anak), Rental Dewasa, Racing/Custom</span>
+          </div>
+          <div class="tele-5-cell">
+            <span class="tele-5-idx tabular">02</span>
+            <span class="tele-5-lbl" data-i18n="t5_2l">Mesin &amp; transmisi</span>
+            <span class="tele-5-val tabular" data-i18n="t5_2v">Honda 4-tak 160 / 200 / 270 cc, gearbox matic</span>
+          </div>
+          <div class="tele-5-cell">
+            <span class="tele-5-idx tabular">03</span>
+            <span class="tele-5-lbl" data-i18n="t5_3l">Sistem rem</span>
+            <span class="tele-5-val" data-i18n="t5_3v">Rem hidrolik</span>
+          </div>
+          <div class="tele-5-cell">
+            <span class="tele-5-idx tabular">04</span>
+            <span class="tele-5-lbl" data-i18n="t5_4l">Sasis &amp; proteksi</span>
+            <span class="tele-5-val tabular" data-i18n="t5_4v">Pipa OD 32 mm, guard bemper HDPE, garansi rangka 1 tahun</span>
+          </div>
+          <div class="tele-5-cell">
+            <span class="tele-5-idx tabular">05</span>
+            <span class="tele-5-lbl" data-i18n="t5_5l">Velg &amp; ban</span>
+            <span class="tele-5-val" data-i18n="t5_5v">Velg aluminium internal, ban Deli Tire</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Alternating Model Rows -->
+    <section class="section" id="katalog">
+      <div class="container">
+        <div class="split-stack">
+          <article class="split-row" id="produk-dewasa">
+            <div class="split-media">
+              <div class="split-media-grid">
+                <div class="photo-box"><img src="../site/public/images/factory/160-20230305_135200.webp" alt="Unit Rental Kart Dewasa GEGAZ bermesin Honda 4-tak dengan guard bemper HDPE" width="1200" height="675" loading="lazy" decoding="async"></div>
+                <div class="photo-box"><img src="../site/public/images/circuit/158-20230305_134826.webp" alt="Armada Rental Kart Dewasa GEGAZ pada arsip lintasan 2017 - 2018" width="1200" height="675" loading="lazy" decoding="async"></div>
+              </div>
+            </div>
+            <div class="split-copy">
+              <span class="pillar-idx tabular">01 / HONDA 200 CC - 270 CC</span>
+              <h2 class="section-h2" data-i18n="m1Title">Rental Kart Dewasa</h2>
+              <p class="tabular" data-i18n="m1Desc">Unit utama untuk lintasan rental harian maupun event korporat dengan proporsi standar gokart racing, guard bemper keliling bahan HDPE, dan berat terkonfirmasi 135 kg. Pilihan mesin Honda 4-tak 200 cc atau 270 cc, kopling gearbox matic, rem hidrolik, sasis OD 32 mm, poros belakang 30 mm, velg aluminium produksi GEGAZ, ban Deli Tire, dan garansi rangka 1 tahun. Harga mulai dari Rp 35 juta.</p>
+              <div>
+                <a class="btn-primary" data-wa="unit" href="https://wa.me/6281511977397?text=Halo%20Pak%20Antok%2C%20saya%20tertarik%20unit%20Rental%20Dewasa." target="_blank" rel="noopener noreferrer" data-i18n="m1Cta">Tanya Harga Unit Dewasa</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="split-row split-row--rev" id="produk-cadet">
+            <div class="split-media">
+              <div class="photo-box"><img src="../site/public/images/circuit/157-20230305_111224.webp" alt="Lini gokart rental GEGAZ ber-bumper HDPE siap operasional lintasan" width="1200" height="663" loading="lazy" decoding="async"></div>
+            </div>
+            <div class="split-copy">
+              <span class="pillar-idx tabular">02 / HONDA 160 CC</span>
+              <h2 class="section-h2" data-i18n="m2Title">Cadet Kart (Anak)</h2>
+              <p class="tabular" data-i18n="m2Desc">Model untuk pengemudi anak pada operasional sirkuit rental maupun latihan dasar. Dibekali mesin Honda 4-tak 160 cc, kopling gearbox matic, rem hidrolik, sasis pipa OD 32 mm berproporsi standar Cadet dengan guard bemper keliling bahan HDPE, serta garansi rangka 1 tahun. Harga mulai dari Rp 35 juta.</p>
+              <div>
+                <a class="btn-primary" data-wa="unit" href="https://wa.me/6281511977397?text=Halo%20Pak%20Antok%2C%20saya%20tertarik%20unit%20Cadet%20160%20cc." target="_blank" rel="noopener noreferrer" data-i18n="m2Cta">Tanya Harga Cadet 160 cc</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="split-row" id="produk-racing">
+            <div class="split-media">
+              <div class="split-media-grid">
+                <div class="photo-box photo-tame"><img src="../site/public/images/chassis-parts/3159-IMG_3754.webp" alt="Unit Racing dan Custom Kart GEGAZ bersasis biru" width="1200" height="800" loading="lazy" decoding="async"></div>
+                <div class="photo-box"><img src="../site/public/images/chassis-parts/3427-IMG_3229.webp" alt="Batch rangka sasis tubular GEGAZ siap rakit" width="1200" height="800" loading="lazy" decoding="async"></div>
+              </div>
+            </div>
+            <div class="split-copy">
+              <span class="pillar-idx tabular">03 / OD 32 MM / CUSTOM BUILD</span>
+              <h2 class="section-h2" data-i18n="m3Title">Racing &amp; Custom Kart</h2>
+              <p data-i18n="m3Desc">Rangka tubular OD 32 mm dirakit di atas jig las internal Cikarang mengikuti standar racing untuk kebutuhan balap, event merek, atau pesanan khusus pengelola sirkuit. Warna powdercoat, grafis, opsi bumper HDPE, dan detail teknis dibahas langsung saat pemesanan.</p>
+              <div>
+                <a class="btn-primary" data-wa="unit" href="https://wa.me/6281511977397?text=Halo%20Pak%20Antok%2C%20saya%20ingin%20diskusi%20unit%20Racing%20Custom." target="_blank" rel="noopener noreferrer" data-i18n="m3Cta">Diskusi Unit Custom</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 Named Hardware Tabs (WAI-ARIA) -->
+    <section class="section section-surface" id="hardware">
+      <div class="container">
+        <div class="section-head">
+          <div class="datum-rule">
+            <h2 class="section-h2" data-i18n="hwH2">Detail konstruksi dan komponen internal</h2>
+          </div>
+          <p class="section-lead" data-i18n="hwLead">Pilih komponen untuk melihat foto pengerjaan asli workshop Cikarang.</p>
+        </div>
+
+        <div class="hw-tablist" role="tablist" aria-label="Detail komponen gokart" data-i18n-aria="hwAria">
+          <button type="button" class="hw-tab" role="tab" id="tab-sasis" aria-selected="true" aria-controls="panel-sasis" tabindex="0" data-i18n="tab1">Sasis &amp; Las</button>
+          <button type="button" class="hw-tab" role="tab" id="tab-setir" aria-selected="false" aria-controls="panel-setir" tabindex="-1" data-i18n="tab2">Setir &amp; Pedal</button>
+          <button type="button" class="hw-tab" role="tab" id="tab-rem" aria-selected="false" aria-controls="panel-rem" tabindex="-1" data-i18n="tab3">Rem &amp; Axle</button>
+          <button type="button" class="hw-tab" role="tab" id="tab-velg" aria-selected="false" aria-controls="panel-velg" tabindex="-1" data-i18n="tab4">Produksi Velg</button>
+          <button type="button" class="hw-tab" role="tab" id="tab-mesin" aria-selected="false" aria-controls="panel-mesin" tabindex="-1" data-i18n="tab5">Mesin &amp; Penggerak</button>
+        </div>
+
+        <div class="hw-panel" role="tabpanel" id="panel-sasis" aria-labelledby="tab-sasis">
+          <div class="hw-panel-grid">
+            <div class="hw-photos">
+              <div class="photo-box"><img src="../site/public/images/factory/3362-IMG_2852.webp" alt="Sasis OD 32 mm di atas jig las internal" width="1200" height="800" loading="lazy" decoding="async"></div>
+              <div class="photo-box"><img src="../site/public/images/factory/3373-IMG_2864.webp" alt="Pengelasan rangka sasis OD 32 mm di Cikarang" style="object-position:center 20%" width="1200" height="800" loading="lazy" decoding="async"></div>
+            </div>
+            <div class="split-copy">
+              <h3 data-i18n="tab1">Sasis &amp; Las</h3>
+              <p class="tabular" data-i18n="tab1Copy">Sasis tubular pipa OD 32 mm dipotong dan dilas di atas jig internal di Cikarang, dilapisi powdercoat biru khas GEGAZ, dilengkapi guard bemper keliling bahan HDPE untuk unit rental, dan dilindungi garansi rangka 1 tahun.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hw-panel" role="tabpanel" id="panel-setir" aria-labelledby="tab-setir" hidden>
+          <div class="hw-panel-grid">
+            <div class="hw-photos">
+              <div class="photo-box"><img src="../site/public/images/chassis-parts/3431-IMG_3234.webp" alt="Setir gokart berembos GEGAZ" width="1200" height="800" loading="lazy" decoding="async"></div>
+              <div class="photo-box"><img src="../site/public/images/chassis-parts/2545-IMG_20161209_103857.webp" alt="Rangkaian pedal dan kemudi gokart GEGAZ" width="1200" height="900" loading="lazy" decoding="async"></div>
+            </div>
+            <div class="split-copy">
+              <h3 data-i18n="tab2">Setir &amp; Pedal</h3>
+              <p data-i18n="tab2Copy">Setir berembos GEGAZ dan rangkaian pedal dibuat agar mudah diservis atau diganti mekanik sirkuit saat perawatan berkala.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hw-panel" role="tabpanel" id="panel-rem" aria-labelledby="tab-rem" hidden>
+          <div class="hw-panel-grid">
+            <div class="hw-photos">
+              <div class="photo-box"><img src="../site/public/images/chassis-parts/3165-IMG_3760.webp" alt="Sistem rem hidrolik dan axle belakang 30 mm" width="1200" height="800" loading="lazy" decoding="async"></div>
+              <div class="photo-box"><img src="../site/public/images/chassis-parts/3630-IMG_3899.webp" alt="Komponen poros belakang 30 mm dan penggerak rantai" width="1200" height="800" loading="lazy" decoding="async"></div>
+            </div>
+            <div class="split-copy">
+              <h3 data-i18n="tab3">Rem &amp; Axle</h3>
+              <p class="tabular" data-i18n="tab3Copy">Unit memakai sistem rem hidrolik dan poros belakang (axle) 30 mm beserta penggerak rantai yang dirakit langsung di bengkel dengan pasokan komponen pengganti lokal.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hw-panel" role="tabpanel" id="panel-velg" aria-labelledby="tab-velg" hidden>
+          <div class="hw-panel-grid">
+            <div class="hw-photos">
+              <div class="photo-box"><img src="../site/public/images/chassis-parts/3139-IMG_3733.webp" alt="Velg aluminium tahap mentah" width="1200" height="800" loading="lazy" decoding="async"></div>
+              <div class="photo-box"><img src="../site/public/images/chassis-parts/3178-IMG_3915.webp" alt="Velg aluminium hasil coating hitam" width="1200" height="800" loading="lazy" decoding="async"></div>
+            </div>
+            <div class="split-copy">
+              <h3 data-i18n="tab4">Produksi Velg</h3>
+              <p data-i18n="tab4Copy">GEGAZ memproduksi velg aluminium secara internal dari tahap mentah hingga coating hitam dan pemeriksaan kualitas, lalu dipadukan ban Deli Tire.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hw-panel" role="tabpanel" id="panel-mesin" aria-labelledby="tab-mesin" hidden>
+          <div class="hw-panel-grid">
+            <div class="hw-photos">
+              <div class="photo-box photo-tame"><img src="../site/public/images/factory/3162-IMG_3757.webp" alt="Perakitan mesin Honda 4-tak oleh teknisi GEGAZ" width="1200" height="800" loading="lazy" decoding="async"></div>
+              <div class="photo-box"><img src="../site/public/images/chassis-parts/3169-IMG_3766.webp" alt="Detail dudukan mesin dan penggerak rantai" width="1200" height="800" loading="lazy" decoding="async"></div>
+            </div>
+            <div class="split-copy">
+              <h3 data-i18n="tab5">Mesin &amp; Penggerak</h3>
+              <p class="tabular" data-i18n="tab5Copy">Opsi mesin Honda 4-tak 160 cc (Cadet) serta 200 cc dan 270 cc (Dewasa) dengan kopling gearbox matic dirakit mekanik internal sebelum uji fungsi.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grouped Spec Table -->
+    <section class="section" id="spesifikasi">
+      <div class="container">
+        <div class="section-head">
+          <div class="datum-rule">
+            <h2 class="section-h2" data-i18n="specH2">Tabel spesifikasi teknis</h2>
+          </div>
+          <p class="section-lead" data-i18n="specNote">Baris berlabel Terkonfirmasi owner bersumber langsung dari pabrik Cikarang; dimensi berlabel Estimasi referensi mengacu standar racing CIK-FIA + guard bemper HDPE (ukuran aktual via WA).</p>
+        </div>
+
+        <div class="spec-group">
+          <div class="spec-group-title tabular" data-i18n="sg1">01 / Sasis, Proteksi &amp; Dimensi</div>
+          <table class="spec-table tabular">
+            <thead><tr><th data-i18n="thParam">Parameter</th><th data-i18n="thDetail">Detail Teknis</th><th data-i18n="thStatus">Status</th></tr></thead>
+            <tbody>
+              <tr><th data-i18n="sr1p">Pipa sasis</th><td data-i18n="sr1d">OD 32 mm (tubular, las jig internal, powdercoat biru)</td><td><span class="status-tag" data-i18n="stConf">Terkonfirmasi owner</span></td></tr>
+              <tr><th data-i18n="sr2p">Proteksi benturan</th><td data-i18n="sr2d">Guard bemper keliling bahan HDPE</td><td><span class="status-tag" data-i18n="stConf">Terkonfirmasi owner</span></td></tr>
+              <tr><th data-i18n="sr3p">Berat unit Dewasa</th><td>135 kg</td><td><span class="status-tag" data-i18n="stConf">Terkonfirmasi owner</span></td></tr>
+              <tr><th data-i18n="sr4p">Dimensi Dewasa (estimasi)</th><td data-i18n="sr4d">~1.910 x 1.330 x 670 mm (wheelbase standar racing ~1.045 mm)</td><td><span class="status-tag" data-i18n="stEst">Estimasi referensi (aktual via WA)</span></td></tr>
+              <tr><th data-i18n="sr5p">Dimensi &amp; berat Cadet (estimasi)</th><td data-i18n="sr5d">~1.850 x 1.270 x 590 mm (wheelbase Cadet 950 mm), berat ~124 kg</td><td><span class="status-tag" data-i18n="stEst">Estimasi referensi (aktual via WA)</span></td></tr>
+              <tr><th data-i18n="sr6p">Garansi rangka</th><td data-i18n="sr6d">1 tahun</td><td><span class="status-tag" data-i18n="stConf">Terkonfirmasi owner</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="spec-group">
+          <div class="spec-group-title tabular" data-i18n="sg2">02 / Mesin, Rem, Roda &amp; Purna Jual</div>
+          <table class="spec-table tabular">
+            <thead><tr><th data-i18n="thParam">Parameter</th><th data-i18n="thDetail">Detail Teknis</th><th data-i18n="thStatus">Status</th></tr></thead>
+            <tbody>
+              <tr><th data-i18n="sr7p">Mesin Cadet / Dewasa</th><td data-i18n="sr7d">Honda 4-tak 160 cc (Cadet) / 200 cc atau 270 cc (Dewasa), gearbox matic</td><td><span class="status-tag" data-i18n="stConf">Terkonfirmasi owner</span></td></tr>
+              <tr><th data-i18n="sr8p">Rem, axle, velg &amp; ban</th><td data-i18n="sr8d">Rem hidrolik, axle belakang 30 mm, velg aluminium internal coating hitam, ban Deli Tire</td><td><span class="status-tag" data-i18n="stConf">Terkonfirmasi owner</span></td></tr>
+              <tr><th data-i18n="sr9p">Harga awal &amp; kapasitas</th><td data-i18n="sr9d">Mulai dari Rp 35 juta | Kapasitas workshop 50 unit/bulan</td><td><span class="status-tag" data-i18n="stConf">Terkonfirmasi owner</span></td></tr>
+              <tr><th data-i18n="sr10p">Suku cadang &amp; pengiriman</th><td data-i18n="sr10d">Sparepart langsung dari Cikarang | Pengiriman peti kayu via truk nasional</td><td><span class="status-tag" data-i18n="stConf">Terkonfirmasi owner</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Product FAQs -->
+    <section class="section section-surface" id="faq-produk">
+      <div class="container">
+        <div class="section-head">
+          <div class="datum-rule">
+            <h2 class="section-h2" data-i18n="faqH2">Pertanyaan umum produk</h2>
+          </div>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary data-i18n="q1">Bagaimana cara mendapatkan harga lengkap dan spec sheet per model?</summary>
+            <div class="faq-body tabular" data-i18n="a1">Harga unit mulai dari Rp 35 juta. Kirim kategori unit (Cadet 160 cc, Dewasa 200 cc / 270 cc, atau Custom), jumlah armada, dan kota pengiriman ke WhatsApp +62 815 1197 7397 untuk mendapatkan penawaran dan spec sheet resmi beserta ukuran aktual produksi.</div>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="q2">Apa saja mesin, ban, rem, dan pelindung benturan yang dipakai?</summary>
+            <div class="faq-body tabular" data-i18n="a2">Unit Cadet menggunakan mesin Honda 4-tak 160 cc, sedangkan unit Dewasa tersedia dengan mesin Honda 4-tak 200 cc atau 270 cc. Seluruh lini memakai kopling gearbox matic, rem hidrolik, sasis pipa OD 32 mm, guard bemper keliling bahan HDPE, axle 30 mm, velg aluminium buatan GEGAZ, dan ban Deli Tire.</div>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="q3">Bagaimana ketentuan garansi rangka dan ketersediaan suku cadang?</summary>
+            <div class="faq-body tabular" data-i18n="a3">GEGAZ memberikan garansi rangka selama 1 tahun. Karena sasis, velg, dan perakitan dikerjakan di Cikarang, suku cadang pengganti maupun panel bumper dapat dipesan langsung ke workshop tanpa ketergantungan penuh pada impor. Detail cakupan klaim dikonfirmasi via WhatsApp.</div>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="q4">Apakah warna unit bisa dikustom dan berapa lama waktu produksi?</summary>
+            <div class="faq-body tabular" data-i18n="a4">Bisa, warna sasis, grafis event, dan konfigurasi guard bemper HDPE dibahas sebelum masuk produksi. Dengan kapasitas workshop 50 unit/bulan, estimasi jadwal pengerjaan dan minimum order kustom dikonfirmasi melalui WhatsApp +62 815 1197 7397.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing-cta">
+      <div class="container closing-inner">
+        <div class="closing-text datum-rule">
+          <h2 class="section-h2" data-i18n="ctaTitle">Butuh penawaran unit, armada event, atau diskusi lahan sirkuit?</h2>
+          <p class="section-lead tabular" data-i18n="ctaBody">Kirim kebutuhan jumlah armada, kota lokasi, atau pertanyaan suku cadang langsung ke Antok Suryanto melalui WhatsApp. Workshop buka Senin - Sabtu, 08.00 - 17.00 WIB (Minggu tutup).</p>
+        </div>
+        <div class="closing-actions">
+          <a class="btn-primary tabular" data-wa="unit" href="https://wa.me/6281511977397?text=Halo%20Pak%20Antok%2C%20saya%20tertarik%20membeli%20unit%20gokart%20GEGAZ." target="_blank" rel="noopener noreferrer">
+            <span data-i18n="ctaPrefix">Chat WhatsApp</span>
+            <span class="wa-num">+62 815 1197 7397</span>
+          </a>
+          <div class="inline-mail-row">
+            <span data-i18n="ctaOr">Atau email:</span>
+            <a class="inline-mail-link" href="mailto:icad.albanna@gegazgokart.com">icad.albanna@gegazgokart.com</a>
+            <a class="inline-mail-link" href="mailto:antok.suryanto@gmail.com">antok.suryanto@gmail.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <img class="footer-logo logo-light" src="../site/public/images/logo/GEGAZ_KART_Logo_transparent.webp" alt="GEGAZ Karting" width="1200" height="520" loading="eager" decoding="async">
+          <img class="footer-logo logo-dark" src="../site/public/images/logo/GEGAZ_KART_Logo_dark.webp" alt="GEGAZ Karting" width="1200" height="520" loading="eager" decoding="async">
+          <p class="footer-desc" data-i18n="footDesc">PT GEGAZ Gokart Manufactura (GEGAZ Karting). Manufaktur gokart, paket bisnis sirkuit rental, dan pengadaan armada event di Sertajaya, Cikarang, Kab. Bekasi, Jawa Barat.</p>
+        </div>
+        <div>
+          <h3 class="footer-heading" data-i18n="footNavHead">Navigasi</h3>
+          <ul class="footer-list">
+            <li><a class="footer-link" href="./home-v4.html" data-i18n="footHome">Beranda</a></li>
+            <li><a class="footer-link" href="./products.html" data-i18n="navProducts">Produk</a></li>
+            <li><a class="footer-link" href="./business-package.html" data-i18n="navBusiness">Paket Bisnis</a></li>
+            <li><a class="footer-link" href="./factory.html" data-i18n="navFactory">Pabrik &amp; Profil</a></li>
+            <li><a class="footer-link" href="./contact.html" data-i18n="navContact">Kontak</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading" data-i18n="footContactHead">Kontak Langsung</h3>
+          <ul class="footer-list">
+            <li><a class="footer-link tabular" data-wa="general" href="https://wa.me/6281511977397?text=Halo%20GEGAZ%20Karting." target="_blank" rel="noopener noreferrer">WhatsApp:&nbsp;<span class="wa-num">+62 815 1197 7397</span></a></li>
+            <li><a class="footer-link" href="mailto:icad.albanna@gegazgokart.com">icad.albanna@gegazgokart.com</a></li>
+            <li><a class="footer-link" href="mailto:antok.suryanto@gmail.com">antok.suryanto@gmail.com</a></li>
+            <li style="padding-block:6px" class="tabular" data-i18n="footHours">Senin - Sabtu, 08.00 - 17.00 WIB (Minggu tutup)</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading" data-i18n="footLocHead">Workshop &amp; Sosial</h3>
+          <ul class="footer-list">
+            <li style="padding-block:4px" data-i18n="footAddr">Sertajaya, Cikarang, Kab. Bekasi, Jawa Barat</li>
+            <li><a class="footer-link" href="https://maps.app.goo.gl/67yAuAZ6egbiyxzc6?g_st=ac" target="_blank" rel="noopener noreferrer" data-i18n="footMaps">Buka Pin Workshop di Google Maps</a></li>
+            <li><a class="footer-link" href="https://www.instagram.com/gegazkarting/" target="_blank" rel="noopener noreferrer">Instagram: @gegazkarting</a></li>
+            <li><a class="footer-link" href="https://www.youtube.com/@gegazkarting2753" target="_blank" rel="noopener noreferrer">YouTube: @gegazkarting2753</a></li>
+            <li style="padding-block:4px">Facebook: gegazmanufactura</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 PT GEGAZ Gokart Manufactura. Sertajaya, Cikarang, Bekasi.</span>
+        <span data-i18n="footNote">Workshop manufaktur aktif. Sirkuit publik lama sudah tidak beroperasi.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    window.GEGAZ_PAGE_COPY = {
+      id: {
+        title: "Produk & Spesifikasi Gokart | GEGAZ Karting",
+        desc: "Cadet Honda 4-tak 160 cc, Rental Dewasa 200/270 cc (135 kg), dan Racing Custom. Sasis OD 32 mm, guard bemper HDPE, rem hidrolik, axle 30 mm, ban Deli Tire, garansi rangka 1 tahun.",
+        dropSpecs: "Tabel Spesifikasi",
+        pHeroH1: "Produk dan spesifikasi gokart",
+        pHeroSub: "Seluruh unit dirakit di workshop Cikarang dengan harga mulai dari Rp 35 juta. Kirim pesan WhatsApp ke +62 815 1197 7397 untuk daftar harga lengkap dan spec sheet resmi sesuai kategori unit.",
+        pPriceIndicator: "Mulai dari Rp 35 juta",
+        pCtaQuote: "Minta Penawaran via WhatsApp",
+        pCtaSpec: "Minta Spec Sheet via WhatsApp",
+        tele5Aria: "Ringkasan 5 poin spesifikasi",
+        t5_1l: "Kategori", t5_1v: "Cadet (Anak), Rental Dewasa, Racing/Custom",
+        t5_2l: "Mesin & transmisi", t5_2v: "Honda 4-tak 160 / 200 / 270 cc, gearbox matic",
+        t5_3l: "Sistem rem", t5_3v: "Rem hidrolik",
+        t5_4l: "Sasis & proteksi", t5_4v: "Pipa OD 32 mm, guard bemper HDPE, garansi rangka 1 tahun",
+        t5_5l: "Velg & ban", t5_5v: "Velg aluminium internal, ban Deli Tire",
+        m1Title: "Rental Kart Dewasa",
+        m1Desc: "Unit utama untuk lintasan rental harian maupun event korporat dengan proporsi standar gokart racing, guard bemper keliling bahan HDPE, dan berat terkonfirmasi 135 kg. Pilihan mesin Honda 4-tak 200 cc atau 270 cc, kopling gearbox matic, rem hidrolik, sasis OD 32 mm, poros belakang 30 mm, velg aluminium produksi GEGAZ, ban Deli Tire, dan garansi rangka 1 tahun. Harga mulai dari Rp 35 juta.",
+        m1Cta: "Tanya Harga Unit Dewasa",
+        m2Title: "Cadet Kart (Anak)",
+        m2Desc: "Model untuk pengemudi anak pada operasional sirkuit rental maupun latihan dasar. Dibekali mesin Honda 4-tak 160 cc, kopling gearbox matic, rem hidrolik, sasis pipa OD 32 mm berproporsi standar Cadet dengan guard bemper keliling bahan HDPE, serta garansi rangka 1 tahun. Harga mulai dari Rp 35 juta.",
+        m2Cta: "Tanya Harga Cadet 160 cc",
+        m3Title: "Racing & Custom Kart",
+        m3Desc: "Rangka tubular OD 32 mm dirakit di atas jig las internal Cikarang mengikuti standar racing untuk kebutuhan balap, event merek, atau pesanan khusus pengelola sirkuit. Warna powdercoat, grafis, opsi bumper HDPE, dan detail teknis dibahas langsung saat pemesanan.",
+        m3Cta: "Diskusi Unit Custom",
+        hwH2: "Detail konstruksi dan komponen internal",
+        hwLead: "Pilih komponen untuk melihat foto pengerjaan asli workshop Cikarang.",
+        hwAria: "Detail komponen gokart",
+        tab1: "Sasis & Las", tab2: "Setir & Pedal", tab3: "Rem & Axle", tab4: "Produksi Velg", tab5: "Mesin & Penggerak",
+        tab1Copy: "Sasis tubular pipa OD 32 mm dipotong dan dilas di atas jig internal di Cikarang, dilapisi powdercoat biru khas GEGAZ, dilengkapi guard bemper keliling bahan HDPE untuk unit rental, dan dilindungi garansi rangka 1 tahun.",
+        tab2Copy: "Setir berembos GEGAZ dan rangkaian pedal dibuat agar mudah diservis atau diganti mekanik sirkuit saat perawatan berkala.",
+        tab3Copy: "Unit memakai sistem rem hidrolik dan poros belakang (axle) 30 mm beserta penggerak rantai yang dirakit langsung di bengkel dengan pasokan komponen pengganti lokal.",
+        tab4Copy: "GEGAZ memproduksi velg aluminium secara internal dari tahap mentah hingga coating hitam dan pemeriksaan kualitas, lalu dipadukan ban Deli Tire.",
+        tab5Copy: "Opsi mesin Honda 4-tak 160 cc (Cadet) serta 200 cc dan 270 cc (Dewasa) dengan kopling gearbox matic dirakit mekanik internal sebelum uji fungsi.",
+        specH2: "Tabel spesifikasi teknis",
+        specNote: "Baris berlabel Terkonfirmasi owner bersumber langsung dari pabrik Cikarang; dimensi berlabel Estimasi referensi mengacu standar racing CIK-FIA + guard bemper HDPE (ukuran aktual via WA).",
+        sg1: "01 / Sasis, Proteksi & Dimensi", sg2: "02 / Mesin, Rem, Roda & Purna Jual",
+        thParam: "Parameter", thDetail: "Detail Teknis", thStatus: "Status",
+        stConf: "Terkonfirmasi owner", stEst: "Estimasi referensi (aktual via WA)",
+        sr1p: "Pipa sasis", sr1d: "OD 32 mm (tubular, las jig internal, powdercoat biru)",
+        sr2p: "Proteksi benturan", sr2d: "Guard bemper keliling bahan HDPE",
+        sr3p: "Berat unit Dewasa",
+        sr4p: "Dimensi Dewasa (estimasi)", sr4d: "~1.910 x 1.330 x 670 mm (wheelbase standar racing ~1.045 mm)",
+        sr5p: "Dimensi & berat Cadet (estimasi)", sr5d: "~1.850 x 1.270 x 590 mm (wheelbase Cadet 950 mm), berat ~124 kg",
+        sr6p: "Garansi rangka", sr6d: "1 tahun",
+        sr7p: "Mesin Cadet / Dewasa", sr7d: "Honda 4-tak 160 cc (Cadet) / 200 cc atau 270 cc (Dewasa), gearbox matic",
+        sr8p: "Rem, axle, velg & ban", sr8d: "Rem hidrolik, axle belakang 30 mm, velg aluminium internal coating hitam, ban Deli Tire",
+        sr9p: "Harga awal & kapasitas", sr9d: "Mulai dari Rp 35 juta | Kapasitas workshop 50 unit/bulan",
+        sr10p: "Suku cadang & pengiriman", sr10d: "Sparepart langsung dari Cikarang | Pengiriman peti kayu via truk nasional",
+        faqH2: "Pertanyaan umum produk",
+        q1: "Bagaimana cara mendapatkan harga lengkap dan spec sheet per model?",
+        a1: "Harga unit mulai dari Rp 35 juta. Kirim kategori unit (Cadet 160 cc, Dewasa 200 cc / 270 cc, atau Custom), jumlah armada, dan kota pengiriman ke WhatsApp +62 815 1197 7397 untuk mendapatkan penawaran dan spec sheet resmi beserta ukuran aktual produksi.",
+        q2: "Apa saja mesin, ban, rem, dan pelindung benturan yang dipakai?",
+        a2: "Unit Cadet menggunakan mesin Honda 4-tak 160 cc, sedangkan unit Dewasa tersedia dengan mesin Honda 4-tak 200 cc atau 270 cc. Seluruh lini memakai kopling gearbox matic, rem hidrolik, sasis pipa OD 32 mm, guard bemper keliling bahan HDPE, axle 30 mm, velg aluminium buatan GEGAZ, dan ban Deli Tire.",
+        q3: "Bagaimana ketentuan garansi rangka dan ketersediaan suku cadang?",
+        a3: "GEGAZ memberikan garansi rangka selama 1 tahun. Karena sasis, velg, dan perakitan dikerjakan di Cikarang, suku cadang pengganti maupun panel bumper dapat dipesan langsung ke workshop tanpa ketergantungan penuh pada impor. Detail cakupan klaim dikonfirmasi via WhatsApp.",
+        q4: "Apakah warna unit bisa dikustom dan berapa lama waktu produksi?",
+        a4: "Bisa, warna sasis, grafis event, dan konfigurasi guard bemper HDPE dibahas sebelum masuk produksi. Dengan kapasitas workshop 50 unit/bulan, estimasi jadwal pengerjaan dan minimum order kustom dikonfirmasi melalui WhatsApp +62 815 1197 7397."
+      },
+      en: {
+        title: "Karts & Specifications | GEGAZ Karting",
+        desc: "Cadet Honda 4-stroke 160 cc, Adult Rental 200/270 cc (135 kg), and Racing/Custom karts. OD 32 mm frame, HDPE bumper guard, hydraulic brakes, 30 mm axle, Deli Tire, 1-year frame warranty.",
+        dropSpecs: "Specification Table",
+        pHeroH1: "Karts and technical specifications",
+        pHeroSub: "All units are assembled at our Cikarang workshop, starting from IDR 35M. Message +62 815 1197 7397 on WhatsApp for full pricing and the official spec sheet.",
+        pPriceIndicator: "Starting from IDR 35M",
+        pCtaQuote: "Request Quote on WhatsApp",
+        pCtaSpec: "Request Spec Sheet on WhatsApp",
+        tele5Aria: "5-point quick specification strip",
+        t5_1l: "Category", t5_1v: "Cadet (Junior), Adult Rental, Racing/Custom",
+        t5_2l: "Engine & drive", t5_2v: "Honda 4-stroke 160 / 200 / 270 cc, automatic gearbox",
+        t5_3l: "Brake system", t5_3v: "Hydraulic brake",
+        t5_4l: "Chassis & protection", t5_4v: "OD 32 mm tube, HDPE bumper guard, 1-year frame warranty",
+        t5_5l: "Wheels & tires", t5_5v: "In-house aluminum rims, Deli Tire",
+        m1Title: "Adult Rental Kart",
+        m1Desc: "Core daily rental and corporate event kart built on racing-standard proportions with wrap-around HDPE bumper protection and confirmed 135 kg weight. Available with Honda 4-stroke 200 cc or 270 cc engines, automatic gearbox, hydraulic brake, OD 32 mm frame, 30 mm rear axle, in-house aluminum rims, Deli Tire, and a 1-year frame warranty. Starting from IDR 35M.",
+        m1Cta: "Ask Adult Rental Quote",
+        m2Title: "Cadet Kart (Junior)",
+        m2Desc: "Built for junior drivers on rental tracks and entry training sessions. Powered by a Honda 4-stroke 160 cc engine with automatic gearbox clutch, hydraulic brake, OD 32 mm tubular chassis following Cadet racing proportions with wrap-around HDPE bumper guard, and a 1-year frame warranty. Starting from IDR 35M.",
+        m2Cta: "Ask Cadet 160 cc Quote",
+        m3Title: "Racing & Custom Kart",
+        m3Desc: "OD 32 mm tubular chassis welded on our Cikarang jig to racing standards for competition, brand events, or venue-specific builds. Powdercoat color, decals, HDPE bumper setup, and hardware specs are locked during order consultation.",
+        m3Cta: "Discuss Custom Build",
+        hwH2: "In-house construction and hardware details",
+        hwLead: "Select a subsystem to inspect real Cikarang workshop build photos.",
+        hwAria: "Kart hardware subsystems",
+        tab1: "Chassis & Welding", tab2: "Steering & Pedals", tab3: "Brakes & Axle", tab4: "Wheel Production", tab5: "Engine & Drivetrain",
+        tab1Copy: "OD 32 mm tubular frames are cut and welded on an internal jig in Cikarang, finished in GEGAZ blue powdercoat, fitted with wrap-around HDPE bumper guards on rental builds, and backed by a 1-year frame warranty.",
+        tab2Copy: "Embossed GEGAZ steering wheels and pedal assemblies built for straightforward servicing and quick swaps during track maintenance.",
+        tab3Copy: "Units run hydraulic brakes and a 30 mm rear axle with chain drive assembled in-house using locally stocked replacement parts.",
+        tab4Copy: "GEGAZ manufactures aluminum wheel rims in-house from raw casting through black coating and quality checks, fitted with Deli Tire rubber.",
+        tab5Copy: "Honda 4-stroke 160 cc (Cadet) and 200 cc / 270 cc (Adult) engines paired with automatic gearbox clutches are installed in-house before function checks.",
+        specH2: "Technical specification table",
+        specNote: "Owner-confirmed rows come directly from our Cikarang workshop; reference estimates follow CIK-FIA racing classes with HDPE bumper guards (exact production dimensions via WA).",
+        sg1: "01 / Chassis, Protection & Dimensions", sg2: "02 / Engine, Brakes, Wheels & Support",
+        thParam: "Parameter", thDetail: "Technical Detail", thStatus: "Status",
+        stConf: "Owner confirmed", stEst: "Reference estimate (exact via WA)",
+        sr1p: "Chassis tubing", sr1d: "OD 32 mm (tubular, in-house jig welded, blue powdercoat)",
+        sr2p: "Impact protection", sr2d: "Wrap-around HDPE bumper guard",
+        sr3p: "Adult unit weight",
+        sr4p: "Adult dimensions (est.)", sr4d: "~1,910 x 1,330 x 670 mm (~1,045 mm racing wheelbase)",
+        sr5p: "Cadet dimensions & weight (est.)", sr5d: "~1,850 x 1,270 x 590 mm (950 mm Cadet wheelbase), weight ~124 kg",
+        sr6p: "Frame warranty", sr6d: "1 year",
+        sr7p: "Cadet / Adult engines", sr7d: "Honda 4-stroke 160 cc (Cadet) / 200 cc or 270 cc (Adult), automatic gearbox",
+        sr8p: "Brakes, axle, rims & tires", sr8d: "Hydraulic brake, 30 mm rear axle, in-house black-coated aluminum rims, Deli Tire",
+        sr9p: "Starting price & capacity", sr9d: "Starting from IDR 35M | 50 units/month workshop capacity",
+        sr10p: "Spare parts & shipping", sr10d: "Direct spare parts from Cikarang | Wooden crate truck shipping nationwide",
+        faqH2: "Product FAQ",
+        q1: "How do I get a full quote and spec sheet per model?",
+        a1: "Unit pricing starts from IDR 35M. Send the kart category (Cadet 160 cc, Adult 200 cc / 270 cc, or Custom), fleet quantity, and delivery city to WhatsApp +62 815 1197 7397 for a complete quote and official production spec sheet.",
+        q2: "What engine, tires, brakes, and bumper guard are used?",
+        a2: "Cadet karts use a Honda 4-stroke 160 cc engine, while Adult karts offer Honda 4-stroke 200 cc or 270 cc options. All models use an automatic gearbox clutch, hydraulic brakes, an OD 32 mm tubular chassis, wrap-around HDPE bumper protection, a 30 mm rear axle, GEGAZ aluminum rims, and Deli Tire rubber.",
+        q3: "What are the frame warranty and spare parts terms?",
+        a3: "GEGAZ provides a 1-year frame warranty. Because chassis, rims, and assemblies are built in Cikarang, replacement parts and bumper components can be ordered directly from our workshop instead of waiting on full overseas imports. Full warranty terms are confirmed on WhatsApp.",
+        q4: "Can units be customized and what is the production lead time?",
+        a4: "Yes, frame color, event livery, and HDPE bumper guard setups are confirmed prior to production. With a 50 units/month workshop capacity, current lead time and custom order quantities are confirmed on WhatsApp +62 815 1197 7397."
+      }
+    };
+  </script>
+  <script src="./gegaz-shell.js"></script>
+</body>
+</html>

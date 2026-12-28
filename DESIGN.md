@@ -1,115 +1,117 @@
-# DESIGN.md: Sistem Desain Website `gegazgokart.com` (Fase 1 Final v1.2)
+# DESIGN.md: Sistem Desain Website `gegazgokart.com` (Fase 2/3 Dual-Theme v2.0)
 
-Status: **Fase 1 Final v1.2 (seluruh 14 item konfirmasi owner terjawab 28 Des 2026; siap ACC final & masuk Fase 2)**
-Acuan konten: `BRIEF-DESAIN-GEGAZ.md`, `FAKTA-GEGAZ.md`, `JAWABAN-LAMPIRAN-A`, & konfirmasi owner final (28 Des 2026) | Alur kerja: `STEP-BY-STEP.md` | Filter kualitas: `miqdadbadjuber/anti-slop` (mode `during`)
+Status: **Fase 2 Approved (`home-v4` `a23386b`) -> Dual-Theme Upgrade v2.0 (Light + Dark matching logo GEGAZ: Blue + Racing Pink + White) & Fase 3 Inner Pages**
+Acuan konten: `BRIEF-DESAIN-GEGAZ.md`, `FAKTA-GEGAZ.md`, `COPY-BILINGUAL.md` v1.2, & konfirmasi owner final (28 Des 2026) | Filter kualitas: `miqdadbadjuber/anti-slop` (mode `after`), `modern-web-guidance` `1.0.5`, `taste-skill` `2.6`
 
 ---
 
 ## 1. Design Read, Liveliness Dials, dan Motif Identitas
 
-- **Design Read:** `Reading this as: industrial B2B and motorsport manufacturer website for kart circuit investors, fleet buyers, and corporate event organizers in Indonesia, in a dark motorsport engineering editorial language, dial ENERGY 2 / RHYTHM 3 / MOTION 1.`
+- **Design Read:** `Reading this as: industrial B2B and motorsport manufacturer website for kart circuit investors, fleet buyers, and corporate event organizers in Indonesia, in a dual-theme (Light default + Dark toggle) motorsport engineering editorial language matching the GEGAZ logo identity (GEGAZ Blue/Cyan + Racing Pink + Crisp White), dial ENERGY 2 / RHYTHM 3 / MOTION 1.`
 - **Three Dials (`anti-slop` Part 3):**
-  - `ENERGY 2 (Balanced / Assertive Industrial)`: tegas melalui fotografi pabrik beresolusi tinggi, tipografi geometris `Chakra Petch`, dan kontras gelap-oranye tanpa efek neon atau animasi berlebihan.
-  - `RHYTHM 3 (Asymmetric, Mixed Compositions)`: setiap bagian halaman memakai komposisi yang berbeda (misal hero penuh layar, strip 3 kolom tipis, grid asimetris 7:5, split 6:6 berlawanan arah, strip horizontal 5 slot, daftar klien tipografi + sorotan kasus, dan panel CTA padat). Dua section berurutan tidak boleh memakai grid kartu seragam yang sama.
-  - `MOTION 1 (Tactile States & Instant Tab Switching)`: perubahan visual hanya pada `:hover`, `:active`, `:focus-visible`, buka-tutup drawer mobile, dan perpindahan tab hardware. Tidak ada parallax, scroll-jacking, fade-up massal, atau animasi loop tanpa henti.
+  - `ENERGY 2 (Balanced / Assertive Industrial)`: tegas melalui fotografi pabrik terkalibrasi (`contrast(1.06) saturate(0.84)` + vignette), tipografi geometris `Chakra Petch`, dan aksen Racing Pink khusus konversi tanpa neon glow maupun gradien pink-ke-ungu (`R-34`).
+  - `RHYTHM 3 (Asymmetric, Mixed Compositions)`: setiap bagian halaman memakai komposisi berbeda (masthead asimetris `v3` + strip telemetri `v2` + pilar borderless `v1` + filmstrip 4 frame + 3 kategori produk + banner turnkey + timing-sheet klien `3x2`).
+  - `MOTION 1 (Tactile States & Instant Switching)`: perubahan visual hanya pada `:hover`, `:active`, `:focus-visible`, Popover API dropdown `Produk`, toggle tema `Light/Dark`, toggle `ID/EN`, drawer mobile, dan tab hardware.
 - **Liveliness Levers:**
-  - **Satu titik fokus per layar:**
-    - `/` Home: foto workshop manufaktur native `1920x1280` (`hero/3373-IMG_2864.webp`; alternatif `hero/3362-IMG_2852.webp`, `hero/3164-IMG_3759.webp`, atau arsip lintasan `circuit/3353-IMG_7422.webp`) full-bleed + judul utama + 2 tombol aksi.
-    - `/products`: panel detail unit dengan *5-Point Quick-Spec Telemetry Strip* dan tab hardware bernama.
-    - `/business-package`: proposisi turnkey manufaktur lokal (`min. 10 unit`) + alur 4 langkah dan bukti pengiriman peti kayu.
-    - `/factory`: workshop Cikarang (`50 unit/bulan`) + arsip historis lintasan Wibawa Mukti & *Gegaz Fun Race* (`2017 - 2018`) + heritage sejak `1999`.
-    - `/contact`: tombol WhatsApp langsung ke `+62 815 1197 7397`, pin workshop Sertajaya, dan form inquiry redirect WhatsApp.
-  - **Whitespace sebagai struktur:** jarak antar section memakai skala lega (`64px` mobile hingga `112px` desktop), sedangkan elemen teknis dalam satu modul (label + nilai spek) dirapatkan dengan garis pemisah tipis `1px` `#1E2D45`, bukan tumpukan kotak berbingkai di dalam kotak (`R-12`).
-  - **Satu aksen utama terarah:** Oranye `#F97316` dikhususkan untuk CTA konversi utama (`Minta Penawaran`, `Chat WhatsApp`, `Konsultasi Bisnis`, `Kirim via WhatsApp`) dan penanda fokus konversi. Biru Muda `#38BDF8` dikhususkan untuk aksen teknis (indikator tab aktif, angka telemetri aktif, garis datum, dan `:focus-visible`).
-  - **Identity motif:** *Chassis-Jig Datum Rule & Tabular Index* yaitu garis tipis `#1E2D45` dengan potongan aksen `#38BDF8` setebal `2px` pada sisi atas/bawah elemen aktif serta angka indeks dan spesifikasi berformat `tabular-nums` (`01`, `02`, `03`, `04`, `Rp 35 juta`), terinspirasi jig las sasis GEGAZ (`#3362`) dan papan pencatat waktu lintasan.
+  - **Satu titik fokus per layar** di seluruh 5 halaman (`/`, `/products`, `/business-package`, `/factory`, `/contact`).
+  - **Industrial Dark Bands:** Hero sparks (`3375`) dan Factory Proof welding band (`3373` `16:9` `center 20%`) tetap berdiri di atas permukaan gelap `#0B0F17` bahkan pada Light Mode agar fotografi percikan api dan pengelasan tetap dramatis dan kontras.
+  - **Aksen terarah (`R-34`):** **Racing Pink** (`#D9166F` Light / `#F43F8E` Dark) dikhususkan secara ketat untuk CTA konversi utama (`Minta Penawaran`, `Chat WhatsApp`, `Konsultasi Paket`, `Kirim via WhatsApp`) dan indikator state aktif; **GEGAZ Blue / Logo Cyan** (`#0A3D8F` / `#0369A1` / `#0284C7` Light; `#00B4F0` Dark) untuk garis datum, angka telemetri, tautan teknis, dan `:focus-visible`. Nol neon glow, nol gradien pink-ungu.
+  - **Identity motif:** *Chassis-Jig Datum Rule & Tabular Index* (`1px` hairline + `48px × 2px` datum bar + `tabular-nums`).
 
 ---
 
-## 2. Palet Warna Dark Motorsport & Verifikasi Kontras WCAG AA
+## 2. Palet Dual-Theme (Light + Dark) & Verifikasi Kontras WCAG AA
 
-Tema gelap berlaku **konsisten di seluruh 5 halaman** (`/`, `/products`, `/business-package`, `/factory`, `/contact`). Tidak ada halaman putih polos (menghindari pola belang gelap/terang seperti referensi lama CRG) dan tidak ada toggle light mode di v1.
+Tema mendukung **`[data-theme="light"]` (default)** dan **`[data-theme="dark"]`** melalui CSS custom properties, toggle kompak `>= 44×44px` di sebelah `ID | EN` (`localStorage` key `gegaz-theme`, FOUC-prevent inline script + `<meta name="color-scheme" content="light dark">`).
+- **Auto-swap logo transparan (tanpa plat putih):**
+  - Light mode: `site/public/images/logo/GEGAZ_KART_Logo_transparent.webp` (`1200×520` RGBA transparan, artwork identik `GEGAZ_KART_Logo_Master.webp` tanpa kotak putih di kanvas `#F7F9FC`, ukuran identik agar `CLS = 0`).
+  - Dark mode: `site/public/images/logo/GEGAZ_KART_Logo_dark.webp` (`1200×520` RGBA transparan dengan stroke putih).
 
-### 2.1 CSS Custom Properties (`:root`)
+### 2.1 CSS Custom Properties (`[data-theme="light"]` & `[data-theme="dark"]`)
 
 ```css
-:root {
-  /* Kanvas & Permukaan Struktural (Dark Carbon + GEGAZ Chassis Navy) */
-  --bg-canvas: #0B0F17;          /* Obsidian Carbon: kanvas utama semua halaman */
-  --bg-surface: #121824;         /* Pit Asphalt: permukaan tabel, card, drawer */
-  --bg-elevated: #172030;        /* Machined Steel: hover row, input fill, panel tab aktif */
-  --bg-navy: #0F2747;            /* GEGAZ Chassis Navy: band struktural, telemetry strip, bukti pabrik */
-  --bg-navy-hi: #13345E;         /* GEGAZ Powdercoat Navy: highlight struktural terpilih */
-  --header-scrolled: rgba(11, 15, 23, 0.92);
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --bg-canvas: #F7F9FC;          /* Crisp Off-White: kanvas utama Light Mode */
+  --bg-surface: #FFFFFF;         /* Pure White: header, kartu, tabel, footer */
+  --bg-elevated: #EDF2F8;        /* Cool Ice Slate: surface panel sekunder, input fill */
+  --bg-dark-band: #0B0F17;       /* Always-dark industrial band (Hero sparks & Factory welding) */
+  --bg-dark-surface: #111827;    /* Surface kartu di dalam dark band */
+  --bg-navy: #0A3D8F;            /* GEGAZ Brand Blue structural banner */
+  --header-bg: rgba(255, 255, 255, 0.94);
 
-  /* Teks */
-  --text-primary: #F3F6FA;       /* Judul, teks utama, angka utama */
-  --text-secondary: #A8B3C5;     /* Paragraf pendukung, caption, label sekunder */
-  --text-muted: #8896AB;         /* Metadata teknis (dilarang di atas --bg-navy-hi) */
+  --text-primary: #0B0F17;       /* 18.18:1 di canvas, 19.18:1 di surface */
+  --text-secondary: #475569;     /* 7.18:1 di canvas, 7.58:1 di surface */
+  --text-muted: #526075;         /* 5.67:1 di elevated, 6.08:1 di canvas (selalu >= 4.5:1) */
 
-  /* Aksen Teknis (Biru Muda) */
-  --accent-tech: #38BDF8;        /* Garis datum aktif, tab aktif, focus ring, angka telemetri */
-  --accent-tech-hover: #5CC8FA;  /* Hover tautan teknis */
+  --brand-blue: #0A3D8F;         /* 9.59:1 di canvas, 10.11:1 di surface */
+  --accent-tech: #0369A1;        /* Teks tautan & angka telemetri Light (5.63:1 canvas / 5.93:1 surface) */
+  --accent-tech-hover: #0A3D8F;
+  --accent-datum: #0284C7;       /* Garis datum non-teks 2px (>= 3.88:1 UI) */
 
-  /* CTA Utama (Oranye Balap - wajib teks gelap #0B0F17!) */
-  --cta-bg: #F97316;
-  --cta-bg-hover: #FB923C;
-  --cta-bg-active: #EA580C;
-  --cta-text: #0B0F17;           /* WAJIB gelap; teks putih di #F97316 GAGAL WCAG AA (2.80:1) */
+  --cta-bg: #D9166F;             /* Racing Pink CTA utama Light */
+  --cta-bg-hover: #BE1260;
+  --cta-bg-active: #9D0E4F;
+  --cta-text: #FFFFFF;           /* 4.89:1 di #D9166F, 6.10:1 di #BE1260 (WCAG AA PASS) */
 
-  /* Border & Kontrol Non-Teks */
-  --border-subtle: #1E2D45;      /* Garis pemisah struktural/hairline dekoratif */
-  --border-control: #6B7F9E;     /* Batas input, select, tombol sekunder, tab inaktif (>= 3.0:1) */
+  --border-subtle: #DCE3EE;      /* Hairline dekoratif/struktural */
+  --border-control: #64748B;     /* Batas kontrol non-teks (4.51:1 canvas, 4.76:1 surface, 4.23:1 elevated) */
+  --status-ok: #047857;
+  --status-err: #B91C1C;
+}
 
-  /* Status Semantik (selalu dipasangkan dengan ikon + teks, tidak pernah warna saja) */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-canvas: #090D14;          /* Dark Carbon: kanvas utama Dark Mode */
+  --bg-surface: #111827;         /* Carbon Slate: permukaan tabel, kartu, drawer */
+  --bg-elevated: #1A2333;        /* Machined Carbon: hover row, input fill, panel tab aktif */
+  --bg-dark-band: #0B0F17;       /* Industrial dark band */
+  --bg-dark-surface: #111827;
+  --bg-navy: #0F2747;            /* GEGAZ Chassis Navy structural banner */
+  --header-bg: rgba(9, 13, 20, 0.94);
+
+  --text-primary: #F8FAFC;       /* 18.60:1 di canvas, 16.96:1 di surface */
+  --text-secondary: #CBD5E1;     /* 13.11:1 di canvas, 11.95:1 di surface */
+  --text-muted: #94A3B8;         /* 7.59:1 di canvas, 6.92:1 di surface, 6.15:1 di elevated */
+
+  --brand-blue: #00B4F0;         /* Logo Cyan/Blue: 8.14:1 di canvas, 7.42:1 di surface */
+  --accent-tech: #00B4F0;        /* Garis datum, tab aktif, focus ring, angka telemetri */
+  --accent-tech-hover: #38CCF8;
+  --accent-datum: #00B4F0;
+
+  --cta-bg: #F43F8E;             /* Racing Pink CTA utama Dark (wajib teks gelap #090D14!) */
+  --cta-bg-hover: #FB6AA8;
+  --cta-bg-active: #E11D74;
+  --cta-text: #090D14;           /* 5.51:1 di #F43F8E, 7.16:1 di #FB6AA8 (WCAG AA PASS) */
+
+  --border-subtle: #1F2A3C;      /* Hairline struktural */
+  --border-control: #64748B;     /* Batas kontrol non-teks (4.09:1 canvas, 3.73:1 surface, 3.31:1 elevated) */
   --status-ok: #6EE7B7;
-  --status-warn: #FCD34D;
   --status-err: #FCA5A5;
-
-  /* Scrim Foto Hero (menjaga kontras teks >= 7:1 di atas percikan las / langit terang) */
-  --scrim-hero-desktop: linear-gradient(90deg, rgba(11, 15, 23, 0.92) 0%, rgba(11, 15, 23, 0.78) 52%, rgba(11, 15, 23, 0.32) 100%);
-  --scrim-hero-mobile: linear-gradient(180deg, rgba(11, 15, 23, 0.55) 0%, rgba(11, 15, 23, 0.88) 48%, rgba(11, 15, 23, 0.96) 100%);
 }
 ```
 
-### 2.2 Matriks Kontras WCAG Terhitung (`sRGB relative luminance`)
+### 2.2 Matriks Kontras WCAG AA Terverifikasi (`antislop-human/contrast-check.py`)
 
-Seluruh rasio di bawah telah dihitung langsung dari rumus kontras WCAG 2.2 (`(L1 + 0.05) / (L2 + 0.05)`):
+| Mode | Pasangan Warna (Foreground di atas Background) | Rasio | Standar | Status |
+| :--- | :--- | ---: | ---: | :--- |
+| **Light** | `#0B0F17` di `#F7F9FC` / `#FFFFFF` | `18.18:1` / `19.18:1` | `4.5:1` | PASS (AAA) |
+| **Light** | `#475569` di `#F7F9FC` / `#FFFFFF` | `7.18:1` / `7.58:1` | `4.5:1` | PASS (AAA) |
+| **Light** | `#526075` di `#EDF2F8` (elevated) / `#F7F9FC` | `5.67:1` / `6.08:1` | `4.5:1` | PASS (AA) |
+| **Light** | `#0A3D8F` (Brand Blue) di `#F7F9FC` / `#FFFFFF` | `9.59:1` / `10.11:1` | `4.5:1` | PASS (AAA) |
+| **Light** | `#0369A1` (Tech text) di `#F7F9FC` / `#FFFFFF` | `5.63:1` / `5.93:1` | `4.5:1` | PASS (AA) |
+| **Light** | `#0284C7` (Datum bar non-teks) di `#F7F9FC` / `#FFFFFF` | `3.88:1` / `4.10:1` | `3.0:1` | PASS (UI 1.4.11) |
+| **Light** | **`#FFFFFF` di `#D9166F` (CTA Pink) / `#BE1260` (Hover)** | **`4.89:1` / `6.10:1`** | **`4.5:1`** | **PASS (AA)** |
+| **Light** | `#64748B` (Control border) di `#F7F9FC` / `#FFFFFF` / `#EDF2F8` | `4.51` / `4.76` / `4.23:1` | `3.0:1` | PASS (UI 1.4.11) |
+| **Dark** | `#F8FAFC` di `#090D14` / `#111827` / `#1A2333` | `18.60` / `16.96` / `15.07:1` | `4.5:1` | PASS (AAA) |
+| **Dark** | `#CBD5E1` di `#090D14` / `#111827` / `#1A2333` | `13.11` / `11.95` / `10.62:1` | `4.5:1` | PASS (AAA) |
+| **Dark** | `#94A3B8` di `#090D14` / `#111827` / `#1A2333` | `7.59` / `6.92` / `6.15:1` | `4.5:1` | PASS (AA) |
+| **Dark** | `#00B4F0` (Logo Cyan) di `#090D14` / `#111827` / `#1A2333` / `#0B0F17` | `8.14` / `7.42` / `6.60` / `8.02:1` | `4.5:1` | PASS (AA/AAA) |
+| **Dark** | **`#090D14` di `#F43F8E` (CTA Pink) / `#FB6AA8` (Hover)** | **`5.51:1` / `7.16:1`** | **`4.5:1`** | **PASS (AA/AAA)** |
+| **Dark** | `#64748B` (Control border) di `#090D14` / `#111827` / `#1A2333` | `4.09` / `3.73` / `3.31:1` | `3.0:1` | PASS (UI 1.4.11) |
 
-| Pasangan Warna (Foreground di atas Background) | Rasio | Standar Minimum | Status | Aturan Pemakaian |
-| :--- | ---: | ---: | :--- | :--- |
-| `#F3F6FA` di `#0B0F17` (Canvas) | `17.69:1` | `4.5:1` | PASS (AAA) | Heading & teks isi utama |
-| `#F3F6FA` di `#121824` (Surface) | `16.39:1` | `4.5:1` | PASS (AAA) | Judul kartu, nilai tabel |
-| `#F3F6FA` di `#172030` (Elevated) | `15.07:1` | `4.5:1` | PASS (AAA) | Teks input, panel tab aktif |
-| `#F3F6FA` di `#0F2747` (Navy) | `13.82:1` | `4.5:1` | PASS (AAA) | Teks di band pabrik & telemetry strip |
-| `#F3F6FA` di `#13345E` (Navy Hi) | `11.53:1` | `4.5:1` | PASS (AAA) | Teks di sorotan struktural |
-| `#A8B3C5` di `#0B0F17` (Canvas) | `9.06:1` | `4.5:1` | PASS (AAA) | Paragraf sekunder |
-| `#A8B3C5` di `#121824` (Surface) | `8.39:1` | `4.5:1` | PASS (AAA) | Deskripsi kartu & caption |
-| `#A8B3C5` di `#172030` (Elevated) | `7.71:1` | `4.5:1` | PASS (AAA) | Label form, placeholder terbaca |
-| `#A8B3C5` di `#0F2747` (Navy) | `7.08:1` | `4.5:1` | PASS (AAA) | Subjudul band navy |
-| `#A8B3C5` di `#13345E` (Navy Hi) | `5.90:1` | `4.5:1` | PASS (AA) | Teks sekunder di `#13345E` |
-| `#8896AB` di `#0B0F17` (Canvas) | `6.39:1` | `4.5:1` | PASS (AA) | Metadata footer, ID aset |
-| `#8896AB` di `#121824` (Surface) | `5.92:1` | `4.5:1` | PASS (AA) | Header kolom tabel kecil |
-| `#8896AB` di `#0F2747` (Navy) | `4.99:1` | `4.5:1` | PASS (AA) | Label telemetry strip (batas bawah aman) |
-| `#8896AB` di `#13345E` (Navy Hi) | `4.16:1` | `4.5:1` | **FAIL (hindari)** | Gunakan `#A8B3C5` (`5.90:1`) di `#13345E` |
-| `#38BDF8` di `#0B0F17` (Canvas) | `8.95:1` | `4.5:1` | PASS (AAA) | Tautan teknis, fokus ring |
-| `#38BDF8` di `#121824` (Surface) | `8.29:1` | `4.5:1` | PASS (AAA) | Label teknis aktif |
-| `#38BDF8` di `#0F2747` (Navy) | `6.99:1` | `4.5:1` | PASS (AA) | Nilai telemetri sorotan |
-| `#38BDF8` di `#13345E` (Navy Hi) | `5.83:1` | `4.5:1` | PASS (AA) | Tab aktif teks/garis |
-| `#5CC8FA` di `#13345E` (Navy Hi) | `6.60:1` | `4.5:1` | PASS (AA) | Hover tautan teknis di `#13345E` |
-| **`#0B0F17` di `#F97316` (CTA Default)** | **`6.84:1`** | **`4.5:1`** | **PASS (AA)** | **Teks tombol CTA utama (wajib tebal 700)** |
-| **`#0B0F17` di `#FB923C` (CTA Hover)** | **`8.47:1`** | **`4.5:1`** | **PASS (AAA)** | **Teks tombol CTA saat hover** |
-| **`#0B0F17` di `#EA580C` (CTA Active)** | **`5.39:1`** | **`4.5:1`** | **PASS (AA)** | **Teks tombol CTA saat ditekan** |
-| `#FFFFFF` di `#F97316` | `2.80:1` | `4.5:1` | **DILARANG** | Gagal WCAG AA teks normal & besar |
-| `#FFFFFF` di `#FF6B1A` | `2.85:1` | `4.5:1` | **DILARANG** | Gagal WCAG AA teks normal & besar |
-| `#F97316` permukaan vs `#0B0F17` / `#0F2747` | `6.84:1` / `5.35:1` | `3.0:1` | PASS (UI 1.4.11) | Batas tombol CTA terhadap kanvas |
-| `#6B7F9E` border kontrol di `#0B0F17` | `4.71:1` | `3.0:1` | PASS (UI 1.4.11) | Border input, tombol sekunder, tab |
-| `#6B7F9E` border kontrol di `#121824` | `4.36:1` | `3.0:1` | PASS (UI 1.4.11) | Border input di atas surface |
-| `#6B7F9E` border kontrol di `#172030` | `4.01:1` | `3.0:1` | PASS (UI 1.4.11) | Border kontrol di elevated |
-| `#6B7F9E` border kontrol di `#0F2747` | `3.68:1` | `3.0:1` | PASS (UI 1.4.11) | Border kontrol di navy |
-| `#6B7F9E` border kontrol di `#13345E` | `3.07:1` | `3.0:1` | PASS (UI 1.4.11) | Batas minimum kontrol di navy hi |
-| `#6EE7B7` / `#FCD34D` / `#FCA5A5` di `#121824` | `11.66` / `12.32` / `9.36:1` | `4.5:1` | PASS (AAA) | Teks status sukses, peringatan, error |
-
-Catatan warna terlarang: `#1E2D45` hanya boleh dipakai untuk garis pemisah struktural/dekoratif, **tidak boleh** dipakai sebagai satu-satunya batas input form, tombol sekunder, atau tab interaktif.
+Catatan: pada `#0B0F17` dark industrial band (Hero sparks & Factory Proof) maupun banner `#0A3D8F` / `#0F2747` navy, teks selalu memakai pasangan tinggi `#F8FAFC` / `#CBD5E1` / `#00B4F0` (`>= 7.0:1`).
 
 ---
 
