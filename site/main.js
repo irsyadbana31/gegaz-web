@@ -1,4 +1,3 @@
-import { startMotion } from "./motion.js";
 import { setupReel } from "./reel.js";
 
 if (!("popover" in HTMLElement.prototype)) import("@oddbird/popover-polyfill");
@@ -189,6 +188,7 @@ if (!("popover" in HTMLElement.prototype)) import("@oddbird/popover-polyfill");
       try { localStorage.setItem("gegaz-lang", currentLang); } catch {}
     }
     updateThemeButtonLabel();
+    document.dispatchEvent(new CustomEvent("gegaz:langchange", { detail: { lang: currentLang } }));
   }
 
   // Init theme toggle
@@ -259,18 +259,7 @@ if (!("popover" in HTMLElement.prototype)) import("@oddbird/popover-polyfill");
     }
   });
 
-  // Animate once on entry. Content remains visible if the observer never fires.
-  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.add("arrived");
-        observer.unobserve(entry.target);
-      }
-    });
-    document.querySelectorAll(".section-head, .split-row, .closing-inner, .pillars-grid, .turnkey-banner, .map-band")
-      .forEach(el => { if (el.getBoundingClientRect().top > innerHeight) observer.observe(el); });
-  }
+  // Section reveals, hero entrance, scroll rail, and count-ups run in motion.js via GSAP ScrollTrigger.
 
   // Init WAI-ARIA Hardware Tabs (if present)
   const tablist = document.querySelector('[role="tablist"]');
@@ -394,5 +383,7 @@ if (!("popover" in HTMLElement.prototype)) import("@oddbird/popover-polyfill");
   } catch {}
   applyLang(savedLang, false);
   setupReel();
-  startMotion();
+  requestAnimationFrame(() => {
+    import("./motion.js").then(({ startMotion }) => startMotion()).catch(() => {});
+  });
 })();

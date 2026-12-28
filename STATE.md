@@ -1,5 +1,9 @@
 # GEGAZ Karting | Handover and verification ledger
 
+**28 December 2026 · main · Kinetic Phase 1 of 3 (GSAP + ScrollTrigger + Lenis)**
+
+Built on `936025d` inside `site/`: installed `gsap@3.15.1` (`ScrollTrigger`) and `lenis@1.3.32` via `npm` and bundled locally by Vite (zero CDN; dynamically imported after first paint as `motion-*.js` so render-blocking `main-*.js` stays `15.09 kB` / `5.70 kB` gzip). Lenis smooth scroll is synced to `ScrollTrigger` via `gsap.ticker` and fully disabled under `prefers-reduced-motion: reduce`. Implements `h1` line-mask reveal (`80 ms` stagger, clean text-node restore), hero photo `1.05 -> 1` scale settle, `2 px` Racing Pink scroll progress rail (`scaleX`), one-shot tabular count-up (`35`/`50`/`32`/`15` with reserved `.count-slot` width), and `ScrollTrigger` section reveals with zero `LIHAT DETAIL` links on home product cards. Chrome DevTools MCP verified `1440x900` and `375x812` in Light and Dark (`anti-slop/kinetic-phase1/`), EN toggle, `prefers-reduced-motion: reduce` (Lenis off), JS-disabled fallback (all visible, `0` stuck `opacity: 0`, `0` CLS, `0` overflow), and all 4 inner routes with `0` console errors/warnings. Lighthouse CLI `13.9.1` on `/` scored **Mobile `95` Perf / `100` A11y / `100` BP / `100` SEO** (`LCP 2.3 s`, `CLS 0`, `TBT 200 ms`) and **Desktop `100` / `100` / `100` / `100`** (`LCP 0.6 s`, `CLS 0`, `TBT 0 ms`). Stopped after Phase 1.
+
 **29 December 2026 · main · kinetic update**
 
 Starting from `019d866`, the site adds motion with static fallbacks, a five-photo factory reel, tab transitions and a bilingual fleet estimator. The home lineup no longer has a bottom row of detail links. [Browser and Lighthouse checks](anti-slop/kinetic-2026-12-29.md) cover the five routes, both themes and languages, and both motion preferences.

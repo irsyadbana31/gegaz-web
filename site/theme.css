@@ -1785,15 +1785,27 @@ a:active, button:active { text-decoration: underline; }
   .metric-val, .tele-val { text-wrap: balance; }
   .btn-primary, .btn-outline { text-align: center; white-space: normal; }
 }
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   @media (hover: hover) {
     .photo-box img { transition: transform 350ms cubic-bezier(0.22,1,0.36,1); }
     .photo-box:hover img { transform: scale(1.03); }
-  }
-  .arrived { animation: arrive 350ms cubic-bezier(0.22,1,0.36,1); }
-  @keyframes arrive {
-    from { transform: translateY(16px); }
-    to { transform: translateY(0); }
   }
 }
 
@@ -1806,9 +1818,14 @@ a:active, button:active { text-decoration: underline; }
   transform-origin: left;
   transform: scaleX(0);
   pointer-events: none;
+  will-change: transform;
 }
 
-.count-slot { position: relative; display: inline-block; }
+.count-slot {
+  position: relative;
+  display: inline-block;
+  font-variant-numeric: tabular-nums lining-nums;
+}
 .count-slot > :first-child { color: transparent; }
 .count-slot > [aria-hidden] { position: absolute; inset: 0; text-align: center; }
 
@@ -1819,32 +1836,18 @@ a:active, button:active { text-decoration: underline; }
   @keyframes leave-page { to { opacity: 0; transform: translateY(-8px); } }
   @keyframes enter-page { from { opacity: 0; transform: translateY(12px); } }
 
-  .intro { --ease-in: cubic-bezier(0.16,1,0.3,1); }
   .line-mask { display: block; overflow: clip; overflow-clip-margin: .06em; }
-  .line-mask span {
-    display: block;
-    animation: lift 500ms var(--ease-in) backwards;
-  }
-  @keyframes lift { from { transform: translateY(115%); } }
-  .intro .hero-sub, .intro .hero-actions {
-    animation: follow 500ms var(--ease-in) var(--follow) backwards;
-  }
-  .intro .hero-actions { animation-delay: calc(var(--follow) + 80ms); }
-  @keyframes follow { from { transform: translateY(14px); opacity: 0; } }
-  .intro .hero-photo-wrap img { animation: settle 750ms var(--ease-in); }
-  @keyframes settle { from { scale: 1.05; } to { scale: 1; } }
+  .line-mask span { display: block; }
 
-  /* Spare image area above and below the crop covers the entire travel. */
+  /* Spare image area above and below the crop covers the entire GSAP parallax travel. */
   .hero-stage > .photo-box img, .filmstrip-lead-media img {
     position: absolute;
     inset: -20px 0;
     height: calc(100% + 40px);
-    transform: translate3d(0,var(--shift, 0px),0);
     transition: scale 350ms cubic-bezier(0.22,1,0.36,1);
   }
   @media (hover: hover) {
     .hero-stage > .photo-box:hover img, .filmstrip-lead-media:hover img {
-      transform: translate3d(0,var(--shift, 0px),0);
       scale: 1.03;
     }
   }
@@ -2191,8 +2194,18 @@ html:has(#lightbox[open]) { overflow: hidden; }
     scroll-behavior: auto;
   }
 
-  *, *::before, *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+  .nav-chevron,
+  .hw-tablist::after {
+    transition: none;
+  }
+
+  .btn-primary,
+  .btn-outline {
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  }
+
+  .btn-primary:active,
+  .btn-outline:active {
+    scale: none;
   }
 }
