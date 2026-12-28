@@ -1,10 +1,16 @@
 # GEGAZ Karting | Handover and verification ledger
 
-**28 December 2026 · main · Fase 4 production build verified locally**
+**29 December 2026 · main · Cloudflare Pages preview update**
+
+The owner requested an automatic preview release from main at https://gegaz-web.pages.dev. The home page now uses the 3164 chassis photo, aligns all three desktop product titles and displays six sourced client logos. The cover, custom 404 and Cloudflare headers ship at the distribution root. Use a new asset filename when replacing images or fonts with a one-year immutable lifetime.
+
+[Review screenshots](anti-slop/2026-12-29/) cover hero, lineup and clients at 1440 and 375 px in both themes. Chrome DevTools MCP checked 24 local page, size and theme combinations including the 404 page. ID and EN had zero horizontal overflow. Zero broken images, console errors or warnings. The mobile home Lighthouse run scored 96 Performance, 100 Accessibility, 100 Best Practices and 100 SEO.
+
+**28 December 2026 · Fase 4 original local verification**
 
 Owner authorized Fase 4 directly on main from `95f4c43`. The next release action is owner review of the production captures. No Cloudflare deployment or DNS changes in this phase.
 
-## 1. Current production baseline
+## 1. Fase 4 baseline
 
 - [DESIGN.md](DESIGN.md) records the twice-locked Racing Pink decision. Light uses `#D9166F`, dark uses `#F43F8E` for spot accents. White on `#D9166F` is the shared primary CTA in both themes, measured at 4.89∶1.
 - Truly light means every section follows the light palette, including the masthead, factory proof, closing CTA and footer. Header, mobile menu and footer switch between the transparent light and outlined dark WebP logos.

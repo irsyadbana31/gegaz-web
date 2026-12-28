@@ -28,7 +28,7 @@ async function prepareMedia(source) {
   const sets = new Map();
   const images = new Set([...source.matchAll(/(?:src|href)="(\/images\/[^"]+\.webp)"/g)].map(m => m[1]));
   for (const url of images) {
-    if (!/^\/images\/(hero|factory|chassis-parts|shipping|circuit|logo)\/[\w.-]+\.webp$/.test(url)
+    if (!/^\/images\/(hero|factory|chassis-parts|shipping|circuit|logo|clients)\/[\w.-]+\.webp$/.test(url)
       || /\/(3419|4114)-|Logo_Master/.test(url)) throw Error('Unapproved image ' + url);
     const input = 'public' + url;
     mkdirSync(dirname(output + url), { recursive: true });
@@ -46,10 +46,14 @@ async function prepareMedia(source) {
   return sets;
 }
 
-export default defineConfig(async () => {
-  const input = pages.map(page => page + '.html');
+export default defineConfig(async ({ isPreview }) => {
+  if (isPreview) return { appType: "mpa", publicDir: false };
+  const input = [...pages, '404'].map(page => page + '.html');
   const readLayout = () => read('layout.html');
   const sets = await prepareMedia([readLayout(), ...input.map(read)].join('\n'));
+  for (const file of ['_headers', 'og-cover.jpg']) {
+    copyFileSync('public/' + file, output + '/' + file);
+  }
   writeFileSync(output + '/robots.txt', 'User-agent: *\nAllow: /\nSitemap: ' + origin + '/sitemap.xml\n');
   writeFileSync(output + '/sitemap.xml', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
     pages.map(p => '<url><loc>' + origin + route(p) + '</loc></url>').join('') + '</urlset>');
@@ -68,12 +72,11 @@ export default defineConfig(async () => {
           if (!body) throw Error('Missing content for ' + page);
           const title = metadata.match(/<title>(.*?)<\/title>/)[1];
           const desc = metadata.match(/name="description" content="([^"]+)"/)[1];
-          const image = body.match(/src="(\/images\/[^"]+)"/)?.[1] ?? '/images/hero/3362-IMG_2852.webp';
           return readLayout()
             .replace('<!-- metadata -->', metadata.trim())
             .replace('<!-- content -->', body.trim())
             .replaceAll('{{url}}', origin + path)
-            .replace('{{image}}', origin + image)
+            .replaceAll('{{image}}', origin + '/og-cover.jpg')
             .replace('{{title}}', title)
             .replace('{{description}}', desc)
             .replace('id="produk-trigger"', 'id="produk-trigger" data-active="' + (page === 'products') + '"')

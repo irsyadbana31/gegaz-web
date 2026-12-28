@@ -6,7 +6,7 @@
 
 Situs ini ditujukan bagi pengelola lintasan, pembeli armada dan penyelenggara event. Foto asli bengkel Cikarang memperlihatkan proses kerja. Angka kapasitas, ukuran pipa, harga awal dan jumlah unit untuk event membantu pembeli memilih apa yang perlu dibahas melalui WhatsApp.
 
-- **ENERGY 2**. Huruf Chakra Petch dan foto percikan mesin potong menonjolkan pekerjaan mekanis di bengkel.
+- **ENERGY 2**. Huruf Chakra Petch dan foto sasis biru menonjolkan pekerjaan mekanis di bengkel.
 - **RHYTHM 3**. Pembuka asimetris, metrik, filmstrip, baris produk bergantian, tabel dan daftar klien memisahkan bukti produksi dari rincian pembelian.
 - **MOTION 2**. Pergerakan singkat menandai foto yang ditunjuk dan bagian yang baru masuk ke layar.
 
@@ -26,7 +26,7 @@ Situs ini ditujukan bagi pengelola lintasan, pembeli armada dan penyelenggara ev
 
 - Warna aksen mengisi kurang dari 10% tampilan. Rasio putih di atas tombol utama adalah 4,89∶1. Hover `#BE1260` mencapai 6,10∶1 dan aktif `#9D0E4F` mencapai 8,05∶1.
 - Teks pink terang berada pada permukaan putih. Di kanvas krem rasionya hanya 4,47∶1. Teks pink gelap mencapai 5,36∶1 di kanvas dan 4,78∶1 di permukaan gelap.
-- Gunakan garis tipis dan ruang kosong untuk mengelompokkan informasi. Kategori, metrik dan nama klien bebas bingkai. Tidak ada gradien, glow, bayangan atau WebGL.
+- Gunakan garis tipis dan ruang kosong untuk mengelompokkan informasi. Kategori, metrik dan logo klien bebas bingkai. Tidak ada gradien, glow, bayangan atau WebGL.
 - Logo transparan mempertahankan bentuk asli di latar putih. Varian gelap memakai garis luar putih. Logo Master tidak transparan.
 
 ## Tipografi dan tata letak
@@ -42,7 +42,7 @@ Situs ini ditujukan bagi pengelola lintasan, pembeli armada dan penyelenggara ev
 
 | Rute | Tujuan dan bukti |
 | --- | --- |
-| `/` | Foto pemotongan pipa, tiga lini bisnis, pengelasan dan filmstrip, tiga kategori, pengiriman dan enam nama klien di samping kasus PT Honda Prospect Motor. |
+| `/` | Foto sasis GEGAZ 3164, tiga lini bisnis, pengelasan dan filmstrip, tiga kategori, pengiriman dan enam logo klien monokrom di samping kasus PT Honda Prospect Motor. |
 | `/products` | Lima poin spesifikasi, tiga model, lima tab hardware, empat grup tabel dan empat FAQ. 16 baris Standar Pabrik / Standard Spec dan 2 baris Estimasi Referensi / Reference Estimate. Ukuran pasti diminta lewat WhatsApp. Caption memisahkan arsip dan foto armada dari uraian model. |
 | `/business-package` | Minimum 10 unit, ruang lingkup, empat langkah, lima foto produksi dan pengiriman, empat FAQ. Foto kelima melebar 2∶1. |
 | `/factory` | Jig, fabrikasi, arsip sirkuit 2017–2018 yang sudah tutup, event dan sejarah sejak sekitar 1999. Kedua tombol hero selebar kolom di bawah 640 px. |

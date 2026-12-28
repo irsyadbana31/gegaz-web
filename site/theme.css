@@ -714,13 +714,13 @@ select:not(:disabled),
 }
 
 .hero-photo-wrap {
-  aspect-ratio: 21 / 8.2;
+  aspect-ratio: 21 / 9;
   width: 100%;
 }
 
 .hero-photo-wrap img {
-  object-position: 34% 43%;
-  transform-origin: 34% 43%;
+  object-position: center 92%;
+  transform-origin: center 92%;
 }
 
 /* Oversized Chakra Petch Flush Telemetry Grid */
@@ -1068,38 +1068,34 @@ select:not(:disabled),
   max-width: 44ch;
 }
 
-.timing-sheet {
-  list-style: none;
-  margin: 0;
+/* Give circular marks more height than wide wordmarks. */
+.client-logos {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px 28px;
+  align-items: center;
+  gap: 32px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.timing-cell {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 14px;
-  min-width: 0;
-  justify-content: center;
+.client-logos img {
+  margin: auto;
+  width: 100%;
+  max-width: 152px;
+  height: 76px;
+  object-fit: contain;
 }
 
-.timing-pos {
-  font-family: var(--font-display);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--text-muted);
-}
+.client-logos .client-twofive { max-width: 124px; }
+.client-logos .client-noah-park { height: 68px; }
+.client-logos .client-bigs-bali { height: 72px; }
+[data-theme="dark"] .client-logos img { filter: invert(1); }
+[data-theme="dark"] .client-logos .client-bigs-bali { filter: brightness(1.45); }
 
-.timing-name {
-  font-family: var(--font-display);
-  font-weight: 600;
-  line-height: 1.25;
-  color: var(--text-primary);
-  overflow-wrap: anywhere;
-  font-size: clamp(1.125rem,1.6vw,1.5rem);
+.product-body .photo-caption {
+  font-size: 0.8125rem;
+  padding: 0 0 6px;
 }
 
 /* Inner Pages Shared Primitives */
@@ -1920,7 +1916,8 @@ a:active, button:active { text-decoration: underline; }
     grid-template-columns: 1fr;
   }
 
-  .timing-sheet {
+  .client-logos {
+    margin-top: 16px;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -2044,6 +2041,11 @@ a:active, button:active { text-decoration: underline; }
   .footer-logo {
     width: 168px;
   }
+}
+
+@media (max-width: 639px) {
+  .hero-photo-wrap { aspect-ratio: 4 / 5; }
+  .hero-photo-wrap img { object-position: 78% center; transform-origin: 78% center; }
 }
 
 @media (max-width: 364px) {

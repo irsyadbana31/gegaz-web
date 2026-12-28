@@ -1,3 +1,4 @@
+import sharp from "sharp";
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 
@@ -6,7 +7,7 @@ const paths = ['/', '/products', '/business-package', '/factory', '/contact'];
 const pages = new Map(paths.map(path => [path, read('dist' + (path === '/' ? '/index' : path) + '.html')]));
 const origin = 'https://gegazgokart.com';
 const files = readdirSync('dist', { recursive: true });
-assert.equal(files.filter(file => file.endsWith('.html')).length, 5);
+assert.equal(files.filter(file => file.endsWith('.html')).length, 6);
 assert(!files.some(file => /optional-racing|\/(3419|4114)-|Logo_Master/.test(file)));
 const shared = read('main.js').split('const SHARED_COPY = ')[1].split('};')[0];
 const languages = text => text.split(/\ben: \{/);
@@ -18,6 +19,8 @@ for (const [path, html] of pages) {
     assert(html.includes('property="og:' + tag + '" content="'), path + ' OG ' + tag);
   }
   const image = html.match(/property="og:image" content="([^"]+)"/)[1];
+  assert.equal(image, origin + "/og-cover.jpg");
+  assert(html.includes('name="twitter:image" content="' + image + '"'));
   assert(existsSync('dist' + new URL(image).pathname), image);
   assert.doesNotMatch(html, /Terkonfirmasi owner|Owner.confirmed|#(?:3139|3178|2541|1901|1902)|—/i);
   const copy = languages(html.split('window.GEGAZ_PAGE_COPY = ')[1]);
@@ -50,3 +53,20 @@ const products = pages.get('/products');
 assert.equal(products.match(/class="spec-table /g)?.length, 4);
 assert.equal(products.match(/data-i18n="stConf"/g)?.length, 16);
 assert.equal(products.match(/data-i18n="stEst"/g)?.length, 2);
+const cover = await sharp('dist/og-cover.jpg').metadata();
+assert.deepEqual([cover.format, cover.width, cover.height], ['jpeg', 1200, 630]);
+assert.equal(read('dist/_headers'), read('public/_headers'));
+assert(!read('dist/sitemap.xml').includes('/404'));
+const missing = read('dist/404.html');
+assert.match(missing, /name="robots" content="noindex"/);
+for (const path of ['/', '/products']) assert(missing.split('<main')[1].split('</main>')[0].includes('href="' + path + '"'));
+const home = pages.get('/');
+const hero = home.match(/<img[^>]*src="\/images\/hero\/3164-IMG_3759.webp"[^>]*>/)[0];
+assert(hero.includes('loading="eager"') && hero.includes('fetchpriority="high"'));
+const clients = [...home.matchAll(/<img[^>]*src="(\/images\/clients\/[^"]+.webp)"[^>]*>/g)];
+assert.equal(new Set(clients.map(m => m[1])).size, 6);
+for (const [tag, file] of clients) {
+  const { format, width, height } = await sharp('dist' + file).metadata();
+  assert.equal(format, 'webp');
+  assert(Math.max(width, height) <= 600 && /alt="[^"]+"/.test(tag));
+}
