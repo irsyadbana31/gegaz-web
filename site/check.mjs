@@ -69,6 +69,20 @@ for (const path of ['/', '/products']) assert(missing.split('<main')[1].split('<
 const home = pages.get('/');
 const hero = home.match(/<img[^>]*src="\/images\/hero\/3164-IMG_3759.webp"[^>]*>/)[0];
 assert(hero.includes('loading="eager"') && hero.includes('fetchpriority="high"'));
+// The browser must preload precisely the candidate that picture will select.
+const preload = home.match(/<link [^>]*as="image"[^>]*>/)[0];
+const portrait = home.match(/<source [^>]*type="image\/avif"[^>]*>/)[0];
+const attr = (tag, key) => tag.match(new RegExp(' ' + key + '="([^"]+)"'))[1];
+assert.equal(attr(preload, 'media'), attr(portrait, 'media'));
+assert.equal(attr(preload, 'imagesizes'), attr(portrait, 'sizes'));
+assert.equal(attr(preload, 'imagesrcset'), attr(portrait, 'srcset'));
+for (const candidate of attr(portrait, 'srcset').split(', ')) {
+  const [file, descriptor] = candidate.split(' ');
+  const { width, height } = await sharp('dist' + file).metadata();
+  assert.equal(width + 'w', descriptor);
+  assert.equal(width / height, 4 / 5);
+  assert(readFileSync('dist' + file).length < readFileSync('dist' + attr(hero, 'src')).length);
+}
 const clients = [...home.matchAll(/<img[^>]*src="(\/images\/clients\/[^"]+.webp)"[^>]*>/g)];
 assert.equal(new Set(clients.map(m => m[1])).size, 6);
 for (const [tag, file] of clients) {

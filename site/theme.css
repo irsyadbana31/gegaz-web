@@ -693,6 +693,7 @@ select:not(:disabled),
 }
 
 .hero-photo-wrap {
+  display: block;
   aspect-ratio: 21 / 9;
   width: 100%;
 }
