@@ -58,7 +58,9 @@ if (!("popover" in HTMLElement.prototype)) import("@oddbird/popover-polyfill");
       footLocHead: "Workshop & Sosial",
       footAddr: "Sertajaya, Cikarang, Kab. Bekasi, Jawa Barat",
       footMaps: "Buka Pin Workshop di Google Maps",
-      footNote: "Workshop manufaktur aktif. Sirkuit publik lama sudah tidak beroperasi."
+      footNote: "Workshop manufaktur aktif. Sirkuit publik lama sudah tidak beroperasi.",
+      prev: "Sebelumnya",
+      next: "Berikutnya"
     },
     en: {
       skip: "Skip to main content",
@@ -89,7 +91,9 @@ if (!("popover" in HTMLElement.prototype)) import("@oddbird/popover-polyfill");
       footLocHead: "Workshop & Social",
       footAddr: "Sertajaya, Cikarang, Bekasi, West Java",
       footMaps: "Open Workshop Pin in Google Maps",
-      footNote: "Active manufacturing workshop. The former public rental circuit is closed."
+      footNote: "Active manufacturing workshop. The former public rental circuit is closed.",
+      prev: "Prev",
+      next: "Next"
     }
   };
 
@@ -275,6 +279,7 @@ if (!("popover" in HTMLElement.prototype)) import("@oddbird/popover-polyfill");
       const observer = new ResizeObserver(positionIndicator);
       [tablist, ...tabs].forEach(element => observer.observe(element));
     }
+    document.addEventListener("gegaz:langchange", () => requestAnimationFrame(positionIndicator));
     positionIndicator();
     function activateTab(tab, focusIt) {
       tabs.forEach((t) => {

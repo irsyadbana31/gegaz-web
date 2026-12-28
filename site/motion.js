@@ -6,10 +6,19 @@ gsap.registerPlugin(ScrollTrigger);
 
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const REVEAL_SELECTOR = ".section-head, .split-row, .closing-inner, .pillars-grid, .turnkey-banner, .map-band";
+const PARALLAX_SELECTOR = [
+  ".filmstrip-lead-media",
+  ".product-card .photo-box",
+  ".turnkey-media-col .photo-box",
+  ".page-hero .hero-stage > .photo-box",
+  ".split-media .photo-box",
+  ".shipping-grid .photo-figure:last-child .photo-box"
+].join(", ");
 
 let lenis = null;
 let tickerFn = null;
 let ctx = null;
+let mm = null;
 let activeCleanups = [];
 let reducedRailCleanup = null;
 let anchorHandler = null;
@@ -138,6 +147,54 @@ function runHeroEntrance() {
   });
 }
 
+// Home scroll narrative: pin hero stage into the capability strip on tablet/desktop
+// while keeping native touch scroll un-trapped on narrow mobile viewports.
+function setupPinnedHeroNarrative() {
+  const heroStage = document.querySelector(".masthead-hero .hero-stage");
+  if (!heroStage) return;
+  const heroWrap = heroStage.querySelector(".hero-photo-wrap");
+  const heroImg = heroWrap?.querySelector("img");
+  const capabilityStrip = heroStage.querySelector(".telemetry-flush");
+  if (!heroWrap || !heroImg || !capabilityStrip) return;
+
+  mm = gsap.matchMedia();
+
+  mm.add("(min-width: 768px)", () => {
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: heroStage,
+        start: "top 92px",
+        end: "+=200",
+        pin: true,
+        pinSpacing: true,
+        scrub: true,
+        anticipatePin: 1,
+        invalidateOnRefresh: true
+      }
+    });
+    tl.fromTo(heroImg, { y: -24 }, { y: 24, ease: "none" }, 0);
+    tl.fromTo(capabilityStrip, { y: 18 }, { y: 0, ease: "none" }, 0);
+  });
+
+  mm.add("(max-width: 767px)", () => {
+    gsap.fromTo(
+      heroImg,
+      { y: -24 },
+      {
+        y: 24,
+        ease: "none",
+        scrollTrigger: {
+          trigger: heroWrap,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: true,
+          invalidateOnRefresh: true
+        }
+      }
+    );
+  });
+}
+
 function setupScrollRailAndParallax() {
   const rail = document.querySelector(".scroll-rail");
   if (rail) {
@@ -158,15 +215,15 @@ function setupScrollRailAndParallax() {
     );
   }
 
-  const frames = document.querySelectorAll(".hero-stage > .photo-box, .filmstrip-lead-media");
+  const frames = document.querySelectorAll(PARALLAX_SELECTOR);
   frames.forEach(frame => {
     const img = frame.querySelector("img");
     if (!img) return;
     gsap.fromTo(
       img,
-      { y: -20 },
+      { y: -24 },
       {
-        y: 20,
+        y: 24,
         ease: "none",
         scrollTrigger: {
           trigger: frame,
@@ -178,6 +235,53 @@ function setupScrollRailAndParallax() {
       }
     );
   });
+}
+
+function setupProductCardsAndHondaReveal() {
+  const grid = document.querySelector(".product-grid");
+  if (grid) {
+    const cards = [...grid.querySelectorAll(".product-card")];
+    if (cards.length) {
+      ScrollTrigger.create({
+        trigger: grid,
+        start: "top 88%",
+        once: true,
+        onEnter: () => {
+          if (reduced.matches) return;
+          gsap.fromTo(
+            cards,
+            { y: 28 },
+            { y: 0, duration: 0.62, stagger: 0.11, ease: "power3.out", clearProps: "transform" }
+          );
+        }
+      });
+    }
+  }
+
+  const honda = document.querySelector(".case-editorial");
+  if (honda) {
+    const parts = [...honda.children];
+    ScrollTrigger.create({
+      trigger: honda,
+      start: "top 88%",
+      once: true,
+      onEnter: () => {
+        if (reduced.matches) return;
+        gsap.fromTo(
+          honda,
+          { "--honda-rule": 0 },
+          { "--honda-rule": 1, duration: 0.65, ease: "power3.out", clearProps: "--honda-rule" }
+        );
+        if (parts.length) {
+          gsap.fromTo(
+            parts,
+            { y: 20 },
+            { y: 0, duration: 0.55, stagger: 0.08, ease: "power3.out", clearProps: "transform" }
+          );
+        }
+      }
+    });
+  }
 }
 
 function setupCountUpOnce() {
@@ -314,7 +418,9 @@ function enableKinetic() {
 
   ctx = gsap.context(() => {
     runHeroEntrance();
+    setupPinnedHeroNarrative();
     setupScrollRailAndParallax();
+    setupProductCardsAndHondaReveal();
     setupCountUpOnce();
     setupSectionReveals();
   });
@@ -346,6 +452,10 @@ function disableKinetic() {
   if (tickerFn) {
     gsap.ticker.remove(tickerFn);
     tickerFn = null;
+  }
+  if (mm) {
+    mm.revert();
+    mm = null;
   }
   if (ctx) {
     ctx.revert();

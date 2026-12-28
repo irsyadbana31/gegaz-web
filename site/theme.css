@@ -999,11 +999,23 @@ select:not(:disabled),
 }
 
 .case-editorial {
+  position: relative;
+  padding-top: 18px;
   color: var(--text-primary);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 18px;
+}
+
+.case-editorial::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background-color: var(--spot-marker);
+  transform-origin: left;
+  transform: scaleX(var(--honda-rule, 1));
 }
 
 .case-kicker {
@@ -1261,9 +1273,25 @@ select:not(:disabled),
 }
 .hw-panel[hidden] { display: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .hw-panel { transition: opacity 240ms ease, display 240ms allow-discrete; }
-  .hw-panel[hidden] { opacity: 0; pointer-events: none; }
-  @starting-style { .hw-panel:not([hidden]) { opacity: 0; } }
+  .hw-panel {
+    opacity: 1;
+    transform: translateY(0);
+    transition-property: opacity, transform, display;
+    transition-duration: 260ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    transition-behavior: allow-discrete;
+  }
+  .hw-panel[hidden] {
+    opacity: 0;
+    transform: translateY(6px);
+    pointer-events: none;
+  }
+  @starting-style {
+    .hw-panel:not([hidden]) {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
 }
 
 .hw-panel-grid {
@@ -1804,8 +1832,8 @@ html.lenis body {
 
 @media (prefers-reduced-motion: no-preference) {
   @media (hover: hover) {
-    .photo-box img { transition: transform 350ms cubic-bezier(0.22,1,0.36,1); }
-    .photo-box:hover img { transform: scale(1.03); }
+    .photo-box img { transition: scale 350ms cubic-bezier(0.22,1,0.36,1); }
+    .photo-box:hover img { scale: 1.03; }
   }
 }
 
@@ -1839,17 +1867,17 @@ html.lenis body {
   .line-mask { display: block; overflow: clip; overflow-clip-margin: .06em; }
   .line-mask span { display: block; }
 
-  /* Spare image area above and below the crop covers the entire GSAP parallax travel. */
-  .hero-stage > .photo-box img, .filmstrip-lead-media img {
+  /* Spare image area above and below the crop covers the entire +-24px GSAP parallax travel. */
+  .hero-stage > .photo-box img,
+  .filmstrip-lead-media img,
+  .product-card .photo-box img,
+  .turnkey-media-col .photo-box img,
+  .split-media .photo-box img,
+  .shipping-grid .photo-figure:last-child .photo-box img {
     position: absolute;
-    inset: -20px 0;
-    height: calc(100% + 40px);
+    inset: -24px 0;
+    height: calc(100% + 48px);
     transition: scale 350ms cubic-bezier(0.22,1,0.36,1);
-  }
-  @media (hover: hover) {
-    .hero-stage > .photo-box:hover img, .filmstrip-lead-media:hover img {
-      scale: 1.03;
-    }
   }
 }
 
@@ -1857,10 +1885,10 @@ html.lenis body {
 .roster { min-width: 0; align-self: center; }
 .logo-window { overflow: clip; }
 .client-logos[aria-hidden] { display: none; }
-.roster-toggle, .reel-nav button, #lightbox button {
+.roster-toggle, .reel-nav button, .lightbox button {
   min-block-size: 44px;
   min-inline-size: 44px;
-  padding: 0 10px;
+  padding: 0 12px;
   background: transparent;
   color: var(--link-ink);
   font: 700 .9rem var(--font-display);
@@ -1869,7 +1897,7 @@ html.lenis body {
 .roster-toggle { margin: 12px auto 0; }
 .roster-toggle:not([hidden]) { display: block; }
 .roster-toggle span:first-child { margin-right: 4px; }
-.roster-toggle:hover, .reel-nav button:hover, #lightbox button:hover { text-decoration: underline; }
+.roster-toggle:hover, .reel-nav button:hover, .lightbox button:hover { text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) {
   .running .logo-window { display: flex; padding-block: 16px; }
   .running .client-logos {
@@ -1898,6 +1926,9 @@ html.lenis body {
   scrollbar-width: thin;
   scrollbar-color: var(--spot-marker) var(--border-subtle);
 }
+.filmstrip-reel {
+  --frame: 44%;
+}
 .reel figure { flex: 0 0 var(--frame); min-width: 0; scroll-snap-align: center; }
 .reel figure:first-child { margin-inline-start: calc((100% - var(--frame)) / 2); }
 .reel figure:last-child { margin-inline-end: calc((100% - var(--frame)) / 2); }
@@ -1922,24 +1953,74 @@ html.lenis body {
   margin-top: 18px;
   font: 700 1.1rem var(--font-display);
 }
-.reel-nav button { padding-inline: 4px; }
+.reel-nav button { padding-inline: 8px; }
 .reel-nav button span[aria-hidden] { color: var(--spot-marker); }
-#lightbox {
+
+/* MWG animate-to-from-top-layer: discrete display + overlay + @starting-style */
+.lightbox {
   color: var(--text-primary);
   background: var(--bg-surface);
-  border: none;
+  border: 1px solid var(--border-subtle);
   padding: 4px 16px 16px;
   width: min(96vw, 1200px, 110vh);
   max-height: 96dvh;
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 240ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-behavior: allow-discrete;
 }
-#lightbox::backdrop { background: rgb(0 0 0 / 78%); }
-#lightbox form { text-align: right; }
-#lightbox figure { margin: 0; }
-#lightbox img { width: 100%; max-height: 72dvh; object-fit: contain; }
-#lightbox figcaption { padding-top: 12px; font-size: .9rem; }
-html:has(#lightbox[open]) { overflow: hidden; }
+.lightbox::backdrop {
+  background: rgb(0 0 0 / 0);
+  transition-property: background-color, display, overlay;
+  transition-duration: 240ms;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+.lightbox[open] {
+  opacity: 1;
+}
+.lightbox[open]::backdrop {
+  background: rgb(0 0 0 / 78%);
+}
+@starting-style {
+  .lightbox[open] {
+    opacity: 0;
+  }
+  .lightbox[open]::backdrop {
+    background: rgb(0 0 0 / 0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lightbox {
+    transform: scale(0.96);
+  }
+  .lightbox[open] {
+    transform: scale(1);
+  }
+  @starting-style {
+    .lightbox[open] {
+      transform: scale(0.96);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lightbox,
+  .lightbox::backdrop {
+    transition-duration: 100ms;
+  }
+}
+.lightbox form { text-align: right; }
+.lightbox figure { margin: 0; }
+.lightbox img { width: 100%; max-height: 72dvh; object-fit: contain; }
+.lightbox figcaption { padding-top: 12px; font-size: .9rem; }
+html:has(.lightbox[open]) { overflow: hidden; }
+@media (max-width: 1023px) {
+  .filmstrip-reel { --frame: 62%; }
+}
 @media (max-width: 680px) {
-  .reel { --frame: 86%; }
+  .reel,
+  .filmstrip-reel { --frame: 86%; }
   .reel-nav button { font-size: .825rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -2050,6 +2131,10 @@ html:has(#lightbox[open]) { overflow: hidden; }
   .turnkey-media-col {
     border-left: 0;
     border-top: 1px solid var(--border-subtle);
+  }
+
+  .turnkey-media-col .photo-box {
+    aspect-ratio: 4 / 3;
   }
 
   .timing-grid {

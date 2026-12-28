@@ -25,7 +25,7 @@
       </div>
     </section>
 
-    <section class="section" id="fabrikasi">
+    <section class="section" id="fabrikasi" data-reel-root>
       <div class="container">
         <div class="section-head">
           <div class="datum-rule">
@@ -33,7 +33,7 @@
           </div>
           <p class="section-lead tabular" data-i18n="b1P">Pengerjaan dimulai dari pemotongan pipa, perapian permukaan dengan gerinda, pengelasan rangka OD 32 mm di atas jig, hingga pengecekan velg aluminium setelah coating hitam. Kapasitas bengkel mencapai 50 unit/bulan.</p>
         </div>
-        <div class="reel" id="reel" aria-labelledby="fabrication-title" role="group">
+        <div class="reel" id="reel" data-reel aria-labelledby="fabrication-title" role="group">
           <figure class="photo-figure">
             <a class="photo-box" href="/images/factory/3375-IMG_2867.webp" aria-haspopup="dialog"><img data-i18n-alt="imageAlt2" sizes="(max-width: 680px) 86vw, (max-width: 1280px) 64vw, 820px" src="/images/factory/3375-IMG_2867.webp" alt="Pemotongan pipa rangka OD 32 mm dengan mesin potong" style="object-position:34% 43%" width="1200" height="800" loading="lazy" decoding="async"></a>
             <figcaption class="photo-caption" data-i18n="b1c1">Pemotongan pipa rangka OD 32 mm di workshop Cikarang.</figcaption>
@@ -55,12 +55,12 @@
             <figcaption class="photo-caption" data-i18n="b1c4">Hasil akhir velg setelah proses coating hitam.</figcaption>
           </figure>
         </div>
-        <div class="reel-nav" hidden>
-          <button type="button" aria-controls="reel" id="prev"><span aria-hidden="true">←</span> <span data-i18n="prev">Sebelumnya</span></button>
-          <span class="tabular" id="position" aria-live="polite" aria-atomic="true">01/05</span>
-          <button type="button" aria-controls="reel" id="next"><span data-i18n="next">Berikutnya</span> <span aria-hidden="true">→</span></button>
+        <div class="reel-nav" data-reel-nav hidden>
+          <button type="button" aria-controls="reel" id="prev" data-reel-prev><span aria-hidden="true">←</span> <span data-i18n="prev">Sebelumnya</span></button>
+          <span class="tabular" id="position" data-reel-position aria-live="polite" aria-atomic="true">01/05</span>
+          <button type="button" aria-controls="reel" id="next" data-reel-next><span data-i18n="next">Berikutnya</span> <span aria-hidden="true">→</span></button>
         </div>
-        <dialog id="lightbox" aria-labelledby="zoom-caption">
+        <dialog class="lightbox" id="lightbox" data-reel-lightbox aria-labelledby="zoom-caption">
           <form method="dialog"><button autofocus><span data-i18n="menuClose">Tutup</span> ×</button></form>
           <figure>
             <div class="zoom-photo"></div>

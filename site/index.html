@@ -76,11 +76,11 @@
       </div>
     </section>
 
-    <section class="section" id="galeri-pabrik">
+    <section class="section" id="galeri-pabrik" data-reel-root>
       <div class="container">
         <div class="section-head">
           <div class="datum-rule">
-            <h2 class="section-h2" data-i18n="facTitle">Diproduksi langsung di workshop Cikarang</h2>
+            <h2 class="section-h2" id="home-filmstrip-title" data-i18n="facTitle">Diproduksi langsung di workshop Cikarang</h2>
           </div>
           <a class="action-link" href="/factory" data-i18n="facMore">Profil Pabrik &amp; Arsip →</a>
         </div>
@@ -103,35 +103,49 @@
           </figcaption>
         </figure>
 
-        <div class="filmstrip-rail">
+        <div class="reel filmstrip-reel" id="home-reel" data-reel aria-labelledby="home-filmstrip-title" role="group">
           <figure class="photo-figure">
-            <div class="photo-box">
-              <img sizes="(max-width: 1023px) 48vw, 25vw" src="/images/factory/3362-IMG_2852.webp" alt="Sasis gokart dikerjakan di atas jig las internal" data-i18n-alt="f1Alt" width="1200" height="800" loading="lazy" decoding="async">
-            </div>
+            <a class="photo-box" href="/images/factory/3362-IMG_2852.webp" aria-haspopup="dialog">
+              <img sizes="(max-width: 680px) 86vw, (max-width: 1023px) 62vw, 44vw" src="/images/factory/3362-IMG_2852.webp" alt="Sasis gokart dikerjakan di atas jig las internal" data-i18n-alt="f1Alt" width="1200" height="800" loading="lazy" decoding="async">
+            </a>
             <figcaption class="photo-caption" data-i18n="f1Cap">Sasis gokart dikerjakan di atas jig las internal agar posisi dudukan konsisten.</figcaption>
           </figure>
 
           <figure class="photo-figure">
-            <div class="photo-box">
-              <img sizes="(max-width: 1023px) 48vw, 25vw" src="/images/chassis-parts/3139-IMG_3733.webp" alt="Velg aluminium tahap mentah sebelum finishing" data-i18n-alt="f2Alt" width="1200" height="800" loading="lazy" decoding="async">
-            </div>
+            <a class="photo-box" href="/images/chassis-parts/3139-IMG_3733.webp" aria-haspopup="dialog">
+              <img sizes="(max-width: 680px) 86vw, (max-width: 1023px) 62vw, 44vw" src="/images/chassis-parts/3139-IMG_3733.webp" alt="Velg aluminium tahap mentah sebelum finishing" data-i18n-alt="f2Alt" width="1200" height="800" loading="lazy" decoding="async">
+            </a>
             <figcaption class="photo-caption" data-i18n="f2Cap">Velg aluminium tahap mentah sebelum finishing.</figcaption>
           </figure>
 
           <figure class="photo-figure">
-            <div class="photo-box">
-              <img sizes="(max-width: 1023px) 48vw, 25vw" src="/images/chassis-parts/3178-IMG_3915.webp" alt="Hasil akhir velg setelah proses coating hitam" data-i18n-alt="f3Alt" width="1200" height="800" loading="lazy" decoding="async">
-            </div>
+            <a class="photo-box" href="/images/chassis-parts/3178-IMG_3915.webp" aria-haspopup="dialog">
+              <img sizes="(max-width: 680px) 86vw, (max-width: 1023px) 62vw, 44vw" src="/images/chassis-parts/3178-IMG_3915.webp" alt="Hasil akhir velg setelah proses coating hitam" data-i18n-alt="f3Alt" width="1200" height="800" loading="lazy" decoding="async">
+            </a>
             <figcaption class="photo-caption" data-i18n="f3Cap">Hasil akhir velg setelah proses coating hitam.</figcaption>
           </figure>
 
           <figure class="photo-figure">
-            <div class="photo-box">
-              <img sizes="(max-width: 1023px) 48vw, 25vw" src="/images/factory/3162-IMG_3757.webp" alt="Dua mekanik merakit mesin dan kelengkapan unit" data-i18n-alt="f4Alt" width="1200" height="800" loading="lazy" decoding="async">
-            </div>
+            <a class="photo-box" href="/images/factory/3162-IMG_3757.webp" aria-haspopup="dialog">
+              <img sizes="(max-width: 680px) 86vw, (max-width: 1023px) 62vw, 44vw" src="/images/factory/3162-IMG_3757.webp" alt="Dua mekanik merakit mesin dan kelengkapan unit" data-i18n-alt="f4Alt" width="1200" height="800" loading="lazy" decoding="async">
+            </a>
             <figcaption class="photo-caption" data-i18n="f4Cap">Dua mekanik merakit mesin dan kelengkapan unit sebelum uji fungsi.</figcaption>
           </figure>
         </div>
+
+        <div class="reel-nav" data-reel-nav hidden>
+          <button type="button" aria-controls="home-reel" data-reel-prev><span aria-hidden="true">←</span> <span data-i18n="prev">Sebelumnya</span></button>
+          <span class="tabular" data-reel-position aria-live="polite" aria-atomic="true">01/04</span>
+          <button type="button" aria-controls="home-reel" data-reel-next><span data-i18n="next">Berikutnya</span> <span aria-hidden="true">→</span></button>
+        </div>
+
+        <dialog class="lightbox" id="home-lightbox" data-reel-lightbox aria-labelledby="home-zoom-caption">
+          <form method="dialog"><button autofocus><span data-i18n="menuClose">Tutup</span> ×</button></form>
+          <figure>
+            <div class="zoom-photo"></div>
+            <figcaption id="home-zoom-caption"></figcaption>
+          </figure>
+        </dialog>
       </div>
     </section>
 
