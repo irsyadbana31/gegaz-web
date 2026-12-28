@@ -16,7 +16,7 @@ for src in sorted(p for p in RAW.rglob("*") if p.is_file()):
     dst = OUT/slot/(src.stem+".webp"); dst.parent.mkdir(parents=True, exist_ok=True)
     im.convert("RGBA" if im.mode in ("RGBA","LA","P") else "RGB").save(dst,"WEBP",quality=q,method=6)
     if slot=="logo" and src.suffix.lower()==".png":
-        im.save(OUT/slot/src.name, optimize=True)
+        im.quantize(colors=256, method=Image.FASTOCTREE).save(OUT/slot/src.name, optimize=True)
     manifest.append({"id":src.stem,"source":str(src.relative_to(ROOT)),"path":str(dst.relative_to(ROOT)),
       "width":im.width,"height":im.height,"size_kb":round(dst.stat().st_size/1024,1),"slot":slot,
       "livery_flag": slot=="optional-racing"})

@@ -1,1 +1,1004 @@
-{"assets":[],"note":"Menunggu 100 file asli masuk assets-raw/ lalu jalankan scripts/convert_webp.py"}
+{
+  "assets": [
+    {
+      "id": "1900-IMG_20161012_100840",
+      "source": "assets-raw/chassis-parts/1900-IMG_20161012_100840.jpg",
+      "path": "site/public/images/chassis-parts/1900-IMG_20161012_100840.webp",
+      "width": 1200,
+      "height": 900,
+      "size_kb": 58.2,
+      "slot": "chassis-parts",
+      "livery_flag": false
+    },
+    {
+      "id": "2545-IMG_20161209_103857",
+      "source": "assets-raw/chassis-parts/2545-IMG_20161209_103857.jpg",
+      "path": "site/public/images/chassis-parts/2545-IMG_20161209_103857.webp",
+      "width": 1200,
+      "height": 900,
+      "size_kb": 175.0,
+      "slot": "chassis-parts",
+      "livery_flag": false
+    },
+    {
+      "id": "2552-IMG_20170527_153330",
+      "source": "assets-raw/chassis-parts/2552-IMG_20170527_153330.jpg",
+      "path": "site/public/images/chassis-parts/2552-IMG_20170527_153330.webp",
+      "width": 1200,
+      "height": 900,
+      "size_kb": 39.9,
+      "slot": "chassis-parts",
+      "livery_flag": false
+    },
+    {
+      "id": "3139-IMG_3733",
+      "source": "assets-raw/chassis-parts/3139-IMG_3733.JPG",
+      "path": "site/public/images/chassis-parts/3139-IMG_3733.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 36.8,
+      "slot": "chassis-parts",
+      "livery_flag": false
+    },
+    {
+      "id": "3159-IMG_3754",
+      "source": "assets-raw/chassis-parts/3159-IMG_3754.JPG",
+      "path": "site/public/images/chassis-parts/3159-IMG_3754.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 112.8,
+      "slot": "chassis-parts",
+      "livery_flag": false
+    },
+    {
+      "id": "3164-IMG_3759",
+      "source": "assets-raw/chassis-parts/3164-IMG_3759.JPG",
+      "path": "site/public/images/chassis-parts/3164-IMG_3759.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 92.3,
+      "slot": "chassis-parts",
+      "livery_flag": false
+    },
+    {
+      "id": "3165-IMG_3760",
+      "source": "assets-raw/chassis-parts/3165-IMG_3760.JPG",
+      "path": "site/public/images/chassis-parts/3165-IMG_3760.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 70.9,
+      "slot": "chassis-parts",
+      "livery_flag": false
+    },
+    {
+      "id": "3168-IMG_3765",
+      "source": "assets-raw/chassis-parts/3168-IMG_3765.JPG",
+      "path": "site/public/images/chassis-parts/3168-IMG_3765.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 102.5,
+      "slot": "chassis-parts",
+      "livery_flag": false
+    },
+    {
+      "id": "3169-IMG_3766",
+      "source": "assets-raw/chassis-parts/3169-IMG_3766.JPG",
+      "path": "site/public/images/chassis-parts/3169-IMG_3766.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 52.0,
+      "slot": "chassis-parts",
+      "livery_flag": false
+    },
+    {
+      "id": "3178-IMG_3915",
+      "source": "assets-raw/chassis-parts/3178-IMG_3915.JPG",
+      "path": "site/public/images/chassis-parts/3178-IMG_3915.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 87.1,
+      "slot": "chassis-parts",
+      "livery_flag": false
+    },
+    {
+      "id": "3203-IMG_7082",
+      "source": "assets-raw/chassis-parts/3203-IMG_7082.JPG",
+      "path": "site/public/images/chassis-parts/3203-IMG_7082.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 81.2,
+      "slot": "chassis-parts",
+      "livery_flag": false
+    },
+    {
+      "id": "3427-IMG_3229",
+      "source": "assets-raw/chassis-parts/3427-IMG_3229.JPG",
+      "path": "site/public/images/chassis-parts/3427-IMG_3229.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 99.4,
+      "slot": "chassis-parts",
+      "livery_flag": false
+    },
+    {
+      "id": "3431-IMG_3234",
+      "source": "assets-raw/chassis-parts/3431-IMG_3234.JPG",
+      "path": "site/public/images/chassis-parts/3431-IMG_3234.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 32.1,
+      "slot": "chassis-parts",
+      "livery_flag": false
+    },
+    {
+      "id": "3589-IMG_3827",
+      "source": "assets-raw/chassis-parts/3589-IMG_3827.JPG",
+      "path": "site/public/images/chassis-parts/3589-IMG_3827.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 23.8,
+      "slot": "chassis-parts",
+      "livery_flag": false
+    },
+    {
+      "id": "3595-IMG_3834",
+      "source": "assets-raw/chassis-parts/3595-IMG_3834.JPG",
+      "path": "site/public/images/chassis-parts/3595-IMG_3834.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 25.6,
+      "slot": "chassis-parts",
+      "livery_flag": false
+    },
+    {
+      "id": "3601-IMG_3840",
+      "source": "assets-raw/chassis-parts/3601-IMG_3840.JPG",
+      "path": "site/public/images/chassis-parts/3601-IMG_3840.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 25.5,
+      "slot": "chassis-parts",
+      "livery_flag": false
+    },
+    {
+      "id": "3604-IMG_3843",
+      "source": "assets-raw/chassis-parts/3604-IMG_3843.JPG",
+      "path": "site/public/images/chassis-parts/3604-IMG_3843.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 27.2,
+      "slot": "chassis-parts",
+      "livery_flag": false
+    },
+    {
+      "id": "3619-IMG_3859",
+      "source": "assets-raw/chassis-parts/3619-IMG_3859.JPG",
+      "path": "site/public/images/chassis-parts/3619-IMG_3859.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 32.3,
+      "slot": "chassis-parts",
+      "livery_flag": false
+    },
+    {
+      "id": "3627-IMG_3896",
+      "source": "assets-raw/chassis-parts/3627-IMG_3896.JPG",
+      "path": "site/public/images/chassis-parts/3627-IMG_3896.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 51.1,
+      "slot": "chassis-parts",
+      "livery_flag": false
+    },
+    {
+      "id": "3628-IMG_3897",
+      "source": "assets-raw/chassis-parts/3628-IMG_3897.JPG",
+      "path": "site/public/images/chassis-parts/3628-IMG_3897.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 54.3,
+      "slot": "chassis-parts",
+      "livery_flag": false
+    },
+    {
+      "id": "3630-IMG_3899",
+      "source": "assets-raw/chassis-parts/3630-IMG_3899.JPG",
+      "path": "site/public/images/chassis-parts/3630-IMG_3899.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 45.9,
+      "slot": "chassis-parts",
+      "livery_flag": false
+    },
+    {
+      "id": "3631-IMG_3900",
+      "source": "assets-raw/chassis-parts/3631-IMG_3900.JPG",
+      "path": "site/public/images/chassis-parts/3631-IMG_3900.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 71.6,
+      "slot": "chassis-parts",
+      "livery_flag": false
+    },
+    {
+      "id": "3643-IMG_3912",
+      "source": "assets-raw/chassis-parts/3643-IMG_3912.JPG",
+      "path": "site/public/images/chassis-parts/3643-IMG_3912.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 71.5,
+      "slot": "chassis-parts",
+      "livery_flag": false
+    },
+    {
+      "id": "4114-Steer_gegaz_17_",
+      "source": "assets-raw/chassis-parts/4114-Steer_gegaz_17_.jpg",
+      "path": "site/public/images/chassis-parts/4114-Steer_gegaz_17_.webp",
+      "width": 1200,
+      "height": 873,
+      "size_kb": 69.0,
+      "slot": "chassis-parts",
+      "livery_flag": false
+    },
+    {
+      "id": "157-20230305_111224",
+      "source": "assets-raw/circuit/157-20230305_111224.jpg",
+      "path": "site/public/images/circuit/157-20230305_111224.webp",
+      "width": 1920,
+      "height": 1061,
+      "size_kb": 265.4,
+      "slot": "circuit",
+      "livery_flag": false
+    },
+    {
+      "id": "158-20230305_134826",
+      "source": "assets-raw/circuit/158-20230305_134826.jpg",
+      "path": "site/public/images/circuit/158-20230305_134826.webp",
+      "width": 1920,
+      "height": 1080,
+      "size_kb": 407.1,
+      "slot": "circuit",
+      "livery_flag": false
+    },
+    {
+      "id": "159-20230305_135137",
+      "source": "assets-raw/circuit/159-20230305_135137.jpg",
+      "path": "site/public/images/circuit/159-20230305_135137.webp",
+      "width": 1920,
+      "height": 1080,
+      "size_kb": 384.9,
+      "slot": "circuit",
+      "livery_flag": false
+    },
+    {
+      "id": "162-IMG_20180513_105811_386",
+      "source": "assets-raw/circuit/162-IMG_20180513_105811_386.jpg",
+      "path": "site/public/images/circuit/162-IMG_20180513_105811_386.webp",
+      "width": 1920,
+      "height": 1440,
+      "size_kb": 481.9,
+      "slot": "circuit",
+      "livery_flag": false
+    },
+    {
+      "id": "163-IMG_20180513_112357_840",
+      "source": "assets-raw/circuit/163-IMG_20180513_112357_840.jpg",
+      "path": "site/public/images/circuit/163-IMG_20180513_112357_840.webp",
+      "width": 1920,
+      "height": 1440,
+      "size_kb": 429.5,
+      "slot": "circuit",
+      "livery_flag": false
+    },
+    {
+      "id": "165-IMG_20180919_163826_803",
+      "source": "assets-raw/circuit/165-IMG_20180919_163826_803.jpg",
+      "path": "site/public/images/circuit/165-IMG_20180919_163826_803.webp",
+      "width": 1920,
+      "height": 1080,
+      "size_kb": 175.0,
+      "slot": "circuit",
+      "livery_flag": false
+    },
+    {
+      "id": "166-IMG_20180923_220229_519",
+      "source": "assets-raw/circuit/166-IMG_20180923_220229_519.jpg",
+      "path": "site/public/images/circuit/166-IMG_20180923_220229_519.webp",
+      "width": 1280,
+      "height": 959,
+      "size_kb": 181.9,
+      "slot": "circuit",
+      "livery_flag": false
+    },
+    {
+      "id": "3338-IMG_7340",
+      "source": "assets-raw/circuit/3338-IMG_7340.JPG",
+      "path": "site/public/images/circuit/3338-IMG_7340.webp",
+      "width": 1920,
+      "height": 1280,
+      "size_kb": 128.4,
+      "slot": "circuit",
+      "livery_flag": false
+    },
+    {
+      "id": "3339-IMG_7342",
+      "source": "assets-raw/circuit/3339-IMG_7342.JPG",
+      "path": "site/public/images/circuit/3339-IMG_7342.webp",
+      "width": 1920,
+      "height": 1280,
+      "size_kb": 146.2,
+      "slot": "circuit",
+      "livery_flag": false
+    },
+    {
+      "id": "3340-IMG_7343",
+      "source": "assets-raw/circuit/3340-IMG_7343.JPG",
+      "path": "site/public/images/circuit/3340-IMG_7343.webp",
+      "width": 1920,
+      "height": 1280,
+      "size_kb": 133.5,
+      "slot": "circuit",
+      "livery_flag": false
+    },
+    {
+      "id": "3347-IMG_7416",
+      "source": "assets-raw/circuit/3347-IMG_7416.JPG",
+      "path": "site/public/images/circuit/3347-IMG_7416.webp",
+      "width": 1920,
+      "height": 1280,
+      "size_kb": 178.8,
+      "slot": "circuit",
+      "livery_flag": false
+    },
+    {
+      "id": "3353-IMG_7422",
+      "source": "assets-raw/circuit/3353-IMG_7422.JPG",
+      "path": "site/public/images/circuit/3353-IMG_7422.webp",
+      "width": 1920,
+      "height": 1280,
+      "size_kb": 105.7,
+      "slot": "circuit",
+      "livery_flag": false
+    },
+    {
+      "id": "3354-IMG_7423",
+      "source": "assets-raw/circuit/3354-IMG_7423.JPG",
+      "path": "site/public/images/circuit/3354-IMG_7423.webp",
+      "width": 1920,
+      "height": 1280,
+      "size_kb": 136.6,
+      "slot": "circuit",
+      "livery_flag": false
+    },
+    {
+      "id": "160-20230305_135200",
+      "source": "assets-raw/factory/160-20230305_135200.jpg",
+      "path": "site/public/images/factory/160-20230305_135200.webp",
+      "width": 1200,
+      "height": 675,
+      "size_kb": 123.9,
+      "slot": "factory",
+      "livery_flag": false
+    },
+    {
+      "id": "161-IMG_20161011_120514",
+      "source": "assets-raw/factory/161-IMG_20161011_120514.jpg",
+      "path": "site/public/images/factory/161-IMG_20161011_120514.webp",
+      "width": 1200,
+      "height": 900,
+      "size_kb": 184.7,
+      "slot": "factory",
+      "livery_flag": false
+    },
+    {
+      "id": "1896-IMG_20161011_095446",
+      "source": "assets-raw/factory/1896-IMG_20161011_095446.jpg",
+      "path": "site/public/images/factory/1896-IMG_20161011_095446.webp",
+      "width": 1200,
+      "height": 900,
+      "size_kb": 193.0,
+      "slot": "factory",
+      "livery_flag": false
+    },
+    {
+      "id": "1899-IMG_20161011_153438",
+      "source": "assets-raw/factory/1899-IMG_20161011_153438.jpg",
+      "path": "site/public/images/factory/1899-IMG_20161011_153438.webp",
+      "width": 1200,
+      "height": 900,
+      "size_kb": 170.9,
+      "slot": "factory",
+      "livery_flag": false
+    },
+    {
+      "id": "3162-IMG_3757",
+      "source": "assets-raw/factory/3162-IMG_3757.JPG",
+      "path": "site/public/images/factory/3162-IMG_3757.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 66.2,
+      "slot": "factory",
+      "livery_flag": false
+    },
+    {
+      "id": "3205-IMG_7084",
+      "source": "assets-raw/factory/3205-IMG_7084.JPG",
+      "path": "site/public/images/factory/3205-IMG_7084.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 111.6,
+      "slot": "factory",
+      "livery_flag": false
+    },
+    {
+      "id": "3209-IMG_7088",
+      "source": "assets-raw/factory/3209-IMG_7088.JPG",
+      "path": "site/public/images/factory/3209-IMG_7088.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 128.3,
+      "slot": "factory",
+      "livery_flag": false
+    },
+    {
+      "id": "3362-IMG_2852",
+      "source": "assets-raw/factory/3362-IMG_2852.JPG",
+      "path": "site/public/images/factory/3362-IMG_2852.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 80.1,
+      "slot": "factory",
+      "livery_flag": false
+    },
+    {
+      "id": "3363-IMG_2854",
+      "source": "assets-raw/factory/3363-IMG_2854.JPG",
+      "path": "site/public/images/factory/3363-IMG_2854.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 51.2,
+      "slot": "factory",
+      "livery_flag": false
+    },
+    {
+      "id": "3372-IMG_2863",
+      "source": "assets-raw/factory/3372-IMG_2863.JPG",
+      "path": "site/public/images/factory/3372-IMG_2863.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 67.1,
+      "slot": "factory",
+      "livery_flag": false
+    },
+    {
+      "id": "3373-IMG_2864",
+      "source": "assets-raw/factory/3373-IMG_2864.JPG",
+      "path": "site/public/images/factory/3373-IMG_2864.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 61.9,
+      "slot": "factory",
+      "livery_flag": false
+    },
+    {
+      "id": "3375-IMG_2867",
+      "source": "assets-raw/factory/3375-IMG_2867.JPG",
+      "path": "site/public/images/factory/3375-IMG_2867.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 100.7,
+      "slot": "factory",
+      "livery_flag": false
+    },
+    {
+      "id": "3383-IMG_2878",
+      "source": "assets-raw/factory/3383-IMG_2878.JPG",
+      "path": "site/public/images/factory/3383-IMG_2878.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 71.2,
+      "slot": "factory",
+      "livery_flag": false
+    },
+    {
+      "id": "3419-IMG_3187",
+      "source": "assets-raw/factory/3419-IMG_3187.JPG",
+      "path": "site/public/images/factory/3419-IMG_3187.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 78.4,
+      "slot": "factory",
+      "livery_flag": false
+    },
+    {
+      "id": "3422-IMG_3212",
+      "source": "assets-raw/factory/3422-IMG_3212.JPG",
+      "path": "site/public/images/factory/3422-IMG_3212.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 121.4,
+      "slot": "factory",
+      "livery_flag": false
+    },
+    {
+      "id": "3430-IMG_3233",
+      "source": "assets-raw/factory/3430-IMG_3233.JPG",
+      "path": "site/public/images/factory/3430-IMG_3233.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 85.9,
+      "slot": "factory",
+      "livery_flag": false
+    },
+    {
+      "id": "3621-IMG_3863",
+      "source": "assets-raw/factory/3621-IMG_3863.JPG",
+      "path": "site/public/images/factory/3621-IMG_3863.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 47.8,
+      "slot": "factory",
+      "livery_flag": false
+    },
+    {
+      "id": "4326-20191212_140851",
+      "source": "assets-raw/factory/4326-20191212_140851.jpg",
+      "path": "site/public/images/factory/4326-20191212_140851.webp",
+      "width": 1200,
+      "height": 675,
+      "size_kb": 97.6,
+      "slot": "factory",
+      "livery_flag": false
+    },
+    {
+      "id": "4327-20200710_102937",
+      "source": "assets-raw/factory/4327-20200710_102937.jpg",
+      "path": "site/public/images/factory/4327-20200710_102937.webp",
+      "width": 1200,
+      "height": 1002,
+      "size_kb": 91.5,
+      "slot": "factory",
+      "livery_flag": false
+    },
+    {
+      "id": "GEGAZ_KART_Logo_Master",
+      "source": "assets-raw/logo/GEGAZ_KART_Logo_Master.png",
+      "path": "site/public/images/logo/GEGAZ_KART_Logo_Master.webp",
+      "width": 1920,
+      "height": 919,
+      "size_kb": 114.3,
+      "slot": "logo",
+      "livery_flag": false
+    },
+    {
+      "id": "1897-IMG_20161011_145545",
+      "source": "assets-raw/optional-racing/1897-IMG_20161011_145545.jpg",
+      "path": "site/public/images/optional-racing/1897-IMG_20161011_145545.webp",
+      "width": 1200,
+      "height": 900,
+      "size_kb": 114.7,
+      "slot": "optional-racing",
+      "livery_flag": true
+    },
+    {
+      "id": "1898-IMG_20161011_145602",
+      "source": "assets-raw/optional-racing/1898-IMG_20161011_145602.jpg",
+      "path": "site/public/images/optional-racing/1898-IMG_20161011_145602.webp",
+      "width": 1200,
+      "height": 900,
+      "size_kb": 99.8,
+      "slot": "optional-racing",
+      "livery_flag": true
+    },
+    {
+      "id": "2546-0001jpg",
+      "source": "assets-raw/optional-racing/2546-0001jpg.jpg",
+      "path": "site/public/images/optional-racing/2546-0001jpg.webp",
+      "width": 1200,
+      "height": 851,
+      "size_kb": 96.8,
+      "slot": "optional-racing",
+      "livery_flag": true
+    },
+    {
+      "id": "3141-IMG_3735",
+      "source": "assets-raw/optional-racing/3141-IMG_3735.JPG",
+      "path": "site/public/images/optional-racing/3141-IMG_3735.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 84.7,
+      "slot": "optional-racing",
+      "livery_flag": true
+    },
+    {
+      "id": "3145-IMG_3739",
+      "source": "assets-raw/optional-racing/3145-IMG_3739.JPG",
+      "path": "site/public/images/optional-racing/3145-IMG_3739.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 69.5,
+      "slot": "optional-racing",
+      "livery_flag": true
+    },
+    {
+      "id": "3148-IMG_3742",
+      "source": "assets-raw/optional-racing/3148-IMG_3742.JPG",
+      "path": "site/public/images/optional-racing/3148-IMG_3742.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 68.1,
+      "slot": "optional-racing",
+      "livery_flag": true
+    },
+    {
+      "id": "3269-IMG_7154",
+      "source": "assets-raw/optional-racing/3269-IMG_7154.JPG",
+      "path": "site/public/images/optional-racing/3269-IMG_7154.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 61.5,
+      "slot": "optional-racing",
+      "livery_flag": true
+    },
+    {
+      "id": "3275-IMG_7160",
+      "source": "assets-raw/optional-racing/3275-IMG_7160.JPG",
+      "path": "site/public/images/optional-racing/3275-IMG_7160.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 32.5,
+      "slot": "optional-racing",
+      "livery_flag": true
+    },
+    {
+      "id": "3303-IMG_7189",
+      "source": "assets-raw/optional-racing/3303-IMG_7189.JPG",
+      "path": "site/public/images/optional-racing/3303-IMG_7189.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 75.4,
+      "slot": "optional-racing",
+      "livery_flag": true
+    },
+    {
+      "id": "3309-0001",
+      "source": "assets-raw/optional-racing/3309-0001.jpg",
+      "path": "site/public/images/optional-racing/3309-0001.webp",
+      "width": 1200,
+      "height": 715,
+      "size_kb": 52.7,
+      "slot": "optional-racing",
+      "livery_flag": true
+    },
+    {
+      "id": "3341-IMG_7344",
+      "source": "assets-raw/optional-racing/3341-IMG_7344.JPG",
+      "path": "site/public/images/optional-racing/3341-IMG_7344.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 44.5,
+      "slot": "optional-racing",
+      "livery_flag": true
+    },
+    {
+      "id": "3396-IMG_2899",
+      "source": "assets-raw/optional-racing/3396-IMG_2899.JPG",
+      "path": "site/public/images/optional-racing/3396-IMG_2899.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 120.9,
+      "slot": "optional-racing",
+      "livery_flag": true
+    },
+    {
+      "id": "3401-IMG_2905",
+      "source": "assets-raw/optional-racing/3401-IMG_2905.JPG",
+      "path": "site/public/images/optional-racing/3401-IMG_2905.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 84.3,
+      "slot": "optional-racing",
+      "livery_flag": true
+    },
+    {
+      "id": "3403-IMG_2907",
+      "source": "assets-raw/optional-racing/3403-IMG_2907.JPG",
+      "path": "site/public/images/optional-racing/3403-IMG_2907.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 119.6,
+      "slot": "optional-racing",
+      "livery_flag": true
+    },
+    {
+      "id": "3411-IMG_2915",
+      "source": "assets-raw/optional-racing/3411-IMG_2915.JPG",
+      "path": "site/public/images/optional-racing/3411-IMG_2915.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 92.5,
+      "slot": "optional-racing",
+      "livery_flag": true
+    },
+    {
+      "id": "3412-IMG_2916",
+      "source": "assets-raw/optional-racing/3412-IMG_2916.JPG",
+      "path": "site/public/images/optional-racing/3412-IMG_2916.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 79.3,
+      "slot": "optional-racing",
+      "livery_flag": true
+    },
+    {
+      "id": "3476-IMG_3501",
+      "source": "assets-raw/optional-racing/3476-IMG_3501.JPG",
+      "path": "site/public/images/optional-racing/3476-IMG_3501.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 79.3,
+      "slot": "optional-racing",
+      "livery_flag": true
+    },
+    {
+      "id": "3479-IMG_3504",
+      "source": "assets-raw/optional-racing/3479-IMG_3504.JPG",
+      "path": "site/public/images/optional-racing/3479-IMG_3504.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 69.0,
+      "slot": "optional-racing",
+      "livery_flag": true
+    },
+    {
+      "id": "3483-IMG_3516",
+      "source": "assets-raw/optional-racing/3483-IMG_3516.JPG",
+      "path": "site/public/images/optional-racing/3483-IMG_3516.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 40.5,
+      "slot": "optional-racing",
+      "livery_flag": true
+    },
+    {
+      "id": "3486-IMG_3519",
+      "source": "assets-raw/optional-racing/3486-IMG_3519.JPG",
+      "path": "site/public/images/optional-racing/3486-IMG_3519.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 55.2,
+      "slot": "optional-racing",
+      "livery_flag": true
+    },
+    {
+      "id": "3487-IMG_3520",
+      "source": "assets-raw/optional-racing/3487-IMG_3520.JPG",
+      "path": "site/public/images/optional-racing/3487-IMG_3520.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 37.7,
+      "slot": "optional-racing",
+      "livery_flag": true
+    },
+    {
+      "id": "3495-IMG_3531",
+      "source": "assets-raw/optional-racing/3495-IMG_3531.JPG",
+      "path": "site/public/images/optional-racing/3495-IMG_3531.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 71.3,
+      "slot": "optional-racing",
+      "livery_flag": true
+    },
+    {
+      "id": "3500-IMG_3538",
+      "source": "assets-raw/optional-racing/3500-IMG_3538.JPG",
+      "path": "site/public/images/optional-racing/3500-IMG_3538.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 117.4,
+      "slot": "optional-racing",
+      "livery_flag": true
+    },
+    {
+      "id": "3502-IMG_3542",
+      "source": "assets-raw/optional-racing/3502-IMG_3542.JPG",
+      "path": "site/public/images/optional-racing/3502-IMG_3542.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 83.4,
+      "slot": "optional-racing",
+      "livery_flag": true
+    },
+    {
+      "id": "3510-IMG_3554",
+      "source": "assets-raw/optional-racing/3510-IMG_3554.JPG",
+      "path": "site/public/images/optional-racing/3510-IMG_3554.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 92.8,
+      "slot": "optional-racing",
+      "livery_flag": true
+    },
+    {
+      "id": "3513-IMG_3557",
+      "source": "assets-raw/optional-racing/3513-IMG_3557.JPG",
+      "path": "site/public/images/optional-racing/3513-IMG_3557.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 106.1,
+      "slot": "optional-racing",
+      "livery_flag": true
+    },
+    {
+      "id": "3514-IMG_3558",
+      "source": "assets-raw/optional-racing/3514-IMG_3558.JPG",
+      "path": "site/public/images/optional-racing/3514-IMG_3558.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 104.9,
+      "slot": "optional-racing",
+      "livery_flag": true
+    },
+    {
+      "id": "3515-IMG_3559",
+      "source": "assets-raw/optional-racing/3515-IMG_3559.JPG",
+      "path": "site/public/images/optional-racing/3515-IMG_3559.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 112.0,
+      "slot": "optional-racing",
+      "livery_flag": true
+    },
+    {
+      "id": "3516-IMG_3560",
+      "source": "assets-raw/optional-racing/3516-IMG_3560.JPG",
+      "path": "site/public/images/optional-racing/3516-IMG_3560.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 108.1,
+      "slot": "optional-racing",
+      "livery_flag": true
+    },
+    {
+      "id": "3519-IMG_3564",
+      "source": "assets-raw/optional-racing/3519-IMG_3564.JPG",
+      "path": "site/public/images/optional-racing/3519-IMG_3564.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 92.8,
+      "slot": "optional-racing",
+      "livery_flag": true
+    },
+    {
+      "id": "3521-IMG_3566",
+      "source": "assets-raw/optional-racing/3521-IMG_3566.JPG",
+      "path": "site/public/images/optional-racing/3521-IMG_3566.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 92.3,
+      "slot": "optional-racing",
+      "livery_flag": true
+    },
+    {
+      "id": "3525-IMG_3574",
+      "source": "assets-raw/optional-racing/3525-IMG_3574.JPG",
+      "path": "site/public/images/optional-racing/3525-IMG_3574.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 45.6,
+      "slot": "optional-racing",
+      "livery_flag": true
+    },
+    {
+      "id": "3528-IMG_3579",
+      "source": "assets-raw/optional-racing/3528-IMG_3579.JPG",
+      "path": "site/public/images/optional-racing/3528-IMG_3579.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 91.1,
+      "slot": "optional-racing",
+      "livery_flag": true
+    },
+    {
+      "id": "3544-IMG_3606",
+      "source": "assets-raw/optional-racing/3544-IMG_3606.JPG",
+      "path": "site/public/images/optional-racing/3544-IMG_3606.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 66.8,
+      "slot": "optional-racing",
+      "livery_flag": true
+    },
+    {
+      "id": "3545-IMG_3608",
+      "source": "assets-raw/optional-racing/3545-IMG_3608.JPG",
+      "path": "site/public/images/optional-racing/3545-IMG_3608.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 38.9,
+      "slot": "optional-racing",
+      "livery_flag": true
+    },
+    {
+      "id": "3546-IMG_3611",
+      "source": "assets-raw/optional-racing/3546-IMG_3611.JPG",
+      "path": "site/public/images/optional-racing/3546-IMG_3611.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 80.3,
+      "slot": "optional-racing",
+      "livery_flag": true
+    },
+    {
+      "id": "3548-IMG_3613",
+      "source": "assets-raw/optional-racing/3548-IMG_3613.JPG",
+      "path": "site/public/images/optional-racing/3548-IMG_3613.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 88.6,
+      "slot": "optional-racing",
+      "livery_flag": true
+    },
+    {
+      "id": "3564-IMG_3685",
+      "source": "assets-raw/optional-racing/3564-IMG_3685.JPG",
+      "path": "site/public/images/optional-racing/3564-IMG_3685.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 76.6,
+      "slot": "optional-racing",
+      "livery_flag": true
+    },
+    {
+      "id": "3569-IMG_3690",
+      "source": "assets-raw/optional-racing/3569-IMG_3690.JPG",
+      "path": "site/public/images/optional-racing/3569-IMG_3690.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 75.0,
+      "slot": "optional-racing",
+      "livery_flag": true
+    },
+    {
+      "id": "3577-IMG_3809",
+      "source": "assets-raw/optional-racing/3577-IMG_3809.JPG",
+      "path": "site/public/images/optional-racing/3577-IMG_3809.webp",
+      "width": 1200,
+      "height": 800,
+      "size_kb": 71.3,
+      "slot": "optional-racing",
+      "livery_flag": true
+    },
+    {
+      "id": "1901-IMG_20161012_163926",
+      "source": "assets-raw/shipping/1901-IMG_20161012_163926.jpg",
+      "path": "site/public/images/shipping/1901-IMG_20161012_163926.webp",
+      "width": 1200,
+      "height": 900,
+      "size_kb": 129.5,
+      "slot": "shipping",
+      "livery_flag": false
+    },
+    {
+      "id": "1902-IMG_20161017_144705",
+      "source": "assets-raw/shipping/1902-IMG_20161017_144705.jpg",
+      "path": "site/public/images/shipping/1902-IMG_20161017_144705.webp",
+      "width": 1200,
+      "height": 900,
+      "size_kb": 223.3,
+      "slot": "shipping",
+      "livery_flag": false
+    },
+    {
+      "id": "2541-DSCN3968",
+      "source": "assets-raw/shipping/2541-DSCN3968.JPG",
+      "path": "site/public/images/shipping/2541-DSCN3968.webp",
+      "width": 1200,
+      "height": 900,
+      "size_kb": 144.4,
+      "slot": "shipping",
+      "livery_flag": false
+    }
+  ]
+}
