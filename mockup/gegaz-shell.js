@@ -254,18 +254,49 @@
   if (waForm) {
     const statusBox = document.getElementById("form-status");
     const submitBtn = document.getElementById("form-submit-btn");
+    const nameEl = document.getElementById("f-name");
+    const orgEl = document.getElementById("f-org");
+    const topicEl = document.getElementById("f-topic");
+    const msgEl = document.getElementById("f-msg");
+    const requiredFields = [nameEl, topicEl, msgEl].filter(Boolean);
+
+    requiredFields.forEach((field) => {
+      const clearErr = () => {
+        if ((field.value || "").trim()) {
+          field.removeAttribute("aria-invalid");
+          field.removeAttribute("aria-describedby");
+        }
+      };
+      field.addEventListener("input", clearErr);
+      field.addEventListener("change", clearErr);
+    });
+
     waForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const dict = getMergedDict(currentLang);
-      const name = (document.getElementById("f-name").value || "").trim();
-      const org = (document.getElementById("f-org").value || "").trim();
-      const topic = (document.getElementById("f-topic").value || "").trim();
-      const msg = (document.getElementById("f-msg").value || "").trim();
+      const name = (nameEl.value || "").trim();
+      const org = (orgEl.value || "").trim();
+      const topic = (topicEl.value || "").trim();
+      const msg = (msgEl.value || "").trim();
 
-      if (!name || !topic || !msg) {
+      const invalid = [];
+      requiredFields.forEach((field) => {
+        const empty = !(field.value || "").trim();
+        if (empty) {
+          field.setAttribute("aria-invalid", "true");
+          field.setAttribute("aria-describedby", "form-status");
+          invalid.push(field);
+        } else {
+          field.removeAttribute("aria-invalid");
+          field.removeAttribute("aria-describedby");
+        }
+      });
+
+      if (invalid.length > 0) {
         statusBox.hidden = false;
         statusBox.setAttribute("data-state", "error");
         statusBox.textContent = dict.formErr;
+        invalid[0].focus();
         return;
       }
 
