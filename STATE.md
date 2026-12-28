@@ -1,19 +1,28 @@
-# STATE.md — `gegaz-web` Handover & Verification Ledger
+# GEGAZ Karting | Handover and verification ledger
 
-**Last updated:** 2026-12-28 (WIB)
-**Branch:** `main` (`origin/main`)
-**Current Phase:** Fase 3 Complete (Stage A + Stage B) — **Awaiting Owner ACC before Fase 4**
-**Fase 4 Status:** **NOT STARTED** (blocked on explicit Owner ACC per `AGENTS.md` / `STEP-BY-STEP.md`)
+**28 December 2026 · main · Fase 4 production build verified locally**
 
----
+Owner authorized Fase 4 directly on main from `95f4c43`. The next release action is owner review of the production captures. No Cloudflare deployment or DNS changes in this phase.
 
-## 1. Locked Design & Content Baseline
+## 1. Current production baseline
 
-- **Theme System:** Dual-Theme v2.0 (`DESIGN.md`) — Light Mode default (`#F7F9FC` / `#FFFFFF`) + Dark Mode toggle (`#090D14` / `#111827`, `localStorage` key `gegaz-theme`), contextual always-dark Navy bands (`#08111F` Deep Navy Hero/Closing CTA/Footer, `#0B1F3A` Factory Navy), single spot-color **Racing Pink** (`#D9166F` Light / `#F43F8E` Dark, `< 10%` viewport), cyan restricted strictly to `2px` structural datum hairlines and `:focus-visible`.
-- **Modern Web Guidance:** `:root` mirrors `<meta name="color-scheme">` via `:root:has(> head > meta[name="color-scheme"][content="..."])`; always-dark bands set `color-scheme: only dark;`; Popover API (`popover="auto"`) + CSS Anchor Positioning fallback on `Produk` nav menu.
-- **Logo Discipline:** Auto-swap `GEGAZ_KART_Logo_transparent.webp` (Light) / `GEGAZ_KART_Logo_dark.webp` (Dark) in header & mobile drawer; `GEGAZ_KART_Logo_dark.webp` exclusively in Deep Navy footer across all 5 pages. Zero `GEGAZ_KART_Logo_Master.webp`.
-- **Surface Hygiene:** `0` CSS gradients, `0` `box-shadow`, `0` neon glow, `backdrop-filter: blur(8px)` on 1 element only (`.site-header`), `0` em dashes (`—`), `0` `optional-racing/` photos, `0` `#3419` / `#4114`.
-- **Factual Anchor:** Starting price `Mulai dari Rp 35 juta` / `Starting from IDR 35M`, capacity `50 unit/bulan`, tube `OD 32 mm`, Honda event `15 unit`, heritage `1999`, workshop Sertajaya Cikarang (`https://maps.app.goo.gl/67yAuAZ6egbiyxzc6?g_st=ac`), WhatsApp `+62 815 1197 7397`, bilingual `ID | EN`.
+- [DESIGN.md](DESIGN.md) records the twice-locked Racing Pink decision. Light uses `#D9166F`, dark uses `#F43F8E` for spot accents. White on `#D9166F` is the shared primary CTA in both themes, measured at 4.89∶1.
+- Truly light means every section follows the light palette, including the masthead, factory proof, closing CTA and footer. Header, mobile menu and footer switch between the transparent light and outlined dark WebP logos.
+- Vite produces five static routes from [site](site/README.md) with a shared HTML layout, self-hosted fonts, approved responsive WebPs, canonical and OG tags. The source collection remains intact. The build publishes referenced files only.
+- ID and EN, light and dark persist independently. The 18 product specifications carry 16 factory labels and two reference estimates. Photo references and internal confirmations are absent from the public table.
+- WhatsApp +62 815 1197 7397, icad.albanna@gegazgokart.com, Mulai dari Rp 35 juta, workshop in Sertajaya at -6.296392, 107.181776. The historic rental track is closed.
+
+### Verification
+
+| Check | Production result |
+| --- | --- |
+| Chrome DevTools MCP stdio | 5 routes × 3 sizes × 2 themes. No horizontal overflow, console errors, warnings, failed requests, broken images or visible targets below 44 × 44 px. |
+| Lighthouse CLI 13.9.1 | All five pages scored 100 Performance, 100 Accessibility, 100 Best Practices and 100 SEO on both mobile and desktop presets. |
+| DevTools MCP Lighthouse 13.8.0 | Desktop Accessibility, Best Practices and SEO all 100 on all five pages. Performance excluded by this tool. |
+| Contrast | All 19 text pairs passed. Estimated peak spot coverage 6.36%. |
+| Antislop after | Four blocks passed. [Report](anti-slop/audit-001-2026-12-28.md), [screenshots](anti-slop/shots/), [viewport results](anti-slop/views.csv), [contrast](anti-slop/contrast.csv), [Lighthouse](anti-slop/lighthouse.csv). |
+
+Scores are local lab observations with the default language and theme. Link destinations were checked against the approved brief. External service availability, real messages, live share previews and physical-device verification remain outside this local build.
 
 ---
 
@@ -23,7 +32,7 @@
 | :--- | :--- | :--- |
 | Fase 3 Initial | `ade67c6` | Dual-theme upgrade on `home-v4` + 4 inner mockup pages |
 | **Stage A** | `75c7b67` | Align `DESIGN.md`, `mockup/gegaz-theme.css`, `mockup/home-v4.html` Dual-Theme v2.0 Racing Pink rhythm, oversized `Chakra Petch` metrics (`RP 35 JT`, `50 UNIT/BLN`, `OD 32 MM`, `15 UNIT`), MWG `color-scheme`, zero gradients, and `home-v4` light/dark `1440`/`768`/`375` screenshots |
-| **Stage B** | *(this commit)* | Align all 4 inner pages (`products.html`, `business-package.html`, `factory.html`, `contact.html`) + `mockup/gegaz-shell.js` + `STATE.md`: photo disclosures, 4-group 18-row spec table + 2 WA buttons, factory 5-photo fabrication rail (`3383`) + 4-photo 2017-2018 archive (`3338`) + `15 UNIT`/`1999`/`2026` spot markers + dark-only footer logo, contact `aria-invalid` + first-invalid focus, complete ID/EN i18n parity (`0` missing, `0` drift), and `1440`/`768`/`375` light+dark screenshots for all 4 inner pages |
+| **Stage B** | `95f4c43` | Align all 4 inner pages (`products.html`, `business-package.html`, `factory.html`, `contact.html`) + `mockup/gegaz-shell.js` + `STATE.md`: photo disclosures, 4-group 18-row spec table + 2 WA buttons, factory 5-photo fabrication rail (`3383`) + 4-photo 2017-2018 archive (`3338`) + `15 UNIT`/`1999`/`2026` spot markers + dark-only footer logo, contact `aria-invalid` + first-invalid focus, complete ID/EN i18n parity (`0` missing, `0` drift), and `1440`/`768`/`375` light+dark screenshots for all 4 inner pages |
 
 ---
 
@@ -41,7 +50,7 @@ Shared assets: `mockup/gegaz-theme.css`, `mockup/gegaz-shell.js`.
 
 ---
 
-## 4. Verification Evidence Summary
+## 4. Fase 3 mockup verification (historical)
 
 - **Chrome DevTools MCP (stdio, headless Chromium):**
   - All 5 pages checked at `1440x900`, `768x1024`, and `375x812` in both `light` and `dark` modes: `overflowX = 0`, `smallTargets (<44px) = 0`, `gradients = 0`, `emDashes = 0`, `masterLogo = 0`, `optionalRacing = 0`, `forbidden3419 = 0`, `console errors/warnings = 0`.
@@ -52,8 +61,3 @@ Shared assets: `mockup/gegaz-theme.css`, `mockup/gegaz-shell.js`.
   - Full 4-block Delivery Gate **PASS** across all 5 pages (`0` FAIL items).
 
 ---
-
-## 5. Next Action (Blocked Until Owner ACC)
-
-1. Owner reviews all 5 mockup pages (`mockup/shots/*-{light,dark}-{desktop,tablet,mobile}.png`) and gives explicit ACC to close Fase 3.
-2. Only after Owner ACC: begin **Fase 4** production build inside `site/` (self-hosted WOFF2 fonts, responsive WebP, canonical/OG metadata, Lighthouse `>= 90/95/95/95` verification).

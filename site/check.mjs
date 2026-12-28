@@ -1,0 +1,52 @@
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+
+const read = file => readFileSync(file, 'utf8');
+const paths = ['/', '/products', '/business-package', '/factory', '/contact'];
+const pages = new Map(paths.map(path => [path, read('dist' + (path === '/' ? '/index' : path) + '.html')]));
+const origin = 'https://gegazgokart.com';
+const files = readdirSync('dist', { recursive: true });
+assert.equal(files.filter(file => file.endsWith('.html')).length, 5);
+assert(!files.some(file => /optional-racing|\/(3419|4114)-|Logo_Master/.test(file)));
+const shared = read('main.js').split('const SHARED_COPY = ')[1].split('};')[0];
+const languages = text => text.split(/\ben: \{/);
+
+for (const [path, html] of pages) {
+  assert.equal(html.match(/<h1\b/g)?.length, 1, path);
+  assert(html.includes('<link rel="canonical" href="' + origin + path + '">'));
+  for (const tag of ['title', 'description', 'url', 'image']) {
+    assert(html.includes('property="og:' + tag + '" content="'), path + ' OG ' + tag);
+  }
+  const image = html.match(/property="og:image" content="([^"]+)"/)[1];
+  assert(existsSync('dist' + new URL(image).pathname), image);
+  assert.doesNotMatch(html, /Terkonfirmasi owner|Owner.confirmed|#(?:3139|3178|2541|1901|1902)|—/i);
+  const copy = languages(html.split('window.GEGAZ_PAGE_COPY = ')[1]);
+  const keys = [...html.matchAll(/data-i18n(?:-[a-z]+)?="(\w+)"/g)].map(m => m[1]);
+  for (const i of [0, 1]) {
+    const dictionary = languages(shared)[i] + '\n' + copy[i];
+    for (const key of keys) {
+      assert(new RegExp('\\b' + key + ':\\s*"[^"]+').test(dictionary), path + ' translation ' + key);
+    }
+  }
+  for (const [tag] of html.matchAll(/<img\b[^>]*>/g)) {
+    for (const attr of ['width', 'height', 'srcset', 'sizes', 'alt']) assert(tag.includes(attr + '="'), tag);
+    for (const [file] of tag.matchAll(/\/images\/[^ ,"\n]+\.webp/g)) assert(existsSync('dist' + file), file);
+  }
+  const links = [...html.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(m => m[1]);
+  for (const link of links) {
+    const url = new URL(link, origin + path);
+    if (url.origin === origin) {
+      assert(pages.has(url.pathname), link);
+      if (url.hash) assert(pages.get(url.pathname).includes('id="' + url.hash.slice(1) + '"'), link);
+    } else if (url.hostname === 'wa.me') assert.equal(url.pathname, '/6281511977397');
+    else assert(['tel:+6281511977397', 'mailto:icad.albanna@gegazgokart.com',
+      'mailto:antok.suryanto@gmail.com', 'https://maps.app.goo.gl/67yAuAZ6egbiyxzc6?g_st=ac',
+      'https://www.instagram.com/gegazkarting/', 'https://www.youtube.com/@gegazkarting2753',
+      'https://www.facebook.com/gegazmanufactura/'].includes(link), link);
+  }
+  console.log(path, new Set(keys).size, 'translation keys,', links.length, 'links checked');
+}
+const products = pages.get('/products');
+assert.equal(products.match(/class="spec-table /g)?.length, 4);
+assert.equal(products.match(/data-i18n="stConf"/g)?.length, 16);
+assert.equal(products.match(/data-i18n="stEst"/g)?.length, 2);

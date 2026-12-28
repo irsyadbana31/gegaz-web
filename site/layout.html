@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("gegaz-theme");
+        if (t !== "light" && t !== "dark") t = "light";
+        document.documentElement.setAttribute("data-theme", t);
+        var m = document.querySelector('meta[name="color-scheme"]');
+        if (m) m.content = t;
+      } catch (e) {}
+    })();
+  </script>
+  <!-- metadata -->
+  <link rel="canonical" href="{{url}}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GEGAZ Karting">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:url" content="{{url}}">
+  <meta property="og:image" content="{{image}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/webp" href="/images/logo/GEGAZ_KART_Logo_transparent.webp">
+  <link rel="preload" as="font" href="/fonts/chakra-petch-latin-700-normal.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/theme.css">
+  <script type="module" src="/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skip">Langsung ke konten utama</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="/" aria-label="GEGAZ Karting">
+        <img sizes="(max-width:1023px) 106px, 196px" class="brand-logo logo-light" src="/images/logo/GEGAZ_KART_Logo_transparent.webp" alt="GEGAZ Karting" width="1200" height="520" loading="eager" decoding="async">
+        <img sizes="(max-width:1023px) 106px, 196px" class="brand-logo logo-dark" src="/images/logo/GEGAZ_KART_Logo_dark.webp" alt="GEGAZ Karting" width="1200" height="520" loading="eager" decoding="async">
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navigasi utama" data-i18n-aria="navLabel">
+        <div class="nav-item">
+          <button type="button" class="nav-drop-btn" id="produk-trigger" popovertarget="produk-menu" aria-expanded="false" aria-controls="produk-menu">
+            <span data-i18n="navProducts">Produk</span>
+            <svg class="nav-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 6l4 4 4-4" stroke-linecap="square" stroke-linejoin="miter"/>
+            </svg>
+          </button>
+          <div class="nav-dropdown" id="produk-menu" popover="auto">
+            <a class="drop-link" href="/products#produk-dewasa">
+              <span data-i18n="dropAdult">Rental Dewasa</span>
+              <span class="drop-meta tabular">200 / 270 cc</span>
+            </a>
+            <a class="drop-link" href="/products#produk-cadet">
+              <span data-i18n="dropCadet">Cadet Anak</span>
+              <span class="drop-meta tabular">160 cc</span>
+            </a>
+            <a class="drop-link" href="/products#produk-racing">
+              <span data-i18n="dropRacing">Racing &amp; Custom</span>
+              <span class="drop-meta">OD 32 mm</span>
+            </a>
+            <a class="drop-link drop-link--all" href="/products">
+              <span data-i18n="dropAll">Semua Produk &amp; Spek</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a class="nav-link" href="/business-package" data-i18n="navBusiness">Paket Bisnis</a>
+        </div>
+        <div class="nav-item">
+          <a class="nav-link" href="/contact" data-i18n="navContact">Kontak</a>
+        </div>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Pilih bahasa" data-i18n-aria="langLabel">
+          <button type="button" class="lang-btn" data-lang="id" aria-pressed="true">ID</button>
+          <span aria-hidden="true">|</span>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Aktifkan tema gelap">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </button>
+
+        <a class="btn-primary" data-wa="general" href="https://wa.me/6281511977397?text=Halo%20GEGAZ%20Karting%2C%20saya%20ingin%20menanyakan%20informasi%20unit%20dan%20penawaran%20harga." target="_blank" rel="noopener noreferrer" data-i18n="headerCta">Minta Penawaran</a>
+
+        <button type="button" class="mobile-menu-btn" id="menu-open" aria-expanded="false" aria-controls="mobile-drawer" data-i18n="menuOpen">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <dialog class="mobile-drawer" id="mobile-drawer" data-i18n-aria="navLabel" aria-label="Navigasi utama">
+    <div class="drawer-head">
+      <img sizes="(max-width:1023px) 106px, 196px" class="brand-logo logo-light" src="/images/logo/GEGAZ_KART_Logo_transparent.webp" alt="GEGAZ Karting" width="1200" height="520" loading="eager" decoding="async">
+      <img sizes="(max-width:1023px) 106px, 196px" class="brand-logo logo-dark" src="/images/logo/GEGAZ_KART_Logo_dark.webp" alt="GEGAZ Karting" width="1200" height="520" loading="eager" decoding="async">
+      <button type="button" class="mobile-menu-btn" id="menu-close" style="display:inline-flex" data-i18n="menuClose">Tutup</button>
+    </div>
+    <nav class="drawer-nav" data-i18n-aria="navLabel" aria-label="Navigasi utama">
+      <span class="drawer-group-label" data-i18n="navProducts">Produk</span>
+      <a class="drawer-link sub" href="/products#produk-dewasa" data-i18n="dropAdult">Rental Dewasa</a>
+      <a class="drawer-link sub" href="/products#produk-cadet" data-i18n="dropCadet">Cadet Anak</a>
+      <a class="drawer-link sub" href="/products#produk-racing" data-i18n="dropRacing">Racing &amp; Custom</a>
+      <a class="drawer-link sub" href="/products" data-i18n="dropAll">Semua Produk &amp; Spek</a>
+      <a class="drawer-link" href="/business-package" data-i18n="navBusiness">Paket Bisnis</a>
+      <a class="drawer-link" href="/factory" data-i18n="navFactory">Pabrik &amp; Profil</a>
+      <a class="drawer-link" href="/contact" data-i18n="navContact">Kontak</a>
+    </nav>
+    <div class="drawer-foot">
+      <a class="btn-primary" data-wa="general" href="https://wa.me/6281511977397?text=Halo%20GEGAZ%20Karting%2C%20saya%20ingin%20menanyakan%20informasi%20unit%20dan%20penawaran%20harga." target="_blank" rel="noopener noreferrer" data-i18n="headerCta">Minta Penawaran</a>
+
+    </div>
+  </dialog>
+
+  <!-- content -->
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <img sizes="196px" class="footer-logo logo-light" src="/images/logo/GEGAZ_KART_Logo_transparent.webp" alt="GEGAZ Karting" width="1200" height="520" loading="lazy" decoding="async">
+          <img sizes="196px" class="footer-logo logo-dark" src="/images/logo/GEGAZ_KART_Logo_dark.webp" alt="GEGAZ Karting" width="1200" height="520" loading="lazy" decoding="async">
+          <p class="footer-desc" data-i18n="footDesc">PT GEGAZ Gokart Manufactura (GEGAZ Karting). Manufaktur gokart, paket bisnis sirkuit rental, dan pengadaan armada event di Sertajaya, Cikarang, Kab. Bekasi, Jawa Barat.</p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading" data-i18n="footNavHead">Navigasi</h3>
+          <ul class="footer-list">
+            <li><a class="footer-link" href="/" data-i18n="footHome">Beranda</a></li>
+            <li><a class="footer-link" href="/products" data-i18n="navProducts">Produk</a></li>
+            <li><a class="footer-link" href="/business-package" data-i18n="navBusiness">Paket Bisnis</a></li>
+            <li><a class="footer-link" href="/factory" data-i18n="navFactory">Pabrik &amp; Profil</a></li>
+            <li><a class="footer-link" href="/contact" data-i18n="navContact">Kontak</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading" data-i18n="footContactHead">Kontak Langsung</h3>
+          <ul class="footer-list">
+            <li>
+              <a class="footer-link tabular" data-wa="general" href="https://wa.me/6281511977397?text=Halo%20GEGAZ%20Karting%2C%20saya%20ingin%20menanyakan%20informasi%20unit%20dan%20penawaran%20harga." target="_blank" rel="noopener noreferrer">WhatsApp:&nbsp;<span class="wa-num">+62 815 1197 7397</span></a>
+            </li>
+            <li><a class="footer-link" href="mailto:icad.albanna@gegazgokart.com">icad.albanna@gegazgokart.com</a></li>
+            <li><a class="footer-link" href="mailto:antok.suryanto@gmail.com">antok.suryanto@gmail.com</a></li>
+            <li style="padding-block:6px" class="tabular" data-i18n="footHours">Senin - Sabtu, 08.00 - 17.00 WIB (Minggu tutup)</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading" data-i18n="footLocHead">Workshop &amp; Sosial</h3>
+          <ul class="footer-list">
+            <li style="padding-block:4px" data-i18n="footAddr">Sertajaya, Cikarang, Kab. Bekasi, Jawa Barat</li>
+            <li><a class="footer-link" href="https://maps.app.goo.gl/67yAuAZ6egbiyxzc6?g_st=ac" target="_blank" rel="noopener noreferrer" data-i18n="footMaps">Buka Pin Workshop di Google Maps</a></li>
+            <li><a class="footer-link" href="https://www.instagram.com/gegazkarting/" target="_blank" rel="noopener noreferrer">Instagram: @gegazkarting</a></li>
+            <li><a class="footer-link" href="https://www.youtube.com/@gegazkarting2753" target="_blank" rel="noopener noreferrer">YouTube: @gegazkarting2753</a></li>
+            <li><a class="footer-link" href="https://www.facebook.com/gegazmanufactura/" target="_blank" rel="noopener noreferrer">Facebook: gegazmanufactura</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span class="spot-marker tabular">2026</span> PT GEGAZ Gokart Manufactura. Sertajaya, Cikarang, Bekasi.</span>
+        <span data-i18n="footNote">Workshop manufaktur aktif. Sirkuit publik lama sudah tidak beroperasi.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

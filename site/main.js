@@ -1,0 +1,361 @@
+if (!("popover" in HTMLElement.prototype)) import("@oddbird/popover-polyfill");
+
+(function () {
+  const WA_BASE = "https://wa.me/6281511977397?text=";
+
+  const WA_TEXT = {
+    id: {
+      adult: "Halo Pak Antok, mohon penawaran Rental Kart Dewasa 200 cc atau 270 cc.",
+      cadet: "Halo Pak Antok, mohon penawaran Cadet 160 cc.",
+      custom: "Halo Pak Antok, saya ingin mendiskusikan konfigurasi Racing & Custom.",
+      general: "Halo GEGAZ Karting, saya ingin menanyakan informasi unit dan penawaran harga.",
+      unit: "Halo Pak Antok, saya tertarik membeli unit gokart GEGAZ (Cadet 160 cc / Dewasa 200 cc / 270 cc / Racing Custom). Mohon kirimkan penawaran lengkap.",
+      spec: "Halo Pak Antok, mohon kirimkan spec sheet resmi unit gokart GEGAZ beserta detail dimensi dan opsi warna.",
+      business: "Halo Pak Antok, saya berencana membuka sirkuit gokart rental (min. 10 unit). Mohon jadwal konsultasi paket bisnis turnkey, kebutuhan lahan, dan estimasi biaya.",
+      visit: "Halo GEGAZ Karting, saya ingin menanyakan pengadaan armada event/korporat, ketersediaan sparepart, atau jadwal kunjungan workshop di Sertajaya, Cikarang."
+    },
+    en: {
+      adult: "Hello Mr. Antok, please quote the Adult Rental Kart (200 cc or 270 cc).",
+      cadet: "Hello Mr. Antok, please quote the Cadet 160 cc.",
+      custom: "Hello Mr. Antok, I would like to discuss a custom kart build.",
+      general: "Hello GEGAZ Karting, I would like to ask about your kart models and pricing.",
+      unit: "Hello Mr. Antok, I am interested in buying GEGAZ karts (Cadet 160 cc / Adult 200 cc / 270 cc / Racing Custom). Please share a full quote.",
+      spec: "Hello Mr. Antok, please share the official spec sheet for GEGAZ karts including detailed dimensions and color options.",
+      business: "Hello Mr. Antok, I am planning to open a rental kart circuit (min. 10 units). Please share details for a turnkey consultation, site area guidance, and cost estimate.",
+      visit: "Hello GEGAZ Karting, I would like to ask about corporate/event fleet supply, spare parts availability, or scheduling a workshop visit in Sertajaya, Cikarang."
+    }
+  };
+
+  const SHARED_COPY = {
+    id: {
+      skip: "Langsung ke konten utama",
+      navLabel: "Navigasi utama",
+      langLabel: "Pilih bahasa",
+      navProducts: "Produk",
+      dropAdult: "Rental Dewasa",
+      dropCadet: "Cadet Anak",
+      dropRacing: "Racing & Custom",
+      dropAll: "Semua Produk & Spek",
+      navBusiness: "Paket Bisnis",
+      navContact: "Kontak",
+      navFactory: "Pabrik & Profil",
+      headerCta: "Minta Penawaran",
+      menuOpen: "Menu",
+      menuClose: "Tutup",
+      themeToDark: "Aktifkan tema gelap",
+      themeToLight: "Aktifkan tema terang",
+      ctaTitle: "Butuh penawaran unit, armada event, atau diskusi lahan sirkuit?",
+      ctaBody: "Kirim kebutuhan jumlah armada, kota lokasi, atau pertanyaan suku cadang langsung ke Antok Suryanto melalui WhatsApp. Workshop buka Senin - Sabtu, 08.00 - 17.00 WIB (Minggu tutup).",
+      ctaPrefix: "Chat WhatsApp",
+      ctaOr: "Atau email:",
+      footDesc: "PT GEGAZ Gokart Manufactura (GEGAZ Karting). Manufaktur gokart, paket bisnis sirkuit rental, dan pengadaan armada event di Sertajaya, Cikarang, Kab. Bekasi, Jawa Barat.",
+      footNavHead: "Navigasi",
+      footHome: "Beranda",
+      footContactHead: "Kontak Langsung",
+      footHours: "Senin - Sabtu, 08.00 - 17.00 WIB (Minggu tutup)",
+      footLocHead: "Workshop & Sosial",
+      footAddr: "Sertajaya, Cikarang, Kab. Bekasi, Jawa Barat",
+      footMaps: "Buka Pin Workshop di Google Maps",
+      footNote: "Workshop manufaktur aktif. Sirkuit publik lama sudah tidak beroperasi."
+    },
+    en: {
+      skip: "Skip to main content",
+      navLabel: "Main navigation",
+      langLabel: "Select language",
+      navProducts: "Products",
+      dropAdult: "Adult Rental",
+      dropCadet: "Cadet (Junior)",
+      dropRacing: "Racing & Custom",
+      dropAll: "All Karts & Specs",
+      navBusiness: "Business Package",
+      navContact: "Contact",
+      navFactory: "Factory & Heritage",
+      headerCta: "Request Quote",
+      menuOpen: "Menu",
+      menuClose: "Close",
+      themeToDark: "Switch to dark theme",
+      themeToLight: "Switch to light theme",
+      ctaTitle: "Need a unit quote, event fleet, or circuit consultation?",
+      ctaBody: "Send your fleet size, project city, or spare parts inquiry directly to Antok Suryanto on WhatsApp. Workshop hours: Monday - Saturday, 08:00 - 17:00 WIB (Closed Sunday).",
+      ctaPrefix: "Chat WhatsApp",
+      ctaOr: "Or email:",
+      footDesc: "PT GEGAZ Gokart Manufactura (GEGAZ Karting). Kart manufacturer, turnkey rental circuit supplier, and event fleet builder based in Sertajaya, Cikarang, Bekasi, West Java.",
+      footNavHead: "Navigation",
+      footHome: "Home",
+      footContactHead: "Direct Contact",
+      footHours: "Monday - Saturday, 08:00 - 17:00 WIB (Closed Sunday)",
+      footLocHead: "Workshop & Social",
+      footAddr: "Sertajaya, Cikarang, Bekasi, West Java",
+      footMaps: "Open Workshop Pin in Google Maps",
+      footNote: "Active manufacturing workshop. The former public rental circuit is closed."
+    }
+  };
+
+  let currentLang = "id";
+  let currentTheme = document.documentElement.getAttribute("data-theme") || "light";
+
+  function getMergedDict(lang) {
+    const pageCopy = (window.GEGAZ_PAGE_COPY && window.GEGAZ_PAGE_COPY[lang]) || {};
+    return Object.assign({}, SHARED_COPY[lang] || SHARED_COPY.id, pageCopy);
+  }
+
+  function updateThemeButtonLabel() {
+    const dict = getMergedDict(currentLang);
+    const btn = document.getElementById("theme-toggle");
+    if (!btn) return;
+    const isDark = currentTheme === "dark";
+    btn.setAttribute("aria-pressed", isDark ? "true" : "false");
+    btn.setAttribute("aria-label", isDark ? dict.themeToLight : dict.themeToDark);
+  }
+
+  function applyTheme(theme, persist) {
+    currentTheme = theme === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", currentTheme);
+    const metaCs = document.querySelector('meta[name="color-scheme"]');
+    if (metaCs) metaCs.setAttribute("content", currentTheme);
+    if (persist) {
+      try { localStorage.setItem("gegaz-theme", currentTheme); } catch {}
+    }
+    updateThemeButtonLabel();
+  }
+
+  function applyLang(lang, persist) {
+    currentLang = lang === "en" ? "en" : "id";
+    const dict = getMergedDict(currentLang);
+    document.documentElement.lang = currentLang;
+    document.title = dict.title;
+    document.querySelector('[property="og:title"]').content = dict.title;
+    document.querySelector('[property="og:description"]').content = dict.desc;
+    document.querySelector('[property="og:locale"]').content = currentLang === "id" ? "id_ID" : "en_US";
+    const status = document.querySelector("#form-status");
+    if (status && !status.hidden) status.textContent = status.dataset.state === "error" ? dict.formErr : dict.formSuccess;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc && dict.desc) metaDesc.setAttribute("content", dict.desc);
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (dict[key] !== undefined) el.textContent = dict[key];
+    });
+
+    document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-aria");
+      if (dict[key] !== undefined) el.setAttribute("aria-label", dict[key]);
+    });
+
+    document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-alt");
+      if (dict[key] !== undefined) el.setAttribute("alt", dict[key]);
+    });
+
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-placeholder");
+      if (dict[key] !== undefined) el.setAttribute("placeholder", dict[key]);
+    });
+
+    document.querySelectorAll("[data-wa]").forEach((el) => {
+      const kind = el.getAttribute("data-wa");
+      const msg = (WA_TEXT[currentLang] && WA_TEXT[currentLang][kind]) || WA_TEXT.id.general;
+      el.setAttribute("href", WA_BASE + encodeURIComponent(msg));
+    });
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.setAttribute("aria-pressed", btn.dataset.lang === currentLang ? "true" : "false");
+    });
+
+    if (persist) {
+      try { localStorage.setItem("gegaz-lang", currentLang); } catch {}
+    }
+    updateThemeButtonLabel();
+  }
+
+  // Init theme toggle
+  const themeBtn = document.getElementById("theme-toggle");
+  if (themeBtn) {
+    themeBtn.addEventListener("click", () => {
+      applyTheme(currentTheme === "dark" ? "light" : "dark", true);
+    });
+  }
+
+  window.addEventListener("storage", (e) => {
+    if (e.key === "gegaz-theme" && (e.newValue === "light" || e.newValue === "dark")) {
+      applyTheme(e.newValue, false);
+    }
+    if (e.key === "gegaz-lang" && (e.newValue === "id" || e.newValue === "en")) {
+      applyLang(e.newValue, false);
+    }
+  });
+
+  // Init language buttons
+  document.querySelectorAll(".lang-btn").forEach((btn) => {
+    btn.addEventListener("click", () => applyLang(btn.dataset.lang, true));
+  });
+
+  // Init Popover API Produk dropdown
+  const dropTrigger = document.getElementById("produk-trigger");
+  const dropMenu = document.getElementById("produk-menu");
+  if (dropMenu && dropTrigger) {
+    dropMenu.addEventListener("toggle", (e) => {
+      dropTrigger.setAttribute("aria-expanded", e.newState === "open" ? "true" : "false");
+    });
+    dropMenu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        if (typeof dropMenu.hidePopover === "function" && dropTrigger.getAttribute("aria-expanded") === "true") {
+          dropMenu.hidePopover();
+        }
+      });
+    });
+  }
+
+  // Init Mobile Drawer
+  const menuOpen = document.getElementById("menu-open");
+  const menuClose = document.getElementById("menu-close");
+  const drawer = document.getElementById("mobile-drawer");
+  if (menuOpen && menuClose && drawer) {
+    menuOpen.addEventListener("click", () => {
+      drawer.showModal();
+      menuOpen.setAttribute("aria-expanded", "true");
+      menuClose.focus();
+    });
+    drawer.addEventListener("close", () => menuOpen.setAttribute("aria-expanded", "false"));
+    menuClose.addEventListener("click", () => drawer.close());
+    drawer.querySelectorAll("a").forEach(link => link.addEventListener("click", () => drawer.close()));
+    matchMedia("(min-width: 1024px)").addEventListener("change", event => {
+      if (event.matches && drawer.open) drawer.close();
+    });
+  }
+
+  const pin = document.querySelector(".copy-coords");
+  pin?.addEventListener("click", async () => {
+    const coords = "-6.296392, 107.181776";
+    try {
+      await navigator.clipboard.writeText(coords);
+      pin.textContent = getMergedDict(currentLang).copied;
+      setTimeout(() => { pin.textContent = getMergedDict(currentLang).copyPin; }, 2400);
+    } catch {
+      window.prompt(getMergedDict(currentLang).manual, coords);
+    }
+  });
+
+  // Animate once on entry. Content remains visible if the observer never fires.
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("arrived");
+        observer.unobserve(entry.target);
+      }
+    });
+    document.querySelectorAll(".section-head, .split-row, .closing-inner, .pillars-grid, .turnkey-banner, .map-band")
+      .forEach(el => { if (el.getBoundingClientRect().top > innerHeight) observer.observe(el); });
+  }
+
+  // Init WAI-ARIA Hardware Tabs (if present)
+  const tablist = document.querySelector('[role="tablist"]');
+  if (tablist) {
+    const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+    function activateTab(tab, focusIt) {
+      tabs.forEach((t) => {
+        const selected = t === tab;
+        t.setAttribute("aria-selected", selected ? "true" : "false");
+        t.setAttribute("tabindex", selected ? "0" : "-1");
+        const panel = document.getElementById(t.getAttribute("aria-controls"));
+        if (panel) panel.hidden = !selected;
+      });
+      if (focusIt) tab.focus();
+    }
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener("click", () => activateTab(tab, false));
+      tab.addEventListener("keydown", (e) => {
+        let next = null;
+        if (e.key === "ArrowRight") next = tabs[(idx + 1) % tabs.length];
+        else if (e.key === "ArrowLeft") next = tabs[(idx - 1 + tabs.length) % tabs.length];
+        else if (e.key === "Home") next = tabs[0];
+        else if (e.key === "End") next = tabs[tabs.length - 1];
+        if (next) {
+          e.preventDefault();
+          activateTab(next, true);
+        }
+      });
+    });
+  }
+
+  // Init WhatsApp Redirect Inquiry Form (if present on /contact)
+  const waForm = document.getElementById("wa-inquiry-form");
+  if (waForm) {
+    const statusBox = document.getElementById("form-status");
+    const submitBtn = document.getElementById("form-submit-btn");
+    const nameEl = document.getElementById("f-name");
+    const orgEl = document.getElementById("f-org");
+    const topicEl = document.getElementById("f-topic");
+    const msgEl = document.getElementById("f-msg");
+    const requiredFields = [nameEl, topicEl, msgEl].filter(Boolean);
+
+    requiredFields.forEach((field) => {
+      const clearErr = () => {
+        if ((field.value || "").trim()) {
+          field.removeAttribute("aria-invalid");
+          field.removeAttribute("aria-describedby");
+        }
+      };
+      field.addEventListener("input", clearErr);
+      field.addEventListener("change", clearErr);
+    });
+
+    waForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const dict = getMergedDict(currentLang);
+      const name = (nameEl.value || "").trim();
+      const org = (orgEl.value || "").trim();
+      const topic = topicEl.value ? topicEl.selectedOptions[0].textContent.trim() : "";
+      const msg = (msgEl.value || "").trim();
+
+      const invalid = [];
+      requiredFields.forEach((field) => {
+        const empty = !(field.value || "").trim();
+        if (empty) {
+          field.setAttribute("aria-invalid", "true");
+          field.setAttribute("aria-describedby", "form-status");
+          invalid.push(field);
+        } else {
+          field.removeAttribute("aria-invalid");
+          field.removeAttribute("aria-describedby");
+        }
+      });
+
+      if (invalid.length > 0) {
+        statusBox.hidden = false;
+        statusBox.setAttribute("data-state", "error");
+        statusBox.textContent = dict.formErr;
+        invalid[0].focus();
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = dict.formPreparing;
+      const lines = [
+        currentLang === "en" ? "Hello GEGAZ Karting, inquiry via website:" : "Halo GEGAZ Karting, inquiry dari website:",
+        (currentLang === "en" ? "Name: " : "Nama: ") + name,
+        org ? ((currentLang === "en" ? "City / Company: " : "Kota / Perusahaan: ") + org) : "",
+        (currentLang === "en" ? "Topic: " : "Kebutuhan: ") + topic,
+        (currentLang === "en" ? "Details: " : "Detail: ") + msg
+      ].filter(Boolean);
+
+      const url = WA_BASE + encodeURIComponent(lines.join("\n"));
+      statusBox.hidden = false;
+      statusBox.setAttribute("data-state", "success");
+      statusBox.textContent = dict.formSuccess;
+      submitBtn.disabled = false;
+      submitBtn.textContent = dict.formSubmit;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+  }
+
+  // Apply initial theme & language
+  applyTheme(currentTheme, false);
+  let savedLang = "id";
+  try {
+    const stored = localStorage.getItem("gegaz-lang");
+    if (stored === "en" || stored === "id") savedLang = stored;
+  } catch {}
+  applyLang(savedLang, false);
+})();

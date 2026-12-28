@@ -1,0 +1,16 @@
+route,device,runner,version,performance,accessibility,best_practices,seo,lcp_ms,cls
+/,mobile,CLI,13.9.1,100,100,100,100,1804,0
+/,desktop,CLI,13.9.1,100,100,100,100,569,0.000236
+/,desktop,MCP,13.8.0,,100,100,100,,
+/products,mobile,CLI,13.9.1,100,100,100,100,760,0
+/products,desktop,CLI,13.9.1,100,100,100,100,293,0.000236
+/products,desktop,MCP,13.8.0,,100,100,100,,
+/business-package,mobile,CLI,13.9.1,100,100,100,100,950,0
+/business-package,desktop,CLI,13.9.1,100,100,100,100,262,0.000236
+/business-package,desktop,MCP,13.8.0,,100,100,100,,
+/factory,mobile,CLI,13.9.1,100,100,100,100,1886,0
+/factory,desktop,CLI,13.9.1,100,100,100,100,473,0.000236
+/factory,desktop,MCP,13.8.0,,100,100,100,,
+/contact,mobile,CLI,13.9.1,100,100,100,100,757,0
+/contact,desktop,CLI,13.9.1,100,100,100,100,280,0.000236
+/contact,desktop,MCP,13.8.0,,100,100,100,,
