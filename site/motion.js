@@ -5,14 +5,14 @@ import Lenis from "lenis";
 gsap.registerPlugin(ScrollTrigger);
 
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-const REVEAL_SELECTOR = ".section-head, .split-row, .closing-inner, .pillars-grid, .turnkey-banner, .map-band";
+const REVEAL_SELECTOR = ".section-head, .split-row, .closing-inner, .pillars-grid, .turnkey-banner, .location-card";
 const PARALLAX_SELECTOR = [
   ".filmstrip-lead-media",
   ".product-card .photo-box",
   ".turnkey-media-col .photo-box",
   ".page-hero .hero-stage > .photo-box",
   ".split-media .photo-box",
-  ".shipping-grid .photo-figure:last-child .photo-box"
+  ".shipping-feature .photo-box"
 ].join(", ");
 
 let lenis = null;
@@ -285,7 +285,7 @@ function setupProductCardsAndHondaReveal() {
 }
 
 function setupCountUpOnce() {
-  const cells = document.querySelectorAll(".tele-val, .case-big-num");
+  const cells = document.querySelectorAll(".tele-val:not([data-no-count]), .case-big-num:not([data-no-count])");
   cells.forEach(cell => {
     ScrollTrigger.create({
       trigger: cell,

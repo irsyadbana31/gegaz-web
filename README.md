@@ -1,6 +1,6 @@
 # gegaz-web
 
-Website [gegazgokart.com](https://gegazgokart.com) — GEGAZ Karting, manufaktur gokart di Cikarang, Bekasi.
+Website [gegazgokart.com](https://gegazgokart.com) - GEGAZ Karting, manufaktur gokart di Cikarang, Bekasi.
 
 Mulai dari Rp 35 juta. Penawaran lengkap via WhatsApp +62 815 1197 7397.
 

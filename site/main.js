@@ -13,8 +13,8 @@ if (!("popover" in HTMLElement.prototype)) import("@oddbird/popover-polyfill");
       general: "Halo GEGAZ Karting, saya ingin menanyakan informasi unit dan penawaran harga.",
       unit: "Halo Pak Antok, saya tertarik membeli unit gokart GEGAZ (Cadet 160 cc / Dewasa 200 cc / 270 cc / Racing Custom). Mohon kirimkan penawaran lengkap.",
       spec: "Halo Pak Antok, mohon kirimkan spec sheet resmi unit gokart GEGAZ beserta detail dimensi dan opsi warna.",
-      business: "Halo Pak Antok, saya berencana membuka sirkuit gokart rental (min. 10 unit). Mohon jadwal konsultasi paket bisnis turnkey, kebutuhan lahan, dan estimasi biaya.",
-      visit: "Halo GEGAZ Karting, saya ingin menanyakan pengadaan armada event/korporat, ketersediaan sparepart, atau jadwal kunjungan workshop di Sertajaya, Cikarang."
+      business: "Halo Pak Antok, saya berencana membuka sirkuit gokart rental (min. 10 unit). Mohon jadwal konsultasi paket bisnis siap jalan, kebutuhan lahan, dan estimasi biaya.",
+      visit: "Halo GEGAZ Karting, saya ingin menanyakan pengadaan armada event/korporat, ketersediaan suku cadang, atau jadwal kunjungan workshop di Sertajaya, Cikarang."
     },
     en: {
       adult: "Hello Mr. Antok, please quote the Adult Rental Kart (200 cc or 270 cc).",
@@ -23,7 +23,7 @@ if (!("popover" in HTMLElement.prototype)) import("@oddbird/popover-polyfill");
       general: "Hello GEGAZ Karting, I would like to ask about your kart models and pricing.",
       unit: "Hello Mr. Antok, I am interested in buying GEGAZ karts (Cadet 160 cc / Adult 200 cc / 270 cc / Racing Custom). Please share a full quote.",
       spec: "Hello Mr. Antok, please share the official spec sheet for GEGAZ karts including detailed dimensions and color options.",
-      business: "Hello Mr. Antok, I am planning to open a rental kart circuit (min. 10 units). Please share details for a turnkey consultation, site area guidance, and cost estimate.",
+      business: "Hello Mr. Antok, I am planning to open a rental kart circuit (starting at 10 karts). Please share details for track planning, site area guidance, and cost estimate.",
       visit: "Hello GEGAZ Karting, I would like to ask about corporate/event fleet supply, spare parts availability, or scheduling a workshop visit in Sertajaya, Cikarang."
     }
   };
@@ -50,7 +50,7 @@ if (!("popover" in HTMLElement.prototype)) import("@oddbird/popover-polyfill");
       ctaBody: "Kirim kebutuhan jumlah armada, kota lokasi, atau pertanyaan suku cadang langsung ke Antok Suryanto melalui WhatsApp. Workshop buka Senin - Sabtu, 08.00 - 17.00 WIB (Minggu tutup).",
       ctaPrefix: "Chat WhatsApp",
       ctaOr: "Atau email:",
-      footDesc: "PT GEGAZ Gokart Manufactura (GEGAZ Karting). Manufaktur gokart, paket bisnis sirkuit rental, dan pengadaan armada event di Sertajaya, Cikarang, Kab. Bekasi, Jawa Barat.",
+      footDesc: "PT GEGAZ Gokart Manufactura (GEGAZ Karting). Manufaktur gokart sejak 2009, paket sirkuit siap jalan, dan armada event dari Sertajaya, Cikarang, Kab. Bekasi.",
       footNavHead: "Navigasi",
       footHome: "Beranda",
       footContactHead: "Kontak Langsung",
@@ -83,7 +83,7 @@ if (!("popover" in HTMLElement.prototype)) import("@oddbird/popover-polyfill");
       ctaBody: "Send your fleet size, project city, or spare parts inquiry directly to Antok Suryanto on WhatsApp. Workshop hours: Monday - Saturday, 08:00 - 17:00 WIB (Closed Sunday).",
       ctaPrefix: "Chat WhatsApp",
       ctaOr: "Or email:",
-      footDesc: "PT GEGAZ Gokart Manufactura (GEGAZ Karting). Kart manufacturer, turnkey rental circuit supplier, and event fleet builder based in Sertajaya, Cikarang, Bekasi, West Java.",
+      footDesc: "PT GEGAZ Gokart Manufactura (GEGAZ Karting). Building karts in Cikarang since 2009 for rental circuits and corporate events.",
       footNavHead: "Navigation",
       footHome: "Home",
       footContactHead: "Direct Contact",
@@ -130,9 +130,17 @@ if (!("popover" in HTMLElement.prototype)) import("@oddbird/popover-polyfill");
     if (!fleet) return;
     const count = fleet.valueAsNumber;
     const en = currentLang === "en";
+    const pct = Math.round((count / 50) * 100);
     const amount = (count * 35_000_000).toLocaleString(en ? "en-US" : "id-ID");
     document.getElementById("quantity").textContent = count;
-    document.querySelector("output[for=fleet]").value = (en ? "IDR " : "Rp ") + amount;
+    document.querySelector("output[for=fleet]").value = (en ? "IDR\u00A0" : "Rp\u00A0") + amount;
+    const capPct = document.getElementById("cap-pct");
+    if (capPct) capPct.textContent = pct + "%";
+    const capFill = document.getElementById("cap-fill");
+    if (capFill) capFill.style.transform = "scaleX(" + (pct / 100) + ")";
+    document.querySelectorAll(".fleet-tick").forEach(btn => {
+      btn.setAttribute("aria-pressed", Number(btn.dataset.qty) === count ? "true" : "false");
+    });
     const message = en
       ? `Hello Mr. Antok, please quote a fleet of ${count} karts and share the business package details.`
       : `Halo Pak Antok, mohon penawaran untuk ${count} unit gokart beserta rincian paket bisnis.`;
@@ -141,6 +149,12 @@ if (!("popover" in HTMLElement.prototype)) import("@oddbird/popover-polyfill");
   if (fleet) {
     fleet.disabled = false;
     fleet.addEventListener("input", updateEstimate);
+    document.querySelectorAll(".fleet-tick").forEach(btn => {
+      btn.addEventListener("click", () => {
+        fleet.value = btn.dataset.qty;
+        updateEstimate();
+      });
+    });
     window.addEventListener("pageshow", updateEstimate);
   }
 
@@ -254,10 +268,11 @@ if (!("popover" in HTMLElement.prototype)) import("@oddbird/popover-polyfill");
   const pin = document.querySelector(".copy-coords");
   pin?.addEventListener("click", async () => {
     const coords = "-6.296392, 107.181776";
+    const label = pin.querySelector(".copy-coords-label") || pin;
     try {
       await navigator.clipboard.writeText(coords);
-      pin.textContent = getMergedDict(currentLang).copied;
-      setTimeout(() => { pin.textContent = getMergedDict(currentLang).copyPin; }, 2400);
+      label.textContent = getMergedDict(currentLang).copied;
+      setTimeout(() => { label.textContent = getMergedDict(currentLang).copyPin; }, 2400);
     } catch {
       window.prompt(getMergedDict(currentLang).manual, coords);
     }
@@ -313,6 +328,7 @@ if (!("popover" in HTMLElement.prototype)) import("@oddbird/popover-polyfill");
   if (waForm) {
     const statusBox = document.getElementById("form-status");
     const submitBtn = document.getElementById("form-submit-btn");
+    const submitLabel = document.getElementById("form-submit-label") || submitBtn;
     const nameEl = document.getElementById("f-name");
     const orgEl = document.getElementById("f-org");
     const topicEl = document.getElementById("f-topic");
@@ -360,7 +376,7 @@ if (!("popover" in HTMLElement.prototype)) import("@oddbird/popover-polyfill");
       }
 
       submitBtn.disabled = true;
-      submitBtn.textContent = dict.formPreparing;
+      submitLabel.textContent = dict.formPreparing;
       const lines = [
         currentLang === "en" ? "Hello GEGAZ Karting, inquiry via website:" : "Halo GEGAZ Karting, inquiry dari website:",
         (currentLang === "en" ? "Name: " : "Nama: ") + name,
@@ -374,7 +390,7 @@ if (!("popover" in HTMLElement.prototype)) import("@oddbird/popover-polyfill");
       statusBox.setAttribute("data-state", "success");
       statusBox.textContent = dict.formSuccess;
       submitBtn.disabled = false;
-      submitBtn.textContent = dict.formSubmit;
+      submitLabel.textContent = dict.formSubmit;
       window.open(url, "_blank", "noopener,noreferrer");
     });
   }

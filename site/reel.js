@@ -1,5 +1,5 @@
 // Supports both the Home filmstrip reel (01/04) and Factory fabrication reel (01/05).
-// The original photo links also work directly without JavaScript.
+// Slides align flush left on desktop/tablet and bleed cleanly right; links work without JS.
 export function setupReel() {
   const roots = document.querySelectorAll("[data-reel-root]");
   if (!roots.length) return;
@@ -15,10 +15,13 @@ export function setupReel() {
     if (!reel || !prev || !next || !counter || !nav || !dialog) return;
 
     const shots = [...reel.querySelectorAll("a")];
+    const figures = [...reel.querySelectorAll("figure")];
     if (!shots.length) return;
+    const segments = [...root.querySelectorAll("[data-reel-seg]")];
     const format = n => String(n).padStart(2, "0");
     let current = 0;
-    const center = shot => shot.offsetLeft + (shot.offsetWidth - reel.clientWidth) / 2;
+
+    const targetLeft = idx => Math.max(0, figures[idx].offsetLeft - reel.offsetLeft);
 
     function select(index) {
       current = index;
@@ -27,22 +30,31 @@ export function setupReel() {
         shot.tabIndex = i === index ? 0 : -1;
         shot.toggleAttribute("data-current", i === index);
       });
+      segments.forEach((seg, i) => {
+        seg.toggleAttribute("data-active", i === index);
+      });
     }
 
     function go(index, focus = false) {
       select((index + shots.length) % shots.length);
-      const shot = shots[current];
       reel.scrollTo({
-        left: center(shot),
+        left: targetLeft(current),
         behavior: reduced.matches ? "auto" : "smooth"
       });
-      if (focus) shot.focus({ preventScroll: true });
+      if (focus) shots[current].focus({ preventScroll: true });
     }
 
     function sync() {
-      const distance = shot => Math.abs(center(shot) - reel.scrollLeft);
-      const nearest = shots.reduce((a, b) => (distance(a) < distance(b) ? a : b));
-      if (nearest !== shots[current]) select(shots.indexOf(nearest));
+      let best = 0;
+      let bestDist = Infinity;
+      for (let i = 0; i < figures.length; i++) {
+        const d = Math.abs(targetLeft(i) - reel.scrollLeft);
+        if (d < bestDist) {
+          bestDist = d;
+          best = i;
+        }
+      }
+      if (best !== current) select(best);
     }
 
     let settle;
@@ -81,7 +93,6 @@ export function setupReel() {
       });
     });
 
-    // Backdrop click closes dialog cleanly
     dialog.addEventListener("click", event => {
       if (event.target === dialog) dialog.close();
     });

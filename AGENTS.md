@@ -1,4 +1,4 @@
-# AGENTS.md — gegaz-web
+# AGENTS.md - gegaz-web
 
 Baca BRIEF-DESAIN-GEGAZ.md dan STEP-BY-STEP.md sebelum kerja. Satu sumber kebenaran konten: BRIEF. Design tokens: DESIGN.md (Fase 1).
 

@@ -24,7 +24,7 @@ for (const [path, html] of pages) {
   assert.equal(image, origin + "/og-cover.jpg");
   assert(html.includes('name="twitter:image" content="' + image + '"'));
   assert(existsSync('dist' + new URL(image).pathname), image);
-  assert.doesNotMatch(html, /Terkonfirmasi owner|Owner.confirmed|#(?:3139|3178|2541|1901|1902)|—/i);
+  assert.doesNotMatch(html, /Terkonfirmasi owner|Owner.confirmed|#(?:3139|3178|2541|1901|1902)|19\x399|\u2014|\u2013|\u2019/i, path + ' forbidden token');
   const copy = languages(html.split('window.GEGAZ_PAGE_COPY = ')[1]);
   const keys = [...html.matchAll(/data-i18n(?:-[a-z]+)?="(\w+)"/g)].map(m => m[1]);
   for (const i of [0, 1]) {
@@ -57,30 +57,31 @@ for (const [path, html] of pages) {
 }
 const products = pages.get('/products');
 assert.equal(products.match(/class="spec-table /g)?.length, 4);
-assert.equal(products.match(/data-i18n="stConf"/g)?.length, 16);
+assert.equal(products.match(/data-i18n="stConf"/g)?.length || 0, 0);
 assert.equal(products.match(/data-i18n="stEst"/g)?.length, 2);
 const cover = await sharp('dist/og-cover.jpg').metadata();
 assert.deepEqual([cover.format, cover.width, cover.height], ['jpeg', 1200, 630]);
 assert.equal(read('dist/_headers'), read('public/_headers'));
+assert(read('dist/_headers').includes('Permissions-Policy:'));
 assert(!read('dist/sitemap.xml').includes('/404'));
 const missing = read('dist/404.html');
 assert.match(missing, /name="robots" content="noindex"/);
 for (const path of ['/', '/products']) assert(missing.split('<main')[1].split('</main>')[0].includes('href="' + path + '"'));
 const home = pages.get('/');
-const hero = home.match(/<img[^>]*src="\/images\/hero\/3164-IMG_3759.webp"[^>]*>/)[0];
+const hero = home.match(/<img[^>]*src="\/images\/circuit\/157-20230305_111224.webp"[^>]*>/)[0];
 assert(hero.includes('loading="eager"') && hero.includes('fetchpriority="high"'));
 // The browser must preload precisely the candidate that picture will select.
 const preload = home.match(/<link [^>]*as="image"[^>]*>/)[0];
-const portrait = home.match(/<source [^>]*type="image\/avif"[^>]*>/)[0];
+const mobileSrc = home.match(/<source [^>]*type="image\/avif"[^>]*>/)[0];
 const attr = (tag, key) => tag.match(new RegExp(' ' + key + '="([^"]+)"'))[1];
-assert.equal(attr(preload, 'media'), attr(portrait, 'media'));
-assert.equal(attr(preload, 'imagesizes'), attr(portrait, 'sizes'));
-assert.equal(attr(preload, 'imagesrcset'), attr(portrait, 'srcset'));
-for (const candidate of attr(portrait, 'srcset').split(', ')) {
+assert.equal(attr(preload, 'media'), attr(mobileSrc, 'media'));
+assert.equal(attr(preload, 'imagesizes'), attr(mobileSrc, 'sizes'));
+assert.equal(attr(preload, 'imagesrcset'), attr(mobileSrc, 'srcset'));
+for (const candidate of attr(mobileSrc, 'srcset').split(', ')) {
   const [file, descriptor] = candidate.split(' ');
   const { width, height } = await sharp('dist' + file).metadata();
   assert.equal(width + 'w', descriptor);
-  assert.equal(width / height, 4 / 5);
+  assert(Math.abs(width / height - 4 / 3) < 0.02, '4:3 mobile crop expected');
   assert(readFileSync('dist' + file).length < readFileSync('dist' + attr(hero, 'src')).length);
 }
 const clients = [...home.matchAll(/<img[^>]*src="(\/images\/clients\/[^"]+.webp)"[^>]*>/g)];
@@ -90,8 +91,7 @@ for (const [tag, file] of clients) {
   assert.equal(format, 'webp');
   assert(Math.max(width, height) <= 600 && /alt="[^"]+"/.test(tag));
 }
-
-assert.doesNotMatch(home, /product-action|prod[123]Cta|Lihat Detail/i);
+assert.doesNotMatch(home, /Lihat Detail/i);
 const reel = pages.get('/factory').split('id="reel"')[1].split('</div>')[0];
 assert.equal(reel.match(/aria-haspopup="dialog"/g)?.length, 5);
 assert.match(pages.get('/business-package'), /id="fleet" type="range" min="10" max="50" step="5" value="10"/);

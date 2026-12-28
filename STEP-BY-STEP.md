@@ -1,4 +1,4 @@
-# STEP-BY-STEP — Rebuild Web `gegazgokart.com` (Repo `gegaz-web`)
+# STEP-BY-STEP - Rebuild Web `gegazgokart.com` (Repo `gegaz-web`)
 
 Dokumen kerja utama untuk membangun ulang website **GEGAZ Karting / PT GEGAZ Gokart Manufactura** dari nol dengan standar visual & performa tinggi, bebas AI slop, dan berbasis **100 aset asli** (99 foto kamera/DSLR + 1 logo master).
 
@@ -14,11 +14,11 @@ Dokumen kerja utama untuk membangun ulang website **GEGAZ Karting / PT GEGAZ Gok
 
 ---
 
-## Fase 0 — Fondasi Repo & Asset Pipeline (Muse / AGY Box)
+## Fase 0 - Fondasi Repo & Asset Pipeline (Muse / AGY Box)
 
 1. **Aktifkan `ChromeDevTools MCP`** di AGY Box untuk audit DOM, console, network, screenshot multi-viewport, dan Lighthouse.
-2. **Buat repo `gegaz-web` (GitHub Public — `[DIKUNCI OWNER]`)** dengan struktur ramping:
-   *(Hygiene repo Public: dilarang commit `.env`/kredensial, dokumen internal/invoice/NPWP, maupun `assets-raw/` — pastikan semuanya masuk `.gitignore`.)*
+2. **Buat repo `gegaz-web` (GitHub Public - `[DIKUNCI OWNER]`)** dengan struktur ramping:
+   *(Hygiene repo Public: dilarang commit `.env`/kredensial, dokumen internal/invoice/NPWP, maupun `assets-raw/` - pastikan semuanya masuk `.gitignore`.)*
    ```text
    gegaz-web/
    ├── AGENTS.md
@@ -26,11 +26,11 @@ Dokumen kerja utama untuk membangun ulang website **GEGAZ Karting / PT GEGAZ Gok
    ├── STEP-BY-STEP.md
    ├── DESIGN.md                 # dikunci di Fase 1
    ├── skills/                   # panduan singkat per fase (brief, mockup, build, release)
-   ├── assets-raw/               # DI-.gitignore! Jangan commit foto mentah 5–7 MB ke Git
+   ├── assets-raw/               # DI-.gitignore! Jangan commit foto mentah 5-7 MB ke Git
    ├── mockup/                   # 3 varian Home + halaman dalam statis
    └── site/                     # kode produksi + site/public/images/*.webp
    ```
-   *(Catatan: jangan masukkan `foto-web-gegaz-lama.zip` ke repo karena 0 foto valid di dalamnya — isinya hanya wrapper HTML Wayback yang gagal.)*
+   *(Catatan: jangan masukkan `foto-web-gegaz-lama.zip` ke repo karena 0 foto valid di dalamnya - isinya hanya wrapper HTML Wayback yang gagal.)*
 3. **Asset Pipeline Wajib (sebelum masuk Git & mockup):**
    - Gabungkan seluruh **100 file asli hasil kurasi Drive** (`57` foto Batch 1+2 + `25` foto Batch 3a + `17` foto Batch 3b + `GEGAZ_KART_Logo_Master.png`).
    - Pisahkan ke subfolder semantik di `assets-raw/` dan hasil WebP-nya di `site/public/images/`:
@@ -39,11 +39,11 @@ Dokumen kerja utama untuk membangun ulang website **GEGAZ Karting / PT GEGAZ Gok
      - `factory/` (las `#3373`, jig `#3362`, gerinda, potong pipa, mekanik, bengkel)
      - `chassis-parts/` (sasis biru `GEGAZ`, setir embos `#3431`, rem/axle, pedal, velg mentah -> coating, mesin, CAD setir)
      - `shipping/` (peti kayu, forklift, truk pengiriman)
-     - `optional-racing/` (aksi balap Canon 7D, unit livery pihak ketiga, EV KMLI — terpisah agar tidak salah pakai)
+     - `optional-racing/` (aksi balap Canon 7D, unit livery pihak ketiga, EV KMLI - terpisah agar tidak salah pakai)
    - Konversi seluruh foto ke **WebP** + strip metadata EXIF:
      - Hero / Banner: lebar maks **`1920 px`**, quality `82`
      - Card / Galeri / Detail Part: lebar maks **`1200 px`**, quality `80`
-     - Target ukuran: **`< 250 KB/foto`** (total `~488 MB` mentah turun menjadi `~12–20 MB` siap web).
+     - Target ukuran: **`< 250 KB/foto`** (total `~488 MB` mentah turun menjadi `~12-20 MB` siap web).
    - Simpan pemetaan file asli -> WebP (`id`, `path`, `width`, `height`, `size_kb`, `slot`, `livery_flag`) ke `assets-manifest.json`.
 4. **Commit & push** fondasi repo ke GitHub.
 
@@ -51,32 +51,32 @@ Dokumen kerja utama untuk membangun ulang website **GEGAZ Karting / PT GEGAZ Gok
 
 ---
 
-## Fase 1 — Kunci Brief, Copy Faktual & Design Tokens (Owner + AGY/Muse)
+## Fase 1 - Kunci Brief, Copy Faktual & Design Tokens (Owner + AGY/Muse)
 
 1. Owner menjawab semua poin `[PERLU KONFIRMASI OWNER]` di `BRIEF-DESAIN-GEGAZ.md`.
 2. Kunci **`DESIGN.md`**:
-   - Tema gelap konsisten di seluruh halaman (obsidian/karbon — **bukan** belang dark/light).
+   - Tema gelap konsisten di seluruh halaman (obsidian/karbon - **bukan** belang dark/light).
    - Palet brand: **Biru Tua** (struktur/permukaan utama), **Biru Muda** (aksen teknis/telemetry), **Oranye** (CTA utama & aksen balap dengan kontras WCAG AA `>= 4.5:1`).
    - Maksimal **2 keluarga font** + `font-variant-numeric: tabular-nums` untuk spek/angka teknis.
-   - Daftar komponen inti: header ramping 1 baris, 5-point quick-spec telemetry strip, tab bernama detail hardware (bukan angka `1–5`), tabel spek terstruktur, blok bukti pabrik, CTA WhatsApp jelas.
+   - Daftar komponen inti: header ramping 1 baris, 5-point quick-spec telemetry strip, tab bernama detail hardware (bukan angka `1-5`), tabel spek terstruktur, blok bukti pabrik, CTA WhatsApp jelas.
 3. Siapkan **copy final bilingual (`ID / EN`) bebas AI slop**. Hapus frasa klise lama (*"premier destination"*, *"meticulously crafted"*, *"cutting-edge"*, *"unforgettable"*). Harga publik mengacu keputusan owner: **`Mulai dari Rp 35 juta`** (`Starting from IDR 35M`), penawaran detail via WhatsApp.
 
 - **Gate Fase 1:** `BRIEF-DESAIN-GEGAZ.md` & `DESIGN.md` di-ACC owner.
 
 ---
 
-## Fase 2 — Mockup Home Real-Photo (3 Varian -> Pilih 1)
+## Fase 2 - Mockup Home Real-Photo (3 Varian -> Pilih 1)
 
 1. Bangun **3 varian static HTML/CSS** untuk halaman **Home** (Desktop `1440×900` + Mobile `375×812`) yang langsung memakai **foto WebP asli** dan **copy faktual**:
-   - **Varian A — Industrial Motorsport Editorial:** kanvas gelap karbon tegas, dominan foto las `#3373`, jig `#3362`, dan sasis `GEGAZ` `#3164` / setir embos `#3431`.
-   - **Varian B — Technical Showcase (CRG-Spirit):** grid presisi, *5-point telemetry spec strip*, dan tab interaktif komponen sasis/mesin/velg.
-   - **Varian C — Track-First High-Energy:** hero lebar sirkuit Cikarang berlatar Stadion Wibawa Mukti (`#3347`/`#3353`) + aksi event (`#163`/`#3546`) penuh layar.
+   - **Varian A - Industrial Motorsport Editorial:** kanvas gelap karbon tegas, dominan foto las `#3373`, jig `#3362`, dan sasis `GEGAZ` `#3164` / setir embos `#3431`.
+   - **Varian B - Technical Showcase (CRG-Spirit):** grid presisi, *5-point telemetry spec strip*, dan tab interaktif komponen sasis/mesin/velg.
+   - **Varian C - Track-First High-Energy:** hero lebar sirkuit Cikarang berlatar Stadion Wibawa Mukti (`#3347`/`#3353`) + aksi event (`#163`/`#3546`) penuh layar.
 2. **Evaluasi read-only** (sesi Gemini web terpisah): audit visual terhadap tipografi, kontras, keseimbangan ruang, mobile framing, dan ciri AI slop. Output wajib: `PASS/FAIL` per varian + alasan konkret + saran perbaikan spesifik.
 3. **Gerbang ACC Owner:** Owner memilih 1 varian (atau kombinasi elemen terbaik dari 2 varian) dan meminta revisi sampai puas. **Dilarang lanjut ke Fase 3 sebelum owner ACC.**
 
 ---
 
-## Fase 3 — Mockup 4 Halaman Dalam
+## Fase 3 - Mockup 4 Halaman Dalam
 
 1. Perluas varian pemenang ke 4 halaman dalam dengan sistem desain & tone gelap yang konsisten:
    - **Products** (katalog unit rental/racing/custom/electric + spec strip + macro hardware showcase + tabel spek + CTA penawaran)
@@ -87,7 +87,7 @@ Dokumen kerja utama untuk membangun ulang website **GEGAZ Karting / PT GEGAZ Gok
 
 ---
 
-## Fase 4 — Build Produksi & Audit Kuantitatif (AGY CLI Box — Single Writer)
+## Fase 4 - Build Produksi & Audit Kuantitatif (AGY CLI Box - Single Writer)
 
 1. Bangun `site/` dari mockup yang sudah di-ACC (stack statis cepat untuk Cloudflare Pages, direkomendasikan **Astro + Tailwind v4** atau Vite static sesuai pilihan di repo) dengan mematuhi Google Modern Web Guidance:
    - Tepat **1 tag `<h1>`** per halaman, struktur heading semantik (`h1 -> h2 -> h3`).
@@ -106,7 +106,7 @@ Dokumen kerja utama untuk membangun ulang website **GEGAZ Karting / PT GEGAZ Gok
 
 ---
 
-## Fase 5 — Deploy Cloudflare Pages & Live QA (Muse)
+## Fase 5 - Deploy Cloudflare Pages & Live QA (Muse)
 
 1. Deploy ke **Cloudflare Pages** (URL preview dulu) dan cek langsung dari HP & desktop asli.
 2. Setelah ACC owner, arahkan DNS domain **`gegazgokart.com`** di Cloudflare (HTTPS/SSL otomatis, redirect `www` -> root atau sebaliknya secara konsisten).
@@ -115,12 +115,12 @@ Dokumen kerja utama untuk membangun ulang website **GEGAZ Karting / PT GEGAZ Gok
 
 ---
 
-## Status Keputusan Owner Sebelum Memulai Fase 0 — **100% TERKUNCI (Siap Eksekusi)**
+## Status Keputusan Owner Sebelum Memulai Fase 0 - **100% TERKUNCI (Siap Eksekusi)**
 
 **Seluruh keputusan utama sudah dikunci (`2026-12-28`):**
 - **Repo GitHub `gegaz-web`:** **Public** *(jaga `.gitignore`: nol `.env`, nol NPWP/invoice/dokumen pribadi, nol `assets-raw/` mentah)*.
 - **Bahasa web:** **Bilingual (`ID / EN`)** dengan switcher `ID | EN`.
-- **WhatsApp bisnis aktif:** **`+62 815 1197 7397`** (`https://wa.me/6281511977397` — Antok Suryanto, Owner GEGAZ).
+- **WhatsApp bisnis aktif:** **`+62 815 1197 7397`** (`https://wa.me/6281511977397` - Antok Suryanto, Owner GEGAZ).
 - **Email bisnis resmi:** **`icad.albanna@gegazgokart.com`**.
 - **Harga:** tampilkan **`Mulai dari Rp 35 juta`** (`Starting from IDR 35M`), penawaran lengkap/kustom diminta via WhatsApp.
 

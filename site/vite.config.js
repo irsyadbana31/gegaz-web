@@ -44,19 +44,27 @@ async function prepareMedia(source) {
     sets.set(url, [...candidates, url + ' ' + width + 'w'].join(', '));
   }
 
-  // The phone frame is 4:5 or slightly taller during parallax. Keep the
-  // entire source height and match object-position: 78% on the x axis.
-  const hero = '/images/hero/3164-IMG_3759.webp';
+  // Keep favicon webp available in dist even when small chrome uses the SVG wordmark.
+  const favicon = '/images/logo/GEGAZ_KART_Logo_transparent.webp';
+  if (!images.has(favicon)) {
+    mkdirSync(dirname(output + favicon), { recursive: true });
+    copyFileSync('public' + favicon, output + favicon);
+  }
+
+  // Mobile 4:3 hero crop from the full-kart lineup focused on Kart #08 and the HDPE bumper.
+  const hero = '/images/circuit/157-20230305_111224.webp';
   const photo = sharp('public' + hero);
   const { width, height } = await photo.metadata();
-  const portraitWidth = Math.round(height * 4 / 5);
-  const portrait = photo.extract({
-    left: Math.round((width - portraitWidth) * 0.78),
-    top: 0, width: portraitWidth, height
+  const cropWidth = Math.round(height * 4 / 3);
+  const mobileCrop = photo.extract({
+    left: Math.min(width - cropWidth, 36),
+    top: 0,
+    width: cropWidth,
+    height
   });
-  for (const w of [800, portraitWidth]) {
-    const suffix = w === portraitWidth ? '-portrait.avif' : '-portrait-800.avif';
-    await portrait.clone().resize(w).avif({ quality: 72, effort: 5 })
+  for (const w of [500, cropWidth]) {
+    const suffix = w === cropWidth ? '-mobile.avif' : '-mobile-500.avif';
+    await mobileCrop.clone().resize(w).avif({ quality: 72, effort: 5 })
       .toFile(output + hero.replace('.webp', suffix));
   }
   return sets;
