@@ -1,0 +1,10 @@
+.env
+.env.*
+*.pem
+*.key
+assets-raw/
+*NPWP*
+*invoice*
+node_modules/
+dist/
+.DS_Store
