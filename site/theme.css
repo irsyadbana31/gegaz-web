@@ -1,24 +1,3 @@
-@font-face {
-  font-family: "Chakra Petch";
-  src: url("/fonts/chakra-petch-latin-600-normal.woff2") format("woff2");
-  font-weight: 600;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Chakra Petch";
-  src: url("/fonts/chakra-petch-latin-700-normal.woff2") format("woff2");
-  font-weight: 700;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Plus Jakarta Sans";
-  src: url("/fonts/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2");
-  font-weight: 200 800;
-  font-display: swap;
-}
-
 :root {
   color-scheme: light dark;
   --font-display: "Chakra Petch", system-ui, -apple-system, sans-serif;
@@ -848,12 +827,6 @@ select:not(:disabled),
   gap: 16px;
 }
 
-.filmstrip-rail--5 {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 14px;
-}
-
 .archive-grid-4 {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -930,12 +903,6 @@ select:not(:disabled),
   font-size: 14.5px;
   line-height: 1.55;
   color: var(--text-secondary);
-}
-
-.product-action {
-  margin-top: auto;
-  padding-top: 14px;
-  border-top: 1px solid var(--border-subtle);
 }
 
 .action-link {
@@ -1255,50 +1222,47 @@ select:not(:disabled),
 
 /* WAI-ARIA Named Hardware Tabs (/products) */
 .hw-tablist {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 24px;
   border-bottom: 1px solid var(--border-subtle);
-  padding-bottom: 12px;
 }
-
+.hw-tablist::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 0;
+  height: 2px;
+  width: var(--tab-width, 0px);
+  transform: translate(var(--tab-x), var(--tab-y));
+  background: var(--spot-marker);
+  transition: transform 260ms ease, width 260ms ease;
+}
 .hw-tab {
   min-height: 44px;
-  padding: 10px 16px;
-  border: 1px solid var(--border-control);
-  border-radius: var(--radius-md);
-  background-color: var(--bg-surface);
-  color: var(--text-primary);
-  font-family: var(--font-display);
-  font-size: 14px;
-  font-weight: 600;
+  padding: 10px 14px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font: 700 14px var(--font-display);
   letter-spacing: 0.04em;
-  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
 }
+.hw-tab:hover, .hw-tab[aria-selected="true"] { color: var(--text-primary); }
+.hw-tab:hover { background-color: var(--bg-raised); }
 
-.hw-tab:hover {
-  border-color: var(--text-primary);
-  color: var(--link-ink);
-  background-color: var(--bg-raised);
-}
-
-.hw-tab[aria-selected="true"] {
-  background-color: var(--cta-bg);
-  border-color: var(--cta-bg);
-  color: var(--cta-text);
-  font-weight: 700;
-}
-
+.hw-panels { display: grid; grid-template-columns: minmax(0, 1fr); }
 .hw-panel {
+  grid-area: 1 / 1;
   background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 24px;
+  padding-block: 12px;
 }
-
-.hw-panel[hidden] {
-  display: none;
+.hw-panel[hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .hw-panel { transition: opacity 240ms ease, display 240ms allow-discrete; }
+  .hw-panel[hidden] { opacity: 0; pointer-events: none; }
+  @starting-style { .hw-panel:not([hidden]) { opacity: 0; } }
 }
 
 .hw-panel-grid {
@@ -1832,15 +1796,188 @@ a:active, button:active { text-decoration: underline; }
   }
 }
 
+/* Progress follows the sticky header without resizing the page. */
+.scroll-rail {
+  position: absolute;
+  inset: auto 0 -2px;
+  height: 2px;
+  background: var(--spot-marker);
+  transform-origin: left;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+.count-slot { position: relative; display: inline-block; }
+.count-slot > :first-child { color: transparent; }
+.count-slot > [aria-hidden] { position: absolute; inset: 0; text-align: center; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: leave-page 200ms ease-in both; }
+  ::view-transition-new(root) { animation: enter-page 300ms ease-out both; }
+  @keyframes leave-page { to { opacity: 0; transform: translateY(-8px); } }
+  @keyframes enter-page { from { opacity: 0; transform: translateY(12px); } }
+
+  .intro { --ease-in: cubic-bezier(0.16,1,0.3,1); }
+  .line-mask { display: block; overflow: clip; overflow-clip-margin: .06em; }
+  .line-mask span {
+    display: block;
+    animation: lift 500ms var(--ease-in) backwards;
+  }
+  @keyframes lift { from { transform: translateY(115%); } }
+  .intro .hero-sub, .intro .hero-actions {
+    animation: follow 500ms var(--ease-in) var(--follow) backwards;
+  }
+  .intro .hero-actions { animation-delay: calc(var(--follow) + 80ms); }
+  @keyframes follow { from { transform: translateY(14px); opacity: 0; } }
+  .intro .hero-photo-wrap img { animation: settle 750ms var(--ease-in); }
+  @keyframes settle { from { scale: 1.05; } to { scale: 1; } }
+
+  /* Spare image area above and below the crop covers the entire travel. */
+  .hero-stage > .photo-box img, .filmstrip-lead-media img {
+    position: absolute;
+    inset: -20px 0;
+    height: calc(100% + 40px);
+    transform: translate3d(0,var(--shift, 0px),0);
+    transition: scale 350ms cubic-bezier(0.22,1,0.36,1);
+  }
+  @media (hover: hover) {
+    .hero-stage > .photo-box:hover img, .filmstrip-lead-media:hover img {
+      transform: translate3d(0,var(--shift, 0px),0);
+      scale: 1.03;
+    }
+  }
+}
+
+/* Client marks. The second set is decorative and hidden from assistive tech. */
+.roster { min-width: 0; align-self: center; }
+.logo-window { overflow: clip; }
+.client-logos[aria-hidden] { display: none; }
+.roster-toggle, .reel-nav button, #lightbox button {
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  padding: 0 10px;
+  background: transparent;
+  color: var(--link-ink);
+  font: 700 .9rem var(--font-display);
+  border: 0;
+}
+.roster-toggle { margin: 12px auto 0; }
+.roster-toggle:not([hidden]) { display: block; }
+.roster-toggle span:first-child { margin-right: 4px; }
+.roster-toggle:hover, .reel-nav button:hover, #lightbox button:hover { text-decoration: underline; }
+@media (prefers-reduced-motion: no-preference) {
+  .running .logo-window { display: flex; padding-block: 16px; }
+  .running .client-logos {
+    display: flex;
+    gap: 0;
+    margin: 0;
+    flex: none;
+    animation: circulate 32s linear infinite;
+  }
+  .running li { width: clamp(168px, 15vw, 208px); padding-inline: 14px; }
+  .logo-window:is(:hover,:focus-within) .client-logos, .paused .client-logos {
+    animation-play-state: paused;
+  }
+  @keyframes circulate { to { transform: translateX(-100%); } }
+}
+
+/* Centre every stop, including the first and last frames. */
+.reel {
+  --frame: 66%;
+  position: relative;
+  display: flex;
+  gap: clamp(12px, 2vw, 28px);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--spot-marker) var(--border-subtle);
+}
+.reel figure { flex: 0 0 var(--frame); min-width: 0; scroll-snap-align: center; }
+.reel figure:first-child { margin-inline-start: calc((100% - var(--frame)) / 2); }
+.reel figure:last-child { margin-inline-end: calc((100% - var(--frame)) / 2); }
+.reel a { display: block; cursor: zoom-in; outline-offset: -5px; }
+.reel a::after {
+  content: "⤢";
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 44px;
+  line-height: 44px;
+  font-size: 24px;
+  text-align: center;
+  background: var(--bg-surface);
+}
+.reel:has([data-current]) a:not([data-current]) + figcaption { visibility: hidden; }
+.reel-nav:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 3vw, 40px);
+  margin-top: 18px;
+  font: 700 1.1rem var(--font-display);
+}
+.reel-nav button { padding-inline: 4px; }
+.reel-nav button span[aria-hidden] { color: var(--spot-marker); }
+#lightbox {
+  color: var(--text-primary);
+  background: var(--bg-surface);
+  border: none;
+  padding: 4px 16px 16px;
+  width: min(96vw, 1200px, 110vh);
+  max-height: 96dvh;
+}
+#lightbox::backdrop { background: rgb(0 0 0 / 78%); }
+#lightbox form { text-align: right; }
+#lightbox figure { margin: 0; }
+#lightbox img { width: 100%; max-height: 72dvh; object-fit: contain; }
+#lightbox figcaption { padding-top: 12px; font-size: .9rem; }
+html:has(#lightbox[open]) { overflow: hidden; }
+@media (max-width: 680px) {
+  .reel { --frame: 86%; }
+  .reel-nav button { font-size: .825rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reel { scroll-behavior: smooth; }
+}
+
+/* Fleet pricing uses the published starting unit price only. */
+.fleet-hero { align-items: start; }
+.fleet-hero .section-lead + p { margin-top: 14px; }
+.estimator { font-size: .925rem; color: var(--text-secondary); }
+.estimator::before { background: var(--spot-marker); }
+.fleet-row { display: flex; align-items: baseline; justify-content: space-between; }
+.fleet-row:first-child {
+  color: var(--text-primary);
+  font: 700 1.25rem var(--font-display);
+}
+#quantity { color: var(--spot-marker); font-size: 1.6rem; }
+#fleet {
+  display: block;
+  width: 100%;
+  margin: 0;
+  height: 44px;
+  cursor: pointer;
+  accent-color: var(--spot-marker);
+}
+#unit-price { margin-block: 12px 18px; }
+#estimate-label { border-top: 1px solid var(--border-subtle); padding-top: 18px; }
+.estimator output {
+  display: block;
+  margin-block: 4px;
+  font: 700 clamp(1.5rem, 3.2vw, 3rem)/1.2 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+
 /* Responsive breakpoints */
 @media (max-width: 1180px) {
   .brand-logo {
     width: 174px;
   }
 
-  .filmstrip-rail--5 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 1023px) {
@@ -1895,7 +2032,6 @@ a:active, button:active { text-decoration: underline; }
   }
 
   .filmstrip-rail,
-  .filmstrip-rail--5,
   .archive-grid-4,
   .product-grid,
   .grid-4 {
@@ -1980,13 +2116,7 @@ a:active, button:active { text-decoration: underline; }
     grid-template-columns: 1fr;
   }
 
-  .shipping-grid,
-  .filmstrip-rail--5 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .shipping-grid .photo-figure:last-child,
-  .filmstrip-rail--5 .photo-figure:last-child {
+  .shipping-grid .photo-figure:last-child {
     grid-column: 1 / -1;
   }
 

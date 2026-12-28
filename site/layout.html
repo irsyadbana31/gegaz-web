@@ -4,7 +4,34 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
+  <style>
+    @font-face {
+      font-family: "Chakra Petch";
+      src: url("/fonts/chakra-petch-latin-600-normal.woff2") format("woff2");
+      font-weight: 600;
+      font-display: optional;
+    }
+
+    @font-face {
+      font-family: "Chakra Petch";
+      src: url("/fonts/chakra-petch-latin-700-normal.woff2") format("woff2");
+      font-weight: 700;
+      font-display: optional;
+    }
+
+    @font-face {
+      font-family: "Plus Jakarta Sans";
+      src: url("/fonts/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2");
+      font-weight: 200 800;
+      font-display: optional;
+    }
+  </style>
   <script>
+    // Start the two first-paint faces before the page stylesheet arrives.
+    if (document.fonts) {
+      document.fonts.load('700 1em "Chakra Petch"').catch(function () {});
+      document.fonts.load('400 1em "Plus Jakarta Sans"').catch(function () {});
+    }
     (function () {
       try {
         var t = localStorage.getItem("gegaz-theme");
@@ -31,7 +58,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/webp" href="/images/logo/GEGAZ_KART_Logo_transparent.webp">
   <link rel="stylesheet" href="/theme.css">
-  <script type="module" src="/main.js"></script>
+  <script type="module" blocking="render" src="/main.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content" data-i18n="skip">Langsung ke konten utama</a>
@@ -100,6 +127,7 @@
         <button type="button" class="mobile-menu-btn" id="menu-open" aria-expanded="false" aria-controls="mobile-drawer" data-i18n="menuOpen">Menu</button>
       </div>
     </div>
+    <div class="scroll-rail" aria-hidden="true"></div>
   </header>
 
   <dialog class="mobile-drawer" id="mobile-drawer" data-i18n-aria="navLabel" aria-label="Navigasi utama">

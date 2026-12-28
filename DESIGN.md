@@ -8,7 +8,8 @@ Situs ini ditujukan bagi pengelola lintasan, pembeli armada dan penyelenggara ev
 
 - **ENERGY 2**. Huruf Chakra Petch dan foto sasis biru menonjolkan pekerjaan mekanis di bengkel.
 - **RHYTHM 3**. Pembuka asimetris, metrik, filmstrip, baris produk bergantian, tabel dan daftar klien memisahkan bukti produksi dari rincian pembelian.
-- **MOTION 2**. Pergerakan singkat menandai foto yang ditunjuk dan bagian yang baru masuk ke layar.
+- **Gerak**. Judul beranda muncul per baris selama 500 ms dengan jeda 80 ms. Foto bergerak maksimal 20 px ke setiap arah, angka berhenti setelah 850 ms, dan garis Racing Pink 2 px mengikuti posisi baca.
+- Pengaturan pengurangan gerak menampilkan angka akhir dan logo dalam kisi statis. Tombol jeda, fokus keyboard, dan penunjuk di atas logo menghentikan pergerakan logo dalam mode biasa.
 
 ## Warna dan identitas
 
@@ -44,8 +45,8 @@ Situs ini ditujukan bagi pengelola lintasan, pembeli armada dan penyelenggara ev
 | --- | --- |
 | `/` | Foto sasis GEGAZ 3164, tiga lini bisnis, pengelasan dan filmstrip, tiga kategori, pengiriman dan enam logo klien monokrom di samping kasus PT Honda Prospect Motor. |
 | `/products` | Lima poin spesifikasi, tiga model, lima tab hardware, empat grup tabel dan empat FAQ. 16 baris Standar Pabrik / Standard Spec dan 2 baris Estimasi Referensi / Reference Estimate. Ukuran pasti diminta lewat WhatsApp. Caption memisahkan arsip dan foto armada dari uraian model. |
-| `/business-package` | Minimum 10 unit, ruang lingkup, empat langkah, lima foto produksi dan pengiriman, empat FAQ. Foto kelima melebar 2∶1. |
-| `/factory` | Jig, fabrikasi, arsip sirkuit 2017–2018 yang sudah tutup, event dan sejarah sejak sekitar 1999. Kedua tombol hero selebar kolom di bawah 640 px. |
+| `/business-package` | Estimasi harga unit saja untuk 10–50 gokart dengan kenaikan 5 unit, berdasarkan harga awal Rp 35 juta per unit. Jumlah terpilih masuk ke pesan WhatsApp. Ruang lingkup, empat langkah, lima foto produksi dan pengiriman, empat FAQ. Foto kelima melebar 2∶1. |
+| `/factory` | Lima foto fabrikasi bisa digeser, dipilih dengan tombol panah dan diperbesar. Arsip sirkuit 2017–2018 yang sudah tutup, event dan sejarah sejak sekitar 1999. Kedua tombol hero selebar kolom di bawah 640 px. |
 | `/contact` | Kontak langsung, select native dengan chevron, fokus pada kolom pertama yang salah, pesan WhatsApp siap ditinjau, pin Sertajaya dan tombol salin koordinat. |
 
 Konten mengacu pada keputusan pemilik, BRIEF-DESAIN-GEGAZ.md, COPY-BILINGUAL.md dan FAKTA-GEGAZ.md. Lihat [hasil audit produksi](anti-slop/audit-001-2026-12-28.md).

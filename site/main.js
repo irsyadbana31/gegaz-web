@@ -1,3 +1,6 @@
+import { startMotion } from "./motion.js";
+import { setupReel } from "./reel.js";
+
 if (!("popover" in HTMLElement.prototype)) import("@oddbird/popover-polyfill");
 
 (function () {
@@ -119,6 +122,25 @@ if (!("popover" in HTMLElement.prototype)) import("@oddbird/popover-polyfill");
     updateThemeButtonLabel();
   }
 
+  const fleet = document.getElementById("fleet");
+  function updateEstimate() {
+    if (!fleet) return;
+    const count = fleet.valueAsNumber;
+    const en = currentLang === "en";
+    const amount = (count * 35_000_000).toLocaleString(en ? "en-US" : "id-ID");
+    document.getElementById("quantity").textContent = count;
+    document.querySelector("output[for=fleet]").value = (en ? "IDR " : "Rp ") + amount;
+    const message = en
+      ? `Hello Mr. Antok, please quote a fleet of ${count} karts and share the business package details.`
+      : `Halo Pak Antok, mohon penawaran untuk ${count} unit gokart beserta rincian paket bisnis.`;
+    document.getElementById("fleet-quote").href = WA_BASE + encodeURIComponent(message);
+  }
+  if (fleet) {
+    fleet.disabled = false;
+    fleet.addEventListener("input", updateEstimate);
+    window.addEventListener("pageshow", updateEstimate);
+  }
+
   function applyLang(lang, persist) {
     currentLang = lang === "en" ? "en" : "id";
     const dict = getMergedDict(currentLang);
@@ -158,6 +180,7 @@ if (!("popover" in HTMLElement.prototype)) import("@oddbird/popover-polyfill");
       el.setAttribute("href", WA_BASE + encodeURIComponent(msg));
     });
 
+    updateEstimate();
     document.querySelectorAll(".lang-btn").forEach((btn) => {
       btn.setAttribute("aria-pressed", btn.dataset.lang === currentLang ? "true" : "false");
     });
@@ -253,6 +276,17 @@ if (!("popover" in HTMLElement.prototype)) import("@oddbird/popover-polyfill");
   const tablist = document.querySelector('[role="tablist"]');
   if (tablist) {
     const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+    function positionIndicator() {
+      const active = tablist.querySelector('[aria-selected="true"]');
+      tablist.style.setProperty("--tab-x", active.offsetLeft + "px");
+      tablist.style.setProperty("--tab-y", active.offsetTop + active.offsetHeight + "px");
+      tablist.style.setProperty("--tab-width", active.offsetWidth + "px");
+    }
+    if ("ResizeObserver" in window) {
+      const observer = new ResizeObserver(positionIndicator);
+      [tablist, ...tabs].forEach(element => observer.observe(element));
+    }
+    positionIndicator();
     function activateTab(tab, focusIt) {
       tabs.forEach((t) => {
         const selected = t === tab;
@@ -261,6 +295,7 @@ if (!("popover" in HTMLElement.prototype)) import("@oddbird/popover-polyfill");
         const panel = document.getElementById(t.getAttribute("aria-controls"));
         if (panel) panel.hidden = !selected;
       });
+      positionIndicator();
       if (focusIt) tab.focus();
     }
     tabs.forEach((tab, idx) => {
@@ -358,4 +393,6 @@ if (!("popover" in HTMLElement.prototype)) import("@oddbird/popover-polyfill");
     if (stored === "en" || stored === "id") savedLang = stored;
   } catch {}
   applyLang(savedLang, false);
+  setupReel();
+  startMotion();
 })();

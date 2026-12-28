@@ -1,5 +1,9 @@
 # GEGAZ Karting | Handover and verification ledger
 
+**29 December 2026 · main · kinetic update**
+
+Starting from `019d866`, the site adds motion with static fallbacks, a five-photo factory reel, tab transitions and a bilingual fleet estimator. The home lineup no longer has a bottom row of detail links. [Browser and Lighthouse checks](anti-slop/kinetic-2026-12-29.md) cover the five routes, both themes and languages, and both motion preferences.
+
 **29 December 2026 · main · Cloudflare Pages preview update**
 
 The owner requested an automatic preview release from main at https://gegaz-web.pages.dev. The home page now uses the 3164 chassis photo, aligns all three desktop product titles and displays six sourced client logos. The cover, custom 404 and Cloudflare headers ship at the distribution root. Use a new asset filename when replacing images or fonts with a one-year immutable lifetime.

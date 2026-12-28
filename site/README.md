@@ -13,7 +13,7 @@ npm run preview
 
 Cloudflare Pages settings are root `site`, build command `npm run build && npm run check`, output `dist`. The files use extensionless navigation. Preview the production build locally before release.
 
-Edit the header, dialog, footer and metadata template in `layout.html`. Each route contains Indonesian markup followed by the corresponding ID and EN strings. Keep translation keys aligned. Shared strings, WhatsApp messages and interactions live in `main.js`.
+Edit the header, dialog, footer and metadata template in `layout.html`. Each route contains Indonesian markup followed by the corresponding ID and EN strings. Keep translation keys aligned. Shared strings, WhatsApp messages and the fleet estimator live in `main.js`. The entrance, counters, logo strip and scroll effects are in `motion.js`. The five factory frames and photo dialog use `reel.js`.
 
 The build prepares a temporary `.pages/` directory from referenced WebPs in `public/images` and local Fontsource dependencies. Restart the dev server after adding media. Only the contents of `dist/` are release assets.
 

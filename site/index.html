@@ -151,9 +151,6 @@
               <span class="product-tag tabular">HONDA 200 CC / 270 CC</span>
               <h3 class="product-name" data-i18n="prod1Name">Rental Kart Dewasa</h3>
               <p class="product-line tabular" data-i18n="prod1Line">Mesin Honda 4-tak 200 atau 270 cc, gearbox matic, rem hidrolik, guard bemper HDPE, ban Deli Tire, berat 135 kg.</p>
-              <div class="product-action">
-                <a class="action-link" href="/products#produk-dewasa" data-i18n="prod1Cta">Lihat Detail Dewasa →</a>
-              </div>
             </div>
           </article>
 
@@ -166,9 +163,6 @@
               <h3 class="product-name" data-i18n="prod2Name">Cadet Kart (Anak)</h3>
               <p class="product-line tabular" data-i18n="prod2Line">Mesin Honda 4-tak 160 cc, kopling gearbox matic, rem hidrolik, sasis tubular OD 32 mm, dan guard bemper HDPE.</p>
               <p id="cadet-photo-note" class="photo-caption" data-i18n="fleetCaption">Foto armada rental dengan bemper HDPE. Foto khusus Cadet 160 cc tersedia via WhatsApp.</p>
-              <div class="product-action">
-                <a class="action-link" href="/products#produk-cadet" data-i18n="prod2Cta">Lihat Detail Cadet →</a>
-              </div>
             </div>
           </article>
 
@@ -180,9 +174,6 @@
               <span class="product-tag tabular">OD 32 MM / GARANSI 1 TAHUN</span>
               <h3 class="product-name" data-i18n="prod3Name">Racing &amp; Custom Kart</h3>
               <p class="product-line" data-i18n="prod3Line">Sasis berstandar racing untuk kebutuhan sirkuit atau event, warna dan grafis kustom, dilindungi garansi rangka 1 tahun.</p>
-              <div class="product-action">
-                <a class="action-link" href="/products#produk-racing" data-i18n="prod3Cta">Lihat Detail Custom →</a>
-              </div>
             </div>
           </article>
         </div>
@@ -248,14 +239,22 @@
             </div>
           </article>
 
-          <ul class="client-logos" aria-label="Daftar pengelola sirkuit klien GEGAZ" data-i18n-aria="rosterAria">
-            <li><img class="client-bigs-bali" src="/images/clients/bigs-bali.webp" alt="Bigs Bali" width="146" height="146" sizes="156px" loading="lazy" decoding="async"></li>
-            <li><img class="client-champ-gokart" src="/images/clients/champ-gokart.webp" alt="Champ Gokart" width="129" height="42" sizes="156px" loading="lazy" decoding="async"></li>
-            <li><img class="client-noah-park" src="/images/clients/noah-park.webp" alt="Noah Park" width="500" height="446" sizes="156px" loading="lazy" decoding="async"></li>
-            <li><img class="client-twofive" src="/images/clients/twofive.webp" alt="Twofive" width="78" height="22" sizes="156px" loading="lazy" decoding="async"></li>
-            <li><img class="client-zone-73" src="/images/clients/zone-73.webp" alt="Zone 73" width="108" height="24" sizes="156px" loading="lazy" decoding="async"></li>
-            <li><img class="client-karting-star-bali" src="/images/clients/karting-star-bali.webp" alt="Karting Star Bali" width="600" height="600" sizes="156px" loading="lazy" decoding="async"></li>
-          </ul>
+          <div class="roster">
+            <div class="logo-window">
+              <ul class="client-logos" aria-label="Daftar pengelola sirkuit klien GEGAZ" data-i18n-aria="rosterAria">
+                <li><img class="client-bigs-bali" src="/images/clients/bigs-bali.webp" alt="Bigs Bali" width="146" height="146" sizes="156px" loading="lazy" decoding="async"></li>
+                <li><img class="client-champ-gokart" src="/images/clients/champ-gokart.webp" alt="Champ Gokart" width="129" height="42" sizes="156px" loading="lazy" decoding="async"></li>
+                <li><img class="client-noah-park" src="/images/clients/noah-park.webp" alt="Noah Park" width="500" height="446" sizes="156px" loading="lazy" decoding="async"></li>
+                <li><img class="client-twofive" src="/images/clients/twofive.webp" alt="Twofive" width="78" height="22" sizes="156px" loading="lazy" decoding="async"></li>
+                <li><img class="client-zone-73" src="/images/clients/zone-73.webp" alt="Zone 73" width="108" height="24" sizes="156px" loading="lazy" decoding="async"></li>
+                <li><img class="client-karting-star-bali" src="/images/clients/karting-star-bali.webp" alt="Karting Star Bali" width="600" height="600" sizes="156px" loading="lazy" decoding="async"></li>
+              </ul>
+            </div>
+            <button class="roster-toggle" type="button" hidden>
+              <span aria-hidden="true">Ⅱ</span>
+              <span data-i18n="pauseLogos">Jeda</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -285,6 +284,8 @@
   <script>
     window.GEGAZ_PAGE_COPY = {
       id: {
+        pauseLogos: "Jeda",
+        playLogos: "Putar",
         fleetCaption: "Foto armada rental dengan bemper HDPE. Foto khusus Cadet 160 cc tersedia via WhatsApp.",
         title: "GEGAZ Karting: Pabrik Gokart Cikarang",
         desc: "PT GEGAZ Gokart Manufactura di Cikarang, Bekasi (50 unit/bulan). Cadet 160 cc & Dewasa 200/270 cc berguard bemper HDPE mulai dari Rp 35 juta. Klien termasuk PT Honda Prospect Motor (15 unit).",
@@ -326,15 +327,12 @@
         prod1Alt: "Unit Rental Kart Dewasa GEGAZ bermesin Honda 4-tak dengan guard bemper HDPE",
         prod1Name: "Rental Kart Dewasa",
         prod1Line: "Mesin Honda 4-tak 200 atau 270 cc, gearbox matic, rem hidrolik, guard bemper HDPE, ban Deli Tire, berat 135 kg.",
-        prod1Cta: "Lihat Detail Dewasa →",
         prod2Alt: "Armada gokart rental GEGAZ ber-bumper HDPE siap operasional lintasan",
         prod2Name: "Cadet Kart (Anak)",
         prod2Line: "Mesin Honda 4-tak 160 cc, kopling gearbox matic, rem hidrolik, sasis tubular OD 32 mm, dan guard bemper HDPE.",
-        prod2Cta: "Lihat Detail Cadet →",
         prod3Alt: "Unit gokart Racing dan Custom GEGAZ dengan sasis tubular biru",
         prod3Name: "Racing & Custom Kart",
         prod3Line: "Sasis berstandar racing untuk kebutuhan sirkuit atau event, warna dan grafis kustom, dilindungi garansi rangka 1 tahun.",
-        prod3Cta: "Lihat Detail Custom →",
         bizTitle: "Paket bisnis sirkuit rental dari nol",
         bizBody: "Dengan minimum armada 10 unit, pengelola memperoleh gokart, safety gear, paket sparepart, konsultasi desain, konstruksi, dan perawatan trek, serta panduan operasional dan marketing. Unit dikirim memakai peti kayu ke seluruh Indonesia.",
         bizM1Val: "MIN. 10 UNIT",
@@ -355,6 +353,8 @@
         rosterAria: "Daftar pengelola sirkuit klien GEGAZ"
       },
       en: {
+        pauseLogos: "Pause",
+        playLogos: "Play",
         fleetCaption: "Rental fleet with HDPE bumpers. Ask on WhatsApp for Cadet 160 cc photos.",
         title: "GEGAZ Karting: Kart Manufacturer in Cikarang",
         desc: "PT GEGAZ Gokart Manufactura in Cikarang, Bekasi (50 units/month). Cadet 160 cc and Adult 200/270 cc karts with HDPE bumper guard from IDR 35M. Supplied 15 event karts for PT Honda Prospect Motor.",
@@ -396,15 +396,12 @@
         prod1Alt: "GEGAZ Adult Rental karts powered by Honda 4-stroke engines with HDPE bumper guards",
         prod1Name: "Adult Rental Kart",
         prod1Line: "Honda 4-stroke 200 or 270 cc engine, automatic gearbox, hydraulic brake, HDPE bumper guard, Deli Tire, 135 kg weight.",
-        prod1Cta: "Adult Kart Details →",
         prod2Alt: "GEGAZ rental karts fitted with wrap-around HDPE bumper guards",
         prod2Name: "Cadet Kart (Junior)",
         prod2Line: "Honda 4-stroke 160 cc engine, automatic gearbox clutch, hydraulic brake, OD 32 mm tubular chassis, and HDPE bumper guard.",
-        prod2Cta: "Cadet Kart Details →",
         prod3Alt: "GEGAZ Racing and Custom kart on blue tubular chassis",
         prod3Name: "Racing & Custom Kart",
         prod3Line: "Racing-standard chassis built for track or event orders, custom paint and graphics, backed by a 1-year frame warranty.",
-        prod3Cta: "Custom Build Details →",
         bizTitle: "Turnkey rental circuit setup",
         bizBody: "Starting from a 10-unit minimum fleet, operators receive karts, safety gear, spare parts, track design, construction, and maintenance guidance, plus operations and marketing manuals. Units ship in wooden crates across Indonesia.",
         bizM1Val: "MIN. 10 UNITS",

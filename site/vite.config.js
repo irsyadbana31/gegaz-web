@@ -62,6 +62,14 @@ export default defineConfig(async ({ isPreview }) => {
     appType: 'mpa',
     build: { rollupOptions: { input } },
     plugins: [{
+      // Vite recreates module tags. Keep the saved language in the first paint.
+      name: 'gegaz-first-paint',
+      apply: 'build',
+      transformIndexHtml: {
+        order: 'post',
+        handler: html => html.replace('<script type="module" crossorigin', '<script type="module" blocking="render" crossorigin')
+      }
+    }, {
       name: 'gegaz-pages',
       transformIndexHtml: {
         order: 'pre',

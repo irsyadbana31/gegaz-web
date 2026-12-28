@@ -13,6 +13,8 @@ const shared = read('main.js').split('const SHARED_COPY = ')[1].split('};')[0];
 const languages = text => text.split(/\ben: \{/);
 
 for (const [path, html] of pages) {
+  assert.match(html, /<script type="module" blocking="render"/, path + ' translated first paint');
+  assert.match(html, /class="scroll-rail" aria-hidden="true"/);
   assert.equal(html.match(/<h1\b/g)?.length, 1, path);
   assert(html.includes('<link rel="canonical" href="' + origin + path + '">'));
   for (const tag of ['title', 'description', 'url', 'image']) {
@@ -39,6 +41,10 @@ for (const [path, html] of pages) {
   for (const link of links) {
     const url = new URL(link, origin + path);
     if (url.origin === origin) {
+      if (url.pathname.startsWith('/images/')) {
+        assert(existsSync('dist' + url.pathname) && html.includes('src="' + url.pathname + '"'), link);
+        continue;
+      }
       assert(pages.has(url.pathname), link);
       if (url.hash) assert(pages.get(url.pathname).includes('id="' + url.hash.slice(1) + '"'), link);
     } else if (url.hostname === 'wa.me') assert.equal(url.pathname, '/6281511977397');
@@ -70,3 +76,8 @@ for (const [tag, file] of clients) {
   assert.equal(format, 'webp');
   assert(Math.max(width, height) <= 600 && /alt="[^"]+"/.test(tag));
 }
+
+assert.doesNotMatch(home, /product-action|prod[123]Cta|Lihat Detail/i);
+const reel = pages.get('/factory').split('id="reel"')[1].split('</div>')[0];
+assert.equal(reel.match(/aria-haspopup="dialog"/g)?.length, 5);
+assert.match(pages.get('/business-package'), /id="fleet" type="range" min="10" max="50" step="5" value="10"/);

@@ -5,15 +5,25 @@
     <section class="page-hero">
       <div class="container">
         <p class="breadcrumb"><a href="/" data-i18n="footHome">Beranda</a> <span>/</span> <span data-i18n="navBusiness">Paket Bisnis</span></p>
-        <div class="page-hero-grid">
+        <div class="page-hero-grid fleet-hero">
           <div>
             <h1 class="page-h1" data-i18n="bHeroH1">Paket bisnis sirkuit gokart rental turnkey</h1>
             <p class="section-lead tabular" style="margin-top:14px" data-i18n="bHeroSub">Mulai operasional sirkuit rental bersama produsen lokal di Cikarang dengan minimum armada 10 unit. Satu workshop menangani pengadaan armada, safety gear, sparepart, konsultasi trek, hingga panduan operasional dan marketing.</p>
+            <p class="section-lead tabular" data-i18n="bHeroVal">Suku cadang bisa dipesan langsung dari workshop di Sertajaya, Cikarang.</p>
           </div>
-          <div>
-            <p class="section-lead tabular" data-i18n="bHeroVal">Kapasitas workshop di Sertajaya, Cikarang mencapai 50 unit per bulan. Pengelola dapat memesan suku cadang langsung dari workshop.</p>
+          <div class="estimator datum-rule">
+            <div class="fleet-row">
+              <label for="fleet" data-i18n="fleetLabel">Jumlah gokart</label>
+              <span class="tabular"><strong id="quantity">10</strong> <span data-i18n="fleetUnit">unit</span></span>
+            </div>
+            <input id="fleet" type="range" min="10" max="50" step="5" value="10" aria-describedby="unit-price" disabled>
+            <div class="fleet-row tabular" aria-hidden="true"><span>10</span><span>50</span></div>
+            <p id="unit-price" data-i18n="unitPrice">Mulai dari Rp 35 juta per unit</p>
+            <p id="estimate-label" data-i18n="subtotal">Estimasi unit saja</p>
+            <output class="tabular" for="fleet" aria-labelledby="estimate-label">Rp 350.000.000</output>
+            <p data-i18n="capacity">Kapasitas produksi 50 unit/bulan</p>
             <div class="page-hero-actions">
-              <a class="btn-primary" data-wa="business" href="https://wa.me/6281511977397?text=Halo%20Pak%20Antok%2C%20saya%20berencana%20membuka%20sirkuit%20gokart%20rental." target="_blank" rel="noopener noreferrer" data-i18n="bHeroCta">Konsultasi Paket via WhatsApp</a>
+              <a class="btn-primary" id="fleet-quote" href="https://wa.me/6281511977397?text=Halo%20Pak%20Antok%2C%20mohon%20penawaran%20untuk%2010%20unit%20gokart." target="_blank" rel="noopener noreferrer" data-i18n="bHeroCta">Konsultasi Paket via WhatsApp</a>
               <a class="btn-outline" href="/products" data-i18n="bHeroSecondary">Lihat Spesifikasi Unit</a>
             </div>
           </div>
@@ -172,6 +182,11 @@
   <script>
     window.GEGAZ_PAGE_COPY = {
       id: {
+        fleetLabel: "Jumlah gokart",
+        fleetUnit: "unit",
+        unitPrice: "Mulai dari Rp 35 juta per unit",
+        subtotal: "Estimasi unit saja",
+        capacity: "Kapasitas produksi 50 unit/bulan",
         imageAlt1: "Stok rangka sasis GEGAZ terbungkus siap tahap rakit",
         imageAlt2: "Tumpukan produksi velg hitam hasil pelapisan internal",
         imageAlt3: "Pengemasan unit menggunakan peti kayu pelindung",
@@ -181,7 +196,7 @@
         desc: "Paket sirkuit rental minimum 10 unit langsung dari workshop Cikarang: armada, safety gear, sparepart, konsultasi trek, panduan operasional, dan suplai armada event.",
         bHeroH1: "Paket bisnis sirkuit gokart rental turnkey",
         bHeroSub: "Mulai operasional sirkuit rental bersama produsen lokal di Cikarang dengan minimum armada 10 unit. Satu workshop menangani pengadaan armada, safety gear, sparepart, konsultasi trek, hingga panduan operasional dan marketing.",
-        bHeroVal: "Kapasitas workshop di Sertajaya, Cikarang mencapai 50 unit per bulan. Pengelola dapat memesan suku cadang langsung dari workshop.",
+        bHeroVal: "Suku cadang bisa dipesan langsung dari workshop di Sertajaya, Cikarang.",
         bHeroCta: "Konsultasi Paket via WhatsApp",
         bHeroSecondary: "Lihat Spesifikasi Unit",
         scH2: "Ruang lingkup paket bisnis",
@@ -217,6 +232,11 @@
         ba4: "Ya. Paket bisnis mencakup panduan operasional rental (termasuk marketing dan layanan pelanggan), pengenalan perawatan unit, serta suplai suku cadang langsung dari workshop Cikarang."
       },
       en: {
+        fleetLabel: "Fleet size",
+        fleetUnit: "karts",
+        unitPrice: "Starting from IDR 35 million per kart",
+        subtotal: "Estimated cost of karts only",
+        capacity: "Production capacity of 50 karts per month",
         imageAlt1: "Wrapped GEGAZ chassis ready for assembly",
         imageAlt2: "Stack of black-coated rims made in Cikarang",
         imageAlt3: "Karts packed in protective wooden crates",
@@ -226,7 +246,7 @@
         desc: "Turnkey rental circuit packages (min. 10 units) direct from our Cikarang workshop: fleet, safety gear, spare parts, track build guidance, operations, and event fleet supply.",
         bHeroH1: "Turnkey rental kart circuit package",
         bHeroSub: "Launch your rental kart track with a local manufacturer in Cikarang starting from a 10-unit minimum fleet. One workshop handles fleet supply, safety gear, spare parts, track guidance, operations, and marketing support.",
-        bHeroVal: "Our Sertajaya workshop in Cikarang can build 50 karts per month. Operators can order spare parts directly from the workshop.",
+        bHeroVal: "Order spare parts directly from the workshop in Sertajaya, Cikarang.",
         bHeroCta: "Consult Package on WhatsApp",
         bHeroSecondary: "View Kart Specifications",
         scH2: "Business package scope",
