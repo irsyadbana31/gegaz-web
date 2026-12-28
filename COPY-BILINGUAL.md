@@ -60,7 +60,7 @@ Nomor tujuan: `https://wa.me/6281511977397` (Antok Suryanto, Owner GEGAZ).
 
 | Rute | `<title>` ID | `<title>` EN | `meta description` ID | `meta description` EN |
 | :--- | :--- | :--- | :--- | :--- |
-| `/` | `GEGAZ Karting: Pabrik Gokart Cikarang` | `GEGAZ Karting: Kart Manufacturer in Cikarang` | `PT GEGAZ Gokart Manufactura di Cikarang, Bekasi (50 unit/bulan). Cadet 160 cc & Dewasa 200/270 cc berguard bemper HDPE mulai dari Rp 35 juta. Klien termasuk PT Honda Prospect Motor (15 unit).` | `PT GEGAZ Gokart Manufactura in Cikarang, Bekasi (50 units/month). Cadet 160 cc and Adult 200/270 cc karts with HDPE bumper guard from IDR 35M. Trusted for PT Honda Prospect Motor (15 units).` |
+| `/` | `GEGAZ Karting: Pabrik Gokart Cikarang` | `GEGAZ Karting: Kart Manufacturer in Cikarang` | `PT GEGAZ Gokart Manufactura di Cikarang, Bekasi (50 unit/bulan). Cadet 160 cc & Dewasa 200/270 cc berguard bemper HDPE mulai dari Rp 35 juta. Klien termasuk PT Honda Prospect Motor (15 unit).` | `PT GEGAZ Gokart Manufactura in Cikarang, Bekasi (50 units/month). Cadet 160 cc and Adult 200/270 cc karts with HDPE bumper guard from IDR 35M. Supplied 15 event karts for PT Honda Prospect Motor.` |
 | `/products` | `Produk & Spesifikasi Gokart \| GEGAZ Karting` | `Karts & Specifications \| GEGAZ Karting` | `Cadet Honda 4-tak 160 cc, Rental Dewasa 200/270 cc (135 kg), dan Racing Custom. Sasis OD 32 mm, guard bemper HDPE, rem hidrolik, axle 30 mm, ban Deli Tire, garansi rangka 1 tahun.` | `Cadet Honda 4-stroke 160 cc, Adult Rental 200/270 cc (135 kg), and Racing/Custom karts. OD 32 mm frame, HDPE bumper guard, hydraulic brakes, 30 mm axle, Deli Tire, 1-year frame warranty.` |
 | `/business-package` | `Paket Bisnis Sirkuit Rental Turnkey \| GEGAZ Karting` | `Turnkey Rental Circuit Package \| GEGAZ Karting` | `Paket sirkuit rental minimum 10 unit langsung dari workshop Cikarang: armada, safety gear, sparepart, konsultasi trek, panduan operasional, dan suplai armada event.` | `Turnkey rental circuit packages (min. 10 units) direct from our Cikarang workshop: fleet, safety gear, spare parts, track build guidance, operations, and event fleet supply.` |
 | `/factory` | `Pabrik & Profil \| GEGAZ Karting Cikarang` | `Factory & Heritage \| GEGAZ Karting Cikarang` | `Dokumentasi las jig sasis OD 32 mm, produksi velg aluminium internal, arsip Gegaz Fun Race 2017 - 2018, pasokan event PT Honda Prospect Motor, dan sejarah GEGAZ sejak 1999.` | `Workshop documentation of OD 32 mm jig welding, in-house aluminum rims, 2017 - 2018 Gegaz Fun Race archive, PT Honda Prospect Motor event fleet, and GEGAZ heritage since 1999.` |
@@ -71,7 +71,7 @@ Nomor tujuan: `https://wa.me/6281511977397` (Antok Suryanto, Owner GEGAZ).
 ## 1. Halaman `/` (Home / Beranda)
 
 ### 1.1 Hero Full-Bleed
-Aset utama: `site/public/images/factory/3373-IMG_2864.webp` (`1200x800`, fokus manufaktur aktif; alternatif arsip lintasan Fase 2: `circuit/3353-IMG_7422.webp` dengan keterangan wajib `Arsip lintasan Gegaz Fun Race 2017 - 2018`). Tanpa pill badge di atas `<h1>` (`R-09`).
+Aset utama: `site/public/images/hero/3373-IMG_2864.webp` (native `1920x1280`, `124.8 KB`, q82 dari raw `5184x3456`). Alternatif kandidat Hero native `1920x1280` yang siap di disk: `site/public/images/hero/3362-IMG_2852.webp` (`163.3 KB`), `site/public/images/hero/3164-IMG_3759.webp` (`169.4 KB`), atau `circuit/3353-IMG_7422.webp` (`105.7 KB`, dengan keterangan wajib `Arsip lintasan Gegaz Fun Race 2017 - 2018`). Tanpa pill badge di atas `<h1>` (`R-09`).
 
 - **ID:**
   - `<h1>`: `Pabrik gokart buatan Cikarang untuk bisnis rental dan event`
@@ -94,7 +94,7 @@ Layout: 3 kolom tipis dengan garis atas `1px` dan indeks `tabular-nums` (`01`, `
 | `03` | **Pengadaan event & suku cadang.** Pembuatan armada skala event korporat (termasuk 15 unit untuk PT Honda Prospect Motor) serta suplai suku cadang langsung dari workshop Sertajaya, Cikarang. | **Event fleets & spare parts.** Corporate event fleet supply (including 15 units built for PT Honda Prospect Motor) plus direct spare parts support from our Sertajaya, Cikarang workshop. |
 
 ### 1.3 Bukti Pabrik Cikarang (*Made in Indonesia*)
-Grid asimetris `7:5` lalu `4:4:4`. Tidak memakai `#3419`.
+Grid asimetris `7:5` lalu `4:4:4`. Nol foto kembar dengan Hero `#3373`. Tidak memakai `#3419`.
 
 - **ID:**
   - `<h2>`: `Diproduksi langsung di workshop Cikarang`
@@ -105,27 +105,27 @@ Grid asimetris `7:5` lalu `4:4:4`. Tidak memakai `#3419`.
 
 | Slot & Aset WebP | Caption ID | Caption EN |
 | :--- | :--- | :--- |
-| Utama (`7 col`): `factory/3373-IMG_2864.webp` (`1200x800`) | `Pengelasan rangka tubular OD 32 mm di workshop GEGAZ Cikarang.` | `OD 32 mm tubular chassis welding at the GEGAZ Cikarang workshop.` |
-| Kanan (`5 col`): `factory/3362-IMG_2852.webp` (`1200x800`) | `Sasis gokart dikerjakan di atas jig las internal agar posisi dudukan konsisten.` | `Kart frames welded on an in-house jig to keep mounting alignment consistent.` |
+| Utama (`7 col`): `factory/3362-IMG_2852.webp` (`1200x800`) | `Sasis gokart dikerjakan di atas jig las internal agar posisi dudukan konsisten.` | `Kart frames welded on an in-house jig to keep mounting alignment consistent.` |
+| Kanan (`5 col`): `factory/3375-IMG_2867.webp` (`1200x800`) | `Pemotongan pipa rangka OD 32 mm dengan mesin potong di workshop Cikarang.` | `OD 32 mm frame tube cutting on the chop saw at our Cikarang workshop.` |
 | Kiri bawah (`4 col`): `chassis-parts/3139-IMG_3733.webp` (`1200x800`) | `Velg aluminium tahap mentah sebelum finishing.` | `Raw aluminum wheel rims before surface finishing.` |
 | Tengah bawah (`4 col`): `chassis-parts/3178-IMG_3915.webp` (`1200x800`) | `Hasil akhir velg setelah proses coating hitam.` | `Finished wheel rims after black coating.` |
 | Kanan bawah (`4 col`): `factory/3162-IMG_3757.webp` (`1200x800`) | `Dua mekanik merakit mesin dan kelengkapan unit sebelum uji fungsi.` | `Two technicians installing engine and drivetrain hardware before function checks.` |
 
 ### 1.4 Ringkasan Produk
-Layout: 1 blok utama `6:6` + 2 baris ringkas (`Mulai dari Rp 35 juta` / `Starting from IDR 35M`).
+Layout: 1 blok utama `6:6` + 2 baris ringkas (`Mulai dari Rp 35 juta` / `Starting from IDR 35M`). Nol foto kembar dengan Hero maupun §1.3.
 
 - **ID:**
   - `<h2>`: `Pilihan unit gokart GEGAZ`
   - Kebijakan harga: `Mulai dari Rp 35 juta per unit. Penawaran lengkap menyesuaikan kategori unit, jumlah armada, dan konfigurasi yang diminta via WhatsApp.`
-  - Item 1 (`circuit/157-20230305_111224.webp`): **Cadet Kart (Anak).** `Mesin Honda 4-tak 160 cc, kopling gearbox matic, rem hidrolik, sasis tubular OD 32 mm, dan guard bemper HDPE. (Foto dokumentasi unit/arsip lintasan.)`
-  - Item 2 (`chassis-parts/3164-IMG_3759.webp`): **Rental Kart Dewasa.** `Mesin Honda 4-tak 200 cc atau 270 cc, gearbox matic, rem hidrolik, guard bemper keliling HDPE, axle 30 mm, velg aluminium internal dengan ban Deli Tire, berat 135 kg.`
+  - Item 1 (`factory/3209-IMG_7088.webp`): **Cadet Kart (Anak).** `Mesin Honda 4-tak 160 cc, kopling gearbox matic, rem hidrolik, sasis tubular OD 32 mm, dan guard bemper HDPE. (Foto ilustrasi lini perakitan ber-bumper HDPE; dokumentasi khusus Cadet 160 cc tersedia via WhatsApp.)`
+  - Item 2 (`factory/1896-IMG_20161011_095446.webp`): **Rental Kart Dewasa.** `Mesin Honda 4-tak 200 cc atau 270 cc, gearbox matic, rem hidrolik, guard bemper keliling HDPE, axle 30 mm, velg aluminium internal dengan ban Deli Tire, berat 135 kg.`
   - Item 3 (`chassis-parts/3159-IMG_3754.webp`): **Racing & Custom Kart.** `Sasis dan konfigurasi rangka mengikuti standar racing dengan opsi proteksi sesuai kebutuhan sirkuit atau event, dilindungi garansi rangka 1 tahun.`
   - Tautan ke `/products`: `Buka spesifikasi produk`
 - **EN:**
   - `<h2>`: `GEGAZ kart lineup`
   - Kebijakan harga: `Starting from IDR 35M per unit. Full quotes depend on category, fleet quantity, and build configuration via WhatsApp.`
-  - Item 1 (`circuit/157-20230305_111224.webp`): **Cadet Kart (Junior).** `Honda 4-stroke 160 cc engine, automatic gearbox clutch, hydraulic brake, OD 32 mm tubular chassis, and HDPE bumper guard. (Archival unit/track photo.)`
-  - Item 2 (`chassis-parts/3164-IMG_3759.webp`): **Adult Rental Kart.** `Honda 4-stroke 200 cc or 270 cc engine, automatic gearbox, hydraulic brake, wrap-around HDPE bumper guard, 30 mm rear axle, in-house aluminum rims with Deli Tire, 135 kg weight.`
+  - Item 1 (`factory/3209-IMG_7088.webp`): **Cadet Kart (Junior).** `Honda 4-stroke 160 cc engine, automatic gearbox clutch, hydraulic brake, OD 32 mm tubular chassis, and HDPE bumper guard. (Assembly photo illustrating the HDPE-bumper line; dedicated Cadet 160 cc photos available on WhatsApp.)`
+  - Item 2 (`factory/1896-IMG_20161011_095446.webp`): **Adult Rental Kart.** `Honda 4-stroke 200 cc or 270 cc engine, automatic gearbox, hydraulic brake, wrap-around HDPE bumper guard, 30 mm rear axle, in-house aluminum rims with Deli Tire, 135 kg weight.`
   - Item 3 (`chassis-parts/3159-IMG_3754.webp`): **Racing & Custom Kart.** `Racing-standard chassis geometry built for track or event orders, backed by a 1-year frame warranty.`
   - Tautan ke `/products`: `View product specifications`
 
@@ -222,15 +222,16 @@ Layout: split asimetris `5:7` (sorotan kasus `PT Honda Prospect Motor` di kiri, 
 | `05` | `Velg & ban` | `Velg aluminium internal, ban Deli Tire` | `Wheels & tires` | `In-house aluminum rims, Deli Tire` |
 
 ### 2.3 Katalog Lini Unit (Baris Split Bergantian, Tanpa Kartu Kendaraan Listrik)
+*(Seluruh foto di §2.3 dan §2.4 unik tanpa duplikasi di dalam halaman `/products`.)*
 
-1. **Cadet Kart (Anak)** (`circuit/157-20230305_111224.webp` & `chassis-parts/3164-IMG_3759.webp`)
-   - **ID:** `Model untuk pengemudi anak pada operasional sirkuit rental maupun latihan dasar. Dibekali mesin Honda 4-tak 160 cc, kopling gearbox matic, rem hidrolik, sasis pipa OD 32 mm berproporsi standar Cadet dengan guard bemper keliling bahan HDPE, serta garansi rangka 1 tahun. Harga mulai dari Rp 35 juta.`
-   - **EN:** `Built for junior drivers on rental tracks and entry training sessions. Powered by a Honda 4-stroke 160 cc engine with automatic gearbox clutch, hydraulic brake, OD 32 mm tubular chassis following Cadet racing proportions with wrap-around HDPE bumper guard, and a 1-year frame warranty. Starting from IDR 35M.`
+1. **Cadet Kart (Anak)** (`factory/161-IMG_20161011_120514.webp`)
+   - **ID:** `Model untuk pengemudi anak pada operasional sirkuit rental maupun latihan dasar. Dibekali mesin Honda 4-tak 160 cc, kopling gearbox matic, rem hidrolik, sasis pipa OD 32 mm berproporsi standar Cadet dengan guard bemper keliling bahan HDPE, serta garansi rangka 1 tahun. Harga mulai dari Rp 35 juta. (Foto ilustrasi lini rental ber-bumper HDPE; dokumentasi khusus unit Cadet 160 cc tersedia via WhatsApp.)`
+   - **EN:** `Built for junior drivers on rental tracks and entry training sessions. Powered by a Honda 4-stroke 160 cc engine with automatic gearbox clutch, hydraulic brake, OD 32 mm tubular chassis following Cadet racing proportions with wrap-around HDPE bumper guard, and a 1-year frame warranty. Starting from IDR 35M. (Workshop photo illustrating the HDPE-bumper line; dedicated Cadet 160 cc photos available on WhatsApp.)`
    - Tombol: `Tanya Harga Cadet 160 cc` / `Ask Cadet 160 cc Quote` (WhatsApp pre-filled)
 
-2. **Rental Kart Dewasa** (`chassis-parts/3164-IMG_3759.webp` & `chassis-parts/3427-IMG_3229.webp`)
-   - **ID:** `Unit utama untuk lintasan rental harian maupun event korporat dengan proporsi standar gokart racing, guard bemper keliling bahan HDPE, dan berat terkonfirmasi 135 kg. Pilihan mesin Honda 4-tak 200 cc atau 270 cc, kopling gearbox matic, rem hidrolik, sasis OD 32 mm, poros belakang 30 mm, velg aluminium produksi GEGAZ, ban Deli Tire, dan garansi rangka 1 tahun. Harga mulai dari Rp 35 juta.`
-   - **EN:** `Core daily rental and corporate event kart built on racing-standard proportions with wrap-around HDPE bumper protection and confirmed 135 kg weight. Available with Honda 4-stroke 200 cc or 270 cc engines, automatic gearbox, hydraulic brake, OD 32 mm frame, 30 mm rear axle, in-house aluminum rims, Deli Tire, and a 1-year frame warranty. Starting from IDR 35M.`
+2. **Rental Kart Dewasa** (`factory/1896-IMG_20161011_095446.webp` & `circuit/158-20230305_134826.webp`)
+   - **ID:** `Unit utama untuk lintasan rental harian maupun event korporat dengan proporsi standar gokart racing, guard bemper keliling bahan HDPE, dan berat terkonfirmasi 135 kg. Pilihan mesin Honda 4-tak 200 cc atau 270 cc, kopling gearbox matic, rem hidrolik, sasis OD 32 mm, poros belakang 30 mm, velg aluminium produksi GEGAZ, ban Deli Tire, dan garansi rangka 1 tahun. Harga mulai dari Rp 35 juta. (Foto lintasan merupakan arsip 2017 - 2018.)`
+   - **EN:** `Core daily rental and corporate event kart built on racing-standard proportions with wrap-around HDPE bumper protection and confirmed 135 kg weight. Available with Honda 4-stroke 200 cc or 270 cc engines, automatic gearbox, hydraulic brake, OD 32 mm frame, 30 mm rear axle, in-house aluminum rims, Deli Tire, and a 1-year frame warranty. Starting from IDR 35M. (Track photo is from the 2017 - 2018 archive.)`
    - Tombol: `Tanya Harga Unit Dewasa` / `Ask Adult Rental Quote` (WhatsApp pre-filled)
 
 3. **Racing & Custom Kart** (`chassis-parts/3159-IMG_3754.webp` & `chassis-parts/3427-IMG_3229.webp`)
@@ -244,13 +245,13 @@ Layout: split asimetris `5:7` (sorotan kasus `PT Honda Prospect Motor` di kiri, 
 | :--- | :--- | :--- | :--- | :--- |
 | `Sasis & Las` | `Chassis & Welding` | `chassis-parts/3164-IMG_3759.webp`, `factory/3373-IMG_2864.webp`, `factory/3362-IMG_2852.webp` | `Sasis tubular pipa OD 32 mm dipotong dan dilas di atas jig internal di Cikarang, dilapisi powdercoat biru khas GEGAZ, dilengkapi guard bemper keliling bahan HDPE untuk unit rental, dan dilindungi garansi rangka 1 tahun.` | `OD 32 mm tubular frames are cut and welded on an internal jig in Cikarang, finished in GEGAZ blue powdercoat, fitted with wrap-around HDPE bumper guards on rental builds, and backed by a 1-year frame warranty.` |
 | `Setir & Pedal` | `Steering & Pedals` | `chassis-parts/3431-IMG_3234.webp`, `chassis-parts/2545-IMG_20161209_103857.webp` | `Setir berembos GEGAZ dan rangkaian pedal dibuat agar mudah diservis atau diganti mekanik sirkuit saat perawatan berkala.` | `Embossed GEGAZ steering wheels and pedal assemblies built for straightforward servicing and quick swaps during track maintenance.` |
-| `Rem & Axle` | `Brakes & Axle` | `chassis-parts/3165-IMG_3760.webp`, `chassis-parts/3168-IMG_3765.webp` | `Unit memakai sistem rem hidrolik dan poros belakang (axle) 30 mm yang dirakit langsung di bengkel dengan pasokan komponen pengganti lokal.` | `Units run hydraulic brakes and a 30 mm rear axle assembled in-house with locally stocked replacement parts.` |
+| `Rem & Axle` | `Brakes & Axle` | `chassis-parts/3165-IMG_3760.webp`, `chassis-parts/3630-IMG_3899.webp` | `Unit memakai sistem rem hidrolik dan poros belakang (axle) 30 mm beserta penggerak rantai yang dirakit langsung di bengkel dengan pasokan komponen pengganti lokal.` | `Units run hydraulic brakes and a 30 mm rear axle with chain drive assembled in-house using locally stocked replacement parts.` |
 | `Produksi Velg` | `Wheel Production` | `chassis-parts/3139-IMG_3733.webp`, `chassis-parts/3178-IMG_3915.webp`, `chassis-parts/3601-IMG_3840.webp` | `GEGAZ memproduksi velg aluminium secara internal dari tahap mentah hingga coating hitam dan pemeriksaan kualitas, lalu dipadukan ban Deli Tire.` | `GEGAZ manufactures aluminum wheel rims in-house from raw casting through black coating and quality checks, fitted with Deli Tire rubber.` |
-| `Mesin & Penggerak` | `Engine & Drivetrain` | `factory/3162-IMG_3757.webp`, `chassis-parts/3169-IMG_3766.webp` | `Opsi mesin Honda 4-tak 160 cc (Cadet) serta 200 cc dan 270 cc (Dewasa) dengan kopling gearbox matic dirakit mekanik internal sebelum uji fungsi.` | `Honda 4-stroke 160 cc (Cadet) and 200 cc / 270 cc (Adult) engines paired with automatic gearbox clutches are installed in-house before function checks.` |
+| `Mesin & Penggerak` | `Engine & Drivetrain` | `factory/3162-IMG_3757.webp`, `chassis-parts/3169-IMG_3766.webp`, `chassis-parts/1900-IMG_20161012_100840.webp` | `Opsi mesin Honda 4-tak 160 cc (Cadet) serta 200 cc dan 270 cc (Dewasa) dengan kopling gearbox matic dirakit mekanik internal sebelum uji fungsi.` | `Honda 4-stroke 160 cc (Cadet) and 200 cc / 270 cc (Adult) engines paired with automatic gearbox clutches are installed in-house before function checks.` |
 
 ### 2.5 Tabel Spesifikasi Teknis Terkelompok (`SpecTable`, Pelabelan Transparan)
 
-Catatan kejujuran data (`R-17`, `R-38`): baris bertanda **`Terkonfirmasi owner`** bersumber langsung dari jawaban resmi GEGAZ. Baris dimensi fisik bertanda **`Estimasi referensi`** mengacu pada standar wheelbase racing CIK-FIA (Cadet/Mini `950 mm`, OK/KZ Dewasa `1.045 - 1.050 mm`) serta dimensi rental berpelindung HDPE sekelasnya (benchmark publik Sodi LR5/LR6 GX160 `1.850 x 1.270 x 590 mm`, `124 kg` dan Sodi SR4/SR5 GX200/GX270 `1.914 x 1.332 x 670 mm`), bukan hasil ukur CAD pabrik GEGAZ.
+Catatan kejujuran data (`R-17`, `R-38`): baris bertanda **`Terkonfirmasi owner`** bersumber langsung dari jawaban resmi GEGAZ. Baris dimensi fisik bertanda **`Estimasi referensi`** mengacu pada kelas standar racing CIK-FIA (Cadet/Mini `950 mm`, OK/KZ Dewasa `1.045 - 1.050 mm`) dengan tambahan guard bemper HDPE, bukan hasil ukur CAD pabrik GEGAZ. Dimensi aktual produksi diberikan melalui WhatsApp. *(Catatan benchmark internal disimpan di Lampiran A.)*
 
 | Kelompok | Parameter (ID / EN) | Detail Teknis (ID / EN) | Status & Catatan |
 | :--- | :--- | :--- | :--- |
@@ -258,8 +259,8 @@ Catatan kejujuran data (`R-17`, `R-38`): baris bertanda **`Terkonfirmasi owner`*
 | `01 Sasis, Proteksi & Dimensi` | `Pipa sasis` / `Chassis tubing` | `OD 32 mm (tubular, las jig internal)` | `Terkonfirmasi owner (powdercoat biru GEGAZ)` |
 | `01 Sasis, Proteksi & Dimensi` | `Proteksi benturan` / `Impact protection` | `Guard bemper keliling bahan HDPE` / `Wrap-around HDPE bumper guard` | `Terkonfirmasi owner (mengikuti standar racing + HDPE)` |
 | `01 Sasis, Proteksi & Dimensi` | `Berat unit Dewasa` / `Adult unit weight` | `135 kg` | `Terkonfirmasi owner` |
-| `01 Sasis, Proteksi & Dimensi` | `Dimensi Dewasa (estimasi)` / `Adult dimensions (est.)` | `~1.910 x 1.330 x 670 mm (wheelbase standar racing ~1.045 mm)` / `~1,910 x 1,330 x 670 mm (~1,045 mm racing wheelbase)` | `Estimasi referensi (acuan CIK-FIA 1.045 - 1.050 mm & Sodi SR4 1.914 x 1.332 x 670 mm; rincian pasti via WA)` |
-| `01 Sasis, Proteksi & Dimensi` | `Dimensi & berat Cadet (estimasi)` / `Cadet dimensions & weight (est.)` | `~1.850 x 1.270 x 590 mm (wheelbase standar Cadet 950 mm), berat ~124 kg` / `~1,850 x 1,270 x 590 mm (950 mm Cadet wheelbase), weight ~124 kg` | `Estimasi referensi (acuan CIK-FIA Mini 950 mm & Sodi LR6 GX160; rincian pasti via WA)` |
+| `01 Sasis, Proteksi & Dimensi` | `Dimensi Dewasa (estimasi)` / `Adult dimensions (est.)` | `~1.910 x 1.330 x 670 mm (wheelbase standar racing ~1.045 mm)` / `~1,910 x 1,330 x 670 mm (~1,045 mm racing wheelbase)` | `Estimasi kelas standar racing CIK-FIA + guard bemper HDPE (dimensi aktual produksi via WA)` |
+| `01 Sasis, Proteksi & Dimensi` | `Dimensi & berat Cadet (estimasi)` / `Cadet dimensions & weight (est.)` | `~1.850 x 1.270 x 590 mm (wheelbase standar Cadet 950 mm), berat ~124 kg` / `~1,850 x 1,270 x 590 mm (950 mm Cadet wheelbase), weight ~124 kg` | `Estimasi kelas standar racing CIK-FIA + guard bemper HDPE (dimensi aktual produksi via WA)` |
 | `01 Sasis, Proteksi & Dimensi` | `Garansi rangka` / `Frame warranty` | `1 tahun` / `1 year` | `Terkonfirmasi owner (syarat klaim via WA)` |
 | `02 Mesin & Penggerak` | `Mesin Cadet` / `Cadet engine` | `Honda 4-tak 160 cc` / `Honda 4-stroke 160 cc` | `Terkonfirmasi owner (kategori anak)` |
 | `02 Mesin & Penggerak` | `Mesin Dewasa` / `Adult engine` | `Honda 4-tak 200 cc / 270 cc` / `Honda 4-stroke 200 cc / 270 cc` | `Terkonfirmasi owner (opsi sesuai trek)` |
@@ -367,7 +368,7 @@ Grid foto asli (`50 unit/bulan` kapasitas workshop Cikarang): `chassis-parts/342
 Komposisi: 4 blok foto besar berpasangan teks pendek (maks 3 kalimat per blok, tanpa dinding teks). Tidak memakai `#3419` maupun gambar penuh `#4114`. Foto lintasan lama (`#3347, #3353, #3354, #3338, #157, #163`) selalu diberi konteks arsip historis (`2017 - 2018`).
 
 ### 4.1 Hero
-Aset: `factory/3373-IMG_2864.webp` (`1200x800`, alternatif lebar: `factory/3362-IMG_2852.webp`).
+Aset: `site/public/images/hero/3362-IMG_2852.webp` (native `1920x1280`, `163.3 KB`, q82 dari raw `5184x3456`; alternatif native `1920x1280`: `hero/3373-IMG_2864.webp`, `hero/3164-IMG_3759.webp`, atau `circuit/3347-IMG_7416.webp` arsip `2017 - 2018`).
 - **ID:**
   - `<h1>`: `Workshop manufaktur dan rekam jejak GEGAZ`
   - Subjudul: `Workshop PT GEGAZ Gokart Manufactura di Sertajaya, Cikarang, Bekasi beroperasi dengan kapasitas 50 unit/bulan untuk pengadaan unit rental, armada event, dan pesanan racing custom.`
@@ -375,7 +376,7 @@ Aset: `factory/3373-IMG_2864.webp` (`1200x800`, alternatif lebar: `factory/3362-
   - `<h1>`: `GEGAZ manufacturing workshop and heritage`
   - Subjudul: `PT GEGAZ Gokart Manufactura runs its Sertajaya, Cikarang, Bekasi workshop at 50 units/month capacity, supplying rental fleets, event programs, and custom racing karts.`
 
-### 4.2 Blok 01: Fabrikasi Sasis & Produksi Velg (`factory/3375-IMG_2867.webp`, `factory/3383-IMG_2878.webp`, `factory/3362-IMG_2852.webp`, `factory/3373-IMG_2864.webp`, `chassis-parts/3628-IMG_3897.webp`)
+### 4.2 Blok 01: Fabrikasi Sasis & Produksi Velg (`factory/3375-IMG_2867.webp`, `factory/3383-IMG_2878.webp`, `factory/3373-IMG_2864.webp`, `factory/3372-IMG_2863.webp`, `chassis-parts/3628-IMG_3897.webp`)
 - **ID:** `Pengerjaan dimulai dari pemotongan pipa, perapian permukaan dengan gerinda, pengelasan rangka OD 32 mm di atas jig, hingga pengecekan velg aluminium setelah coating hitam. Kapasitas bengkel mencapai 50 unit/bulan.`
 - **EN:** `Production moves from tube cutting and grinding to jig welding OD 32 mm frames and inspecting black-coated aluminum rims. Workshop capacity reaches 50 units/month.`
 
@@ -472,22 +473,25 @@ Seluruh **14 item awal** telah terjawab/ditutup lewat `JAWABAN-LAMPIRAN-A` (28 D
 | Item 13 (Foto helm heritage `#3621`) | **CLOSED / TERJAWAB** | Disetujui tayang (`factory/3621-IMG_3863.webp`) pada slot Heritage `/factory` dengan caption historis jujur (`M. Irsyad Al-Bana` / `Gegaz Kart Flow`). |
 | Item 14 (Dimensi Cadet & Dewasa + HDPE) | **CLOSED / TERJAWAB** | Guard bemper keliling bahan **HDPE** terkonfirmasi owner. Dimensi fisik & berat Cadet diisi memakai estimasi referensi standar racing CIK-FIA (`950 mm` / `1.045 - 1.050 mm`) + benchmark rental berpelindung HDPE (`Sodi LR6 GX160` `1.850 x 1.270 x 590 mm`, `124 kg`; `Sodi SR4` `1.914 x 1.332 x 670 mm`), diberi label tegas **Estimasi referensi**. |
 
-### Item Opsional Non-Blocking (Peningkatan v1.1, Tidak Memblokir Fase 2 - 4)
+### Catatan Aset Terverifikasi & Peningkatan Opsional v1.1
+- **Hero native `1920x1280` (`CLOSED`, commit `c2df68b`):** `hero/3373-IMG_2864.webp` (`124.8 KB`), `hero/3362-IMG_2852.webp` (`163.3 KB`), dan `hero/3164-IMG_3759.webp` (`169.4 KB`) seluruhnya sudah terkonversi q82 dari raw `5184x3456` dan tercatat di `assets-manifest.json` (`103` entri total, `9.44 MB`).
+
+Item opsional v1.1 (tidak memblokir Fase 2 - 4):
 1. **File logo resmi klien (SVG/PNG monokrom transparan):** bila owner nanti memperoleh aset resmi dari masing-masing klien, roster tipografi pada `/` dapat diganti menjadi logo resmi seragam.
-2. **Pembaruan foto workshop 2026 & perapian listing Maps lama:** 1 - 2 foto workshop Sertajaya terbaru serta tindakan pemilik di Google Business Profile untuk merapikan listing lama `-6.310334, 107.183305` (`Permanently Closed`).
+2. **Pembaruan foto workshop 2026 & unit Cadet 160 cc:** 1 - 2 foto workshop Sertajaya terbaru, foto khusus Cadet 160 cc, serta tindakan pemilik di Google Business Profile untuk merapikan listing lama `-6.310334, 107.183305` (`Permanently Closed`).
 
 ---
 
-## Lampiran B: Anti-Slop `PASS/FAIL` Self-Report (Fase 1 Final v1.2, Mode `during`)
+## Lampiran B: Anti-Slop `PASS/FAIL` Self-Report (Fase 1 Final v1.2 + Hero 1920px + Audit Fix, Mode `after`)
 
-*(Catatan ruang lingkup: Fase 1 Final v1.2 menghasilkan spesifikasi Markdown `DESIGN.md` dan `COPY-BILINGUAL.md`, belum berupa HTML/CSS/JS yang di-render di browser. Item runtime browser berstatus `N/A` hingga Fase 2/4.)*
+*(Catatan ruang lingkup: Fase 1 Final v1.2 menghasilkan spesifikasi Markdown `DESIGN.md`, `COPY-BILINGUAL.md`, dan sinkronisasi `BRIEF-DESAIN-GEGAZ.md`, plus optimasi 5 WebP `circuit/` dan 3 file `hero/` native `1920x1280`. Belum berupa HTML/CSS/JS yang di-render di browser; item runtime browser berstatus `N/A` hingga Fase 2/4.)*
 
 - **Block 1 (Hard Gate):**
-  - `R-02` **PASS**: `0` karakter em dash (`U+2014`) dan `0` en dash (`U+2013`) di kedua file (diverifikasi skrip Python).
+  - `R-02` **PASS**: `0` karakter em dash (`U+2014`) dan `0` en dash (`U+2013`) di `DESIGN.md`, `COPY-BILINGUAL.md`, dan `BRIEF-DESAIN-GEGAZ.md` (diverifikasi skrip Python).
   - `R-03` **PASS (spec)**: aturan `375px`, `56px` header, `>= 44x44px` tap target, `16px` input, `min-width: 0; overflow-wrap: anywhere` (termasuk 2 email dan URL Maps), dan tabel vertikal terkunci di `DESIGN.md` Bagian 6.
-  - `R-17` **PASS**: seluruh angka bersumber dari owner/dokumen (`Rp 35 juta`, `160/200/270 cc`, `OD 32 mm`, `HDPE`, `30 mm`, `135 kg`, `1 tahun`, `50 unit/bulan`, `10 unit`, `15 unit` Honda, `08.00 - 17.00 WIB`, `1999`, `2017 - 2018`, `-6.296392, 107.181776`). Dimensi referensi riset internet (`~1.850 x 1.270 x 590 mm`, `950 mm`, `~124 kg`, `~1.910 x 1.330 x 670 mm`, `~1.045 mm`) diberi label transparan `Estimasi referensi` beserta acuan benchmark. Angka historis `300 unit` tidak dipakai sebagai kapasitas terkini.
+  - `R-17` **PASS**: seluruh angka bersumber dari owner/dokumen (`Rp 35 juta`, `160/200/270 cc`, `OD 32 mm`, `HDPE`, `30 mm`, `135 kg`, `1 tahun`, `50 unit/bulan`, `10 unit`, `15 unit` Honda, `08.00 - 17.00 WIB`, `1999`, `2017 - 2018`, `-6.296392, 107.181776`). Dimensi referensi riset internet (`~1.850 x 1.270 x 590 mm`, `950 mm`, `~124 kg`, `~1.910 x 1.330 x 670 mm`, `~1.045 mm`) diberi label transparan `Estimasi kelas standar racing CIK-FIA + guard bemper HDPE` tanpa menyebut nama kompetitor di tabel publik. Angka historis `300 unit` tidak dipakai sebagai kapasitas terkini.
   - `R-18` **PASS**: `0` testimoni, rating bintang, atau kutipan klien fiktif; klaim klien dibatasi pada fakta `PT Honda Prospect Motor` membeli `15 unit` untuk event dan roster 7 klien yang disetujui owner.
-  - `R-23` **PASS**: roster 7 klien memakai tipografi bersih tanpa menggambar logo palsu; `#3419` dan `#4114` penuh dieksklusi; `#3621` telah disetujui owner; foto sirkuit diberi konteks arsip `2017 - 2018`; `optional-racing/` terisolasi penuh.
+  - `R-23` **PASS**: roster 7 klien memakai tipografi bersih tanpa menggambar logo palsu; `#3419` dan `#4114` penuh dieksklusi; `#3621` telah disetujui owner; foto sirkuit diberi konteks arsip `2017 - 2018`; **0 duplikasi foto** di dalam `/` (`Home`), `/products`, `/business-package`, dan `/factory` (termasuk Hero berbeda: Home `hero/3373`, Factory `hero/3362`); `#3168` (setir) diganti `#3630` (axle/rantai/mesin); `optional-racing/` terisolasi penuh.
   - `R-24` **PASS**: 5 tautan header (`/`, `/products`, `/business-package`, `/factory` `Pabrik & Profil`, `/contact`) cocok 1:1 dengan sitemap.
   - `R-25` **PASS**: seluruh pasangan warna memenuhi WCAG AA (`#0B0F17`/`#F97316` = `6.84:1`, `#F3F6FA`/`#0B0F17` = `17.69:1`, `#A8B3C5`/`#0F2747` = `7.08:1`, `#8896AB`/`#0F2747` = `4.99:1`, `#38BDF8`/`#0F2747` = `6.99:1`, border `#6B7F9E` >= `3.07:1`).
   - `R-26` **PASS**: tombol unduh PDF diganti `Minta Spec Sheet via WhatsApp`; form `/contact` jujur memakai label `Kirim via WhatsApp`; tombol `Buka Workshop di Google Maps` aktif menuju pin Sertajaya resmi; tidak ada klaim sirkuit rental publik yang masih buka.
@@ -498,7 +502,7 @@ Seluruh **14 item awal** telah terjawab/ditutup lewat `JAWABAN-LAMPIRAN-A` (28 D
   - `R-35` **N/A (Fase 1 Markdown only)**: uji klik dan Lighthouse dilakukan di Fase 2/4.
   - `R-36` / `R-38` **PASS**: `0` klaim sertifikasi, penghargaan, atau pembiayaan fiktif; kendaraan listrik di-skip bersih dari rilis v1; `0` placeholder `[PERLU KONFIRMASI OWNER]` tersisa di Bagian 0 hingga 5.
   - `R-37` **PASS**: Design Read dan dial (`ENERGY 2 / RHYTHM 3 / MOTION 1`) terkunci di `DESIGN.md`.
-  - `R-39` / `R-40` **PASS (spec)**: `cursor: pointer`, `<label for>`, `prefers-reduced-motion`, `<html lang>`, `width`/`height` eksplisit dari `assets-manifest.json`, dan `fetchpriority="high"` pada hero `<img>`.
+  - `R-39` / `R-40` **PASS (spec + assets)**: `cursor: pointer`, `<label for>`, `prefers-reduced-motion`, `<html lang>`, `width`/`height` eksplisit dari `assets-manifest.json` (`103` entri, `9.44 MB`), `3` file `hero/` native `1920x1280` (`124.8 - 169.4 KB`), dan 5 file `circuit/` dioptimasi ke `1200px q78` (`107.5 - 164.2 KB`, `0` file `circuit/` > `220 KB`).
 - **Block 2 (Purpose-Gate):** `R-01`, `R-04`, `R-06`, `R-07`, `R-08`, `R-09`, `R-10`, `R-12`, `R-13`, `R-14`, `R-19`, `R-22` seluruhnya **PASS** (`0` emoji, 2 font + `tabular-nums`, tanpa pill di atas `<h1>`, tanpa glow/shadow kartu, 100% foto asli terkurasi, `MOTION 1`).
 - **Block 3 (Liveliness):** **PASS** (`ENERGY 2 / RHYTHM 3 / MOTION 1`, 1 fokus per layar, whitespace struktural, `#F97316` konversi + `#38BDF8` teknis, motif *Chassis-Jig Datum Rule & Tabular Index*).
 - **Block 4 (Craftsmanship & Quality Locks):** `C-1`..`C-5`, `R-05`, `R-11`, `R-15`, `R-16`, `R-20`, `R-21`, `R-29`, `R-30`, `R-31` seluruhnya **PASS** (`0` frasa klise terlarang, alur turnkey 4 langkah nyata, radius `2px-6px`, alasan 1 baris lengkap di `DESIGN.md` Bagian 7).

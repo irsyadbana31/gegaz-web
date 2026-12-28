@@ -14,7 +14,7 @@ Acuan konten: `BRIEF-DESAIN-GEGAZ.md`, `FAKTA-GEGAZ.md`, `JAWABAN-LAMPIRAN-A`, &
   - `MOTION 1 (Tactile States & Instant Tab Switching)`: perubahan visual hanya pada `:hover`, `:active`, `:focus-visible`, buka-tutup drawer mobile, dan perpindahan tab hardware. Tidak ada parallax, scroll-jacking, fade-up massal, atau animasi loop tanpa henti.
 - **Liveliness Levers:**
   - **Satu titik fokus per layar:**
-    - `/` Home: foto workshop manufaktur (`#3373`/`#3362`) atau arsip lintasan (`#3353`) full-bleed + judul utama + 2 tombol aksi.
+    - `/` Home: foto workshop manufaktur native `1920x1280` (`hero/3373-IMG_2864.webp`; alternatif `hero/3362-IMG_2852.webp`, `hero/3164-IMG_3759.webp`, atau arsip lintasan `circuit/3353-IMG_7422.webp`) full-bleed + judul utama + 2 tombol aksi.
     - `/products`: panel detail unit dengan *5-Point Quick-Spec Telemetry Strip* dan tab hardware bernama.
     - `/business-package`: proposisi turnkey manufaktur lokal (`min. 10 unit`) + alur 4 langkah dan bukti pengiriman peti kayu.
     - `/factory`: workshop Cikarang (`50 unit/bulan`) + arsip historis lintasan Wibawa Mukti & *Gegaz Fun Race* (`2017 - 2018`) + heritage sejak `1999`.
@@ -281,9 +281,9 @@ input:disabled {
 - **Dilarang memakai angka `1 2 3 4 5` seperti referensi CRG lama.** Seluruh tab wajib memakai nama subsistem:
   1. `Sasis & Las` / `Chassis & Welding` -> `#3164`, `#3373`, `#3362` (`site/public/images/chassis-parts/3164-IMG_3759.webp`, `factory/3373-IMG_2864.webp`, `factory/3362-IMG_2852.webp`)
   2. `Setir & Pedal` / `Steering & Pedals` -> `#3431`, `#2545` (`chassis-parts/3431-IMG_3234.webp`, `chassis-parts/2545-IMG_20161209_103857.webp`)
-  3. `Rem & Axle` / `Brakes & Axle` -> `#3165`, `#3168` (`chassis-parts/3165-IMG_3760.webp`, `chassis-parts/3168-IMG_3765.webp`)
+  3. `Rem & Axle` / `Brakes & Axle` -> `#3165`, `#3630` (`chassis-parts/3165-IMG_3760.webp`, `chassis-parts/3630-IMG_3899.webp`)
   4. `Produksi Velg` / `Wheel Production` -> `#3139`, `#3178`, `#3601` (`chassis-parts/3139-IMG_3733.webp`, `chassis-parts/3178-IMG_3915.webp`, `chassis-parts/3601-IMG_3840.webp`)
-  5. `Mesin & Penggerak` / `Engine & Drivetrain` -> `#3162`, `#3169` (`factory/3162-IMG_3757.webp`, `chassis-parts/3169-IMG_3766.webp`)
+  5. `Mesin & Penggerak` / `Engine & Drivetrain` -> `#3162`, `#3169`, `#1900` (`factory/3162-IMG_3757.webp`, `chassis-parts/3169-IMG_3766.webp`, `chassis-parts/1900-IMG_20161012_100840.webp`)
 - **State tab:**
   - Inaktif: teks `#A8B3C5`, border bawah `1px` `#6B7F9E` (rasio `>= 3.68:1`), latar transparan.
   - Aktif (`aria-selected="true"`): teks `#F3F6FA`, latar `#13345E`, garis bawah `2px` `#38BDF8`.
@@ -297,11 +297,11 @@ input:disabled {
 - **Tombol Spec Sheet PDF (Keputusan Owner v1):** **jangan tampilkan tombol unduh PDF di v1** karena file resmi belum tersedia. Ganti dengan tombol sekunder **`Minta Spec Sheet via WhatsApp`** / **`Request Spec Sheet on WhatsApp`** yang membuka chat WhatsApp pra-isi ke `+62 815 1197 7397` (`R-26`).
 
 ### 5.5 Blok Bukti Pabrik (`FactoryProofGrid`)
-- **Komposisi asimetris (Home):**
-  - Baris 1 (`12 col` desktop): `7 col` foto utama las busur (`#3373`, `3:2`) + `5 col` foto jig sasis (`#3362`, `3:2`). Jangan gunakan `#3419` sebagai foto utama pabrik.
+- **Komposisi asimetris (Home, nol foto kembar dengan Hero `#3373`):**
+  - Baris 1 (`12 col` desktop): `7 col` foto utama jig sasis (`#3362`, `3:2`) + `5 col` foto percikan potong pipa (`#3375`, `3:2`). Jangan gunakan `#3419` sebagai foto utama pabrik.
   - Baris 2 (`12 col` desktop): pasangan transformasi `4 col` velg mentah (`#3139`) -> `4 col` velg coating hitam (`#3178`) + `4 col` perakitan mekanik (`#3162`).
 - **Caption faktual:** tepat di bawah gambar (latar `--bg-surface`, bukan teks menumpuk di atas seluruh wajah foto). Format: nama proses singkat + lokasi workshop Cikarang + kapasitas terkonfirmasi (`50 unit/bulan`).
-- **Rasio foto & CLS:** wajib `width` dan `height` eksplisit sesuai `assets-manifest.json` (`1200x800` untuk `3:2`, `1200x900` untuk `4:3`, `1920x1280` untuk hero `3:2`).
+- **Rasio foto & CLS:** wajib `width` dan `height` eksplisit sesuai `assets-manifest.json` (`1200x800` untuk `3:2`, `1200x900` untuk `4:3`, `1920x1280` untuk slot `hero/`: `hero/3373-IMG_2864.webp` `124.8 KB`, `hero/3362-IMG_2852.webp` `163.3 KB`, dan `hero/3164-IMG_3759.webp` `169.4 KB`, seluruhnya native `1920x1280` q82 dari raw `5184x3456`; `circuit/3353-IMG_7422.webp` `105.7 KB` & `circuit/3347-IMG_7416.webp` `178.8 KB` juga native `1920x1280`).
 
 ### 5.6 CTA WhatsApp & Form Inquiry (`WhatsAppCTA` & `InquiryForm`)
 - **CTA WhatsApp primer:** tombol `#F97316` dengan teks `#0B0F17` (`700`), `min-height: 48px`, `padding: 0 24px`, `border-radius: 4px`, membuka `https://wa.me/6281511977397?text=<pesan_terencode>` (`target="_blank" rel="noopener noreferrer"`).
@@ -340,9 +340,9 @@ Aturan ketahanan string panjang, media, dan kurasi aset (`antislop-layoutmobile`
 - Setiap slot teks di dalam flex/grid (terutama `icad.albanna@gegazgokart.com`, `antok.suryanto@gmail.com`, URL Google Maps, media sosial, dan judul produk) wajib memakai `min-width: 0; overflow-wrap: anywhere;` dan tombol/ikon di sebelahnya memakai `flex-shrink: 0;`.
 - Jika memakai bar CTA WhatsApp sticky bawah khusus mobile (`< 640px`), wajib menambahkan `padding-bottom: calc(80px + env(safe-area-inset-bottom))` pada `<main>`/`<footer>` agar baris footer terakhir tidak pernah tertutup.
 - Gambar Hero utama wajib berupa elemen `<img>` HTML dengan `fetchpriority="high"` dan `loading="eager"` (dilarang CSS background untuk gambar LCP utama atau `loading="lazy"` di atas fold). Semua gambar di bawah fold memakai `loading="lazy" decoding="async"`.
-- **Inventaris aset terverifikasi (`d6d691a`):** `101` file di `site/public/images/` (`60` WebP primer + `1` PNG master logo + `40` WebP `optional-racing/` terisolasi; `100/100` entri `assets-manifest.json` ada di disk).
+- **Inventaris aset terverifikasi (`c2df68b` + audit fix):** `104` file di `site/public/images/` (`63` WebP primer termasuk `3` file `hero/` native `1920x1280` + `1` PNG master logo + `40` WebP `optional-racing/` terisolasi; `103/103` entri `assets-manifest.json` ada di disk, total **`9.44 MB`**, `0` file `circuit/` > `220 KB`).
 - **Status kurasi foto final (28 Des 2026):**
-  - Seluruh slot Hero dan Produk GEGAZ **hanya** memakai file dari `circuit/`, `factory/`, `chassis-parts/`, `shipping/`, dan `logo/`.
+  - Seluruh slot Hero dan Produk GEGAZ **hanya** memakai file dari `hero/`, `circuit/`, `factory/`, `chassis-parts/`, `shipping/`, dan `logo/`.
   - **Dilarang memakai `#3419`** (`factory/3419-IMG_3187.webp`) sebagai foto utama pabrik karena pekerja bersandal dan APD minim terlihat jelas; gunakan `#3373` dan `#3362`.
   - **Dilarang memakai gambar penuh `#4114`** (`chassis-parts/4114-Steer_gegaz_17_.webp`) karena title block memuat nama perusahaan pihak ketiga (`PT METAPLAS CITRA CEMERLANG / Terra Engineering`) dan nama perorangan; di v1 dilewati dan diganti foto fisik setir embos `#3431`.
   - **Foto helm `#3621` (DISETUJUI OWNER 28 Des 2026):** `factory/3621-IMG_3863.webp` boleh tayang pada slot Heritage `/factory` dengan caption historis jujur (`M. Irsyad Al-Bana` dan identitas awal `Gegaz Kart Flow`).
