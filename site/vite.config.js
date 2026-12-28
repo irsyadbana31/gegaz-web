@@ -26,7 +26,7 @@ async function prepareMedia(source) {
     }
   }
   const sets = new Map();
-  const images = new Set([...source.matchAll(/(?:src|href)="(\/images\/[^"]+\.webp)"/g)].map(m => m[1]));
+  const images = new Set([...source.matchAll(/(?:src|href|srcset)="(\/images\/[^"]+\.webp)"/g)].map(m => m[1]));
   for (const url of images) {
     if (!/^\/images\/(hero|factory|chassis-parts|shipping|circuit|logo|clients)\/[\w.-]+\.webp$/.test(url)
       || /\/(3419|4114)-|Logo_Master/.test(url)) throw Error('Unapproved image ' + url);
@@ -51,19 +51,19 @@ async function prepareMedia(source) {
     copyFileSync('public' + favicon, output + favicon);
   }
 
-  // Mobile 4:3 hero crop from the full-kart lineup focused on Kart #08 and the HDPE bumper.
-  const hero = '/images/circuit/157-20230305_111224.webp';
+  // Mobile 4:3 hero crop from the blue GEGAZ chassis hero photo focused on the tubular frame and sidepod.
+  const hero = '/images/hero/3164-IMG_3759.webp';
   const photo = sharp('public' + hero);
   const { width, height } = await photo.metadata();
   const cropWidth = Math.round(height * 4 / 3);
   const mobileCrop = photo.extract({
-    left: Math.min(width - cropWidth, 36),
+    left: Math.min(width - cropWidth, Math.round((width - cropWidth) * 0.72)),
     top: 0,
     width: cropWidth,
     height
   });
-  for (const w of [500, cropWidth]) {
-    const suffix = w === cropWidth ? '-mobile.avif' : '-mobile-500.avif';
+  for (const w of [500, 820]) {
+    const suffix = w === 820 ? '-mobile.avif' : '-mobile-500.avif';
     await mobileCrop.clone().resize(w).avif({ quality: 72, effort: 5 })
       .toFile(output + hero.replace('.webp', suffix));
   }

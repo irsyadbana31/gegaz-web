@@ -18,7 +18,7 @@
         </div>
 
         <div class="hero-stage">
-          <div class="photo-box" style="aspect-ratio:21/8.5">
+          <div class="photo-box factory-hero-photo">
             <img data-i18n-alt="imageAlt1" sizes="(min-width: 1328px) 1280px, 96vw" src="/images/hero/3362-IMG_2852.webp" alt="Sasis tubular OD 32 mm di atas jig las internal workshop Cikarang" width="1920" height="1280" fetchpriority="high" loading="eager" decoding="async">
           </div>
         </div>
@@ -64,13 +64,30 @@
             <span class="reel-seg" data-reel-seg></span>
           </div>
           <div class="reel-nav">
-            <button type="button" aria-controls="reel" id="prev" data-reel-prev><span aria-hidden="true">←</span> <span data-i18n="prev">Sebelumnya</span></button>
+            <button type="button" aria-controls="reel" id="prev" data-reel-prev>
+              <svg class="ui-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                <path d="M19 12H6M11 6l-6 6 6 6"/>
+              </svg>
+              <span data-i18n="prev">Sebelumnya</span>
+            </button>
             <span class="tabular reel-counter" id="position" data-reel-position aria-live="polite" aria-atomic="true">01/05</span>
-            <button type="button" aria-controls="reel" id="next" data-reel-next><span data-i18n="next">Berikutnya</span> <span aria-hidden="true">→</span></button>
+            <button type="button" aria-controls="reel" id="next" data-reel-next>
+              <span data-i18n="next">Berikutnya</span>
+              <svg class="ui-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                <path d="M5 12h13M13 6l6 6-6 6"/>
+              </svg>
+            </button>
           </div>
         </div>
         <dialog class="lightbox" id="lightbox" data-reel-lightbox aria-labelledby="zoom-caption">
-          <form method="dialog"><button autofocus><span data-i18n="menuClose">Tutup</span> ×</button></form>
+          <form method="dialog">
+            <button autofocus>
+              <span data-i18n="menuClose">Tutup</span>
+              <svg class="ui-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18"/>
+              </svg>
+            </button>
+          </form>
           <figure>
             <div class="zoom-photo"></div>
             <figcaption id="zoom-caption"></figcaption>
@@ -79,7 +96,7 @@
       </div>
     </section>
 
-    <section class="section" id="arsip">
+    <section class="section section-stone" id="arsip">
       <div class="container">
         <div class="section-head">
           <div class="datum-rule">
@@ -97,10 +114,10 @@
           </figure>
           <figure class="photo-figure">
             <div class="photo-box photo-archive">
-              <img data-i18n-alt="imageAlt8" sizes="(max-width: 1023px) 48vw, 25vw" src="/images/circuit/3353-IMG_7422.webp" alt="Arsip sesi latihan Gegaz Fun Race 2017 - 2018" width="1920" height="1280" loading="lazy" decoding="async">
+              <img data-i18n-alt="imageAlt8" sizes="(max-width: 1023px) 48vw, 25vw" src="/images/circuit/3340-IMG_7343.webp" alt="Arsip paddock GEGAZ Bersinar Karting Circuit 2017 - 2018" width="1920" height="1280" loading="lazy" decoding="async">
               <span class="archive-stamp tabular" aria-hidden="true">2017 - 2018</span>
             </div>
-            <figcaption class="photo-caption tabular" data-i18n="b2c2">Sesi lintasan seri pembibitan Gegaz Fun Race.</figcaption>
+            <figcaption class="photo-caption tabular" data-i18n="b2c2">Area paddock GEGAZ Bersinar Karting Circuit saat operasional 2017 - 2018.</figcaption>
           </figure>
           <figure class="photo-figure">
             <div class="photo-box photo-archive">
@@ -122,8 +139,35 @@
 
     <section class="section section-surface" id="heritage">
       <div class="container">
+        <div class="heritage-showcase" data-pullback-showcase>
+          <div class="section-head">
+            <div class="datum-rule">
+              <span class="hero-kicker tabular" data-i18n="showcaseBadge">SEJAK 2009</span>
+              <h2 class="section-h2" data-i18n="showcaseH2">Dari bengkel keluarga ke lintasan nasional</h2>
+            </div>
+            <p class="section-lead tabular" data-i18n="showcaseLead">Detail setir berembos GEGAZ hingga lintasan historis Cikarang yang membentuk standar produksi hari ini.</p>
+          </div>
+          <div class="pullback-frame" data-pullback-frame>
+            <div class="pullback-layer pullback-layer--detail" data-pullback-detail>
+              <img data-i18n-alt="showcaseAlt1" sizes="(min-width: 1280px) 1232px, 96vw" src="/images/chassis-parts/3431-IMG_3234.webp" alt="Setir gokart berembos GEGAZ produksi internal" width="1200" height="800" loading="lazy" decoding="async">
+            </div>
+            <div class="pullback-layer pullback-layer--wide" data-pullback-wide>
+              <img data-i18n-alt="showcaseAlt2" sizes="(min-width: 1280px) 1232px, 96vw" src="/images/circuit/3353-IMG_7422.webp" alt="Panorama lintasan historis GEGAZ Cikarang" width="1920" height="1280" loading="lazy" decoding="async">
+            </div>
+            <span class="archive-stamp pullback-stamp tabular" data-i18n="showcaseStamp">SEJAK 2009 · CIKARANG</span>
+          </div>
+        </div>
+
         <div class="split-stack">
-          <article class="split-row heritage-row">
+          <article class="split-row heritage-row heritage-row--media-left">
+            <div class="split-copy">
+              <div class="datum-rule">
+                <span class="pillar-idx tabular">03 / <span data-i18n="raceLabel">EVENT &amp; KEJURNAS 2018</span></span>
+              </div>
+              <p class="heritage-stat tabular" data-i18n="b3Spot">15 UNIT</p>
+              <h2 class="section-h2" data-i18n="b3H2">Rekam jejak balap &amp; event korporat</h2>
+              <p class="tabular" data-i18n="b3P">Pengalaman lintasan GEGAZ mencakup debut nasional Gegaz Racing Team pada Kejurnas Eshark Rok Cup Indonesia 2018 Seri 1 di Sentul (28 Jan 2018) serta pengadaan 15 unit gokart untuk penyelenggaraan event PT Honda Prospect Motor.</p>
+            </div>
             <div class="split-media">
               <div class="split-media-grid">
                 <figure class="photo-figure">
@@ -135,30 +179,31 @@
                 </figure>
                 <figure class="photo-figure">
                   <div class="photo-box">
-                    <img data-i18n-alt="imageAlt12" sizes="(max-width: 680px) 48vw, (max-width: 1023px) 48vw, 24vw" src="/images/factory/160-20230305_135200.webp" alt="Armada gokart GEGAZ Honda 4-tak untuk pengadaan event" width="1200" height="675" loading="lazy" decoding="async">
+                    <img data-i18n-alt="imageAlt12" sizes="(max-width: 680px) 48vw, (max-width: 1023px) 48vw, 24vw" src="/images/factory/160-20230305_135200.webp" alt="Armada gokart GEGAZ Honda 4-tak untuk pengadaan event 2023" width="1200" height="675" loading="lazy" decoding="async">
+                    <span class="archive-stamp tabular" aria-hidden="true">2023</span>
                   </div>
-                  <figcaption class="photo-caption" data-i18n="eventCaption">Armada gokart Honda 4-tak untuk pengadaan event.</figcaption>
+                  <figcaption class="photo-caption" data-i18n="eventCaption">Armada gokart Honda 4-tak untuk pengadaan event, 2023.</figcaption>
                 </figure>
               </div>
             </div>
-            <div class="split-copy">
-              <div class="datum-rule">
-                <span class="pillar-idx tabular">03 / <span data-i18n="raceLabel">EVENT &amp; KEJURNAS 2018</span></span>
-              </div>
-              <p class="heritage-stat tabular" data-i18n="b3Spot">15 UNIT</p>
-              <h2 class="section-h2" data-i18n="b3H2">Rekam jejak balap &amp; event korporat</h2>
-              <p class="tabular" data-i18n="b3P">Pengalaman lintasan GEGAZ mencakup debut nasional Gegaz Racing Team pada Kejurnas Eshark Rok Cup Indonesia 2018 Seri 1 di Sentul (28 Jan 2018) serta pengadaan 15 unit gokart untuk penyelenggaraan event PT Honda Prospect Motor.</p>
-            </div>
           </article>
 
-          <article class="split-row split-row--rev heritage-row">
+          <article class="split-row heritage-row heritage-row--media-right">
+            <div class="split-copy">
+              <div class="datum-rule">
+                <span class="pillar-idx tabular">04 / <span data-i18n="b4Label">HERITAGE KELUARGA</span></span>
+              </div>
+              <p class="heritage-stat tabular" data-i18n="b4Stat">EST. 2009</p>
+              <h2 class="section-h2" data-i18n="b4H2">Rekayasa internal &amp; heritage sejak 2009</h2>
+              <p class="tabular" data-i18n="b4P">Perjalanan manufaktur ini dirintis Antok Suryanto sejak 2009 dengan nama awal Gegaz Kart Flow. Dokumentasi yang masih tersimpan di workshop, mulai dari komponen kokpit berembos GEGAZ hingga arsip helm balap M. Irsyad Al-Bana (memuat tanda awal Gegaz Kart Flow / gegazkartflow.com), merekam fondasi keluarga di dunia gokart.</p>
+            </div>
             <div class="split-media">
               <div class="split-media-grid">
                 <figure class="photo-figure">
                   <div class="photo-box photo-tame">
-                    <img data-i18n-alt="imageAlt13" sizes="(max-width: 680px) 48vw, (max-width: 1023px) 48vw, 24vw" src="/images/chassis-parts/3431-IMG_3234.webp" alt="Setir gokart berembos GEGAZ produksi internal" width="1200" height="800" loading="lazy" decoding="async">
+                    <img data-i18n-alt="imageAlt13" sizes="(max-width: 680px) 48vw, (max-width: 1023px) 48vw, 24vw" src="/images/chassis-parts/3168-IMG_3765.webp" alt="Detail kokpit, kemudi berembos GEGAZ, dan linkage setir produksi internal" width="1200" height="800" loading="lazy" decoding="async">
                   </div>
-                  <figcaption class="photo-caption" data-i18n="wheelCaption">Setir gokart berembos GEGAZ produksi internal.</figcaption>
+                  <figcaption class="photo-caption" data-i18n="wheelCaption">Detail kemudi berembos GEGAZ dan linkage setir internal.</figcaption>
                 </figure>
                 <figure class="photo-figure">
                   <div class="photo-box photo-tame">
@@ -166,18 +211,6 @@
                   </div>
                   <figcaption class="photo-caption" data-i18n="helmetCaption">Arsip helm M. Irsyad Al-Bana dengan identitas awal Gegaz Kart Flow.</figcaption>
                 </figure>
-              </div>
-            </div>
-            <div class="split-copy">
-              <div class="datum-rule">
-                <span class="pillar-idx tabular">04 / <span data-i18n="b4Label">HERITAGE KELUARGA</span></span>
-              </div>
-              <p class="heritage-stat tabular" data-i18n="b4Stat">EST. 2009</p>
-              <h2 class="section-h2" data-i18n="b4H2">Rekayasa internal &amp; heritage sejak 2009</h2>
-              <p class="tabular" data-i18n="b4P">Perjalanan manufaktur ini dirintis Antok Suryanto sejak 2009 dengan nama awal Gegaz Kart Flow. Dokumentasi yang masih tersimpan di workshop, mulai dari setir berembos GEGAZ hingga arsip helm balap M. Irsyad Al-Bana (memuat tanda awal Gegaz Kart Flow / gegazkartflow.com), merekam fondasi keluarga di dunia gokart.</p>
-              <div class="heritage-crest-wrap">
-                <img class="heritage-crest logo-light" src="/images/logo/GEGAZ_KART_Logo_transparent.webp" alt="Emblem ilustrasi GEGAZ Karting" data-i18n-alt="crestAlt" width="1200" height="520" sizes="220px" loading="lazy" decoding="async">
-                <img class="heritage-crest logo-dark" src="/images/logo/GEGAZ_KART_Logo_dark.webp" alt="Emblem ilustrasi GEGAZ Karting" data-i18n-alt="crestAlt" width="1200" height="520" sizes="220px" loading="lazy" decoding="async">
               </div>
             </div>
           </article>
@@ -192,15 +225,31 @@
           <p class="section-lead tabular" data-i18n="fCtaP">Workshop buka Senin - Sabtu, 08.00 - 17.00 WIB (Minggu tutup). Hubungi WhatsApp +62 815 1197 7397 sebelum berkunjung agar tim dapat menjadwalkan pendampingan.</p>
         </div>
         <div class="closing-actions">
-          <a class="btn-primary tabular" data-wa="visit" href="https://wa.me/6281511977397?text=Halo%20GEGAZ%20Karting%2C%20jadwal%20kunjungan%20workshop." target="_blank" rel="noopener noreferrer">
+          <a class="btn-primary btn-wide tabular" data-wa="visit" href="https://wa.me/6281511977397?text=Halo%20GEGAZ%20Karting%2C%20jadwal%20kunjungan%20workshop." target="_blank" rel="noopener noreferrer">
+            <svg class="btn-icon ui-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+              <path d="M4 4h16v12H9l-5 4V4z"/>
+            </svg>
             <span data-i18n="ctaPrefix">Chat WhatsApp</span>
             <span class="wa-num">+62 815 1197 7397</span>
           </a>
           <div class="inline-mail-row">
             <span class="inline-mail-lbl" data-i18n="ctaOr">Atau email:</span>
-            <a class="inline-mail-link" href="mailto:icad.albanna@gegazgokart.com">icad.albanna@gegazgokart.com</a>
-            <span class="mail-sep" aria-hidden="true">·</span>
-            <a class="inline-mail-link" href="mailto:antok.suryanto@gmail.com">antok.suryanto@gmail.com</a>
+            <div class="inline-mail-links">
+              <a class="inline-mail-link" href="mailto:icad.albanna@gegazgokart.com">
+                <svg class="ui-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14"/>
+                  <path d="M3 6l9 7 9-7"/>
+                </svg>
+                <span>icad.albanna@gegazgokart.com</span>
+              </a>
+              <a class="inline-mail-link" href="mailto:antok.suryanto@gmail.com">
+                <svg class="ui-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14"/>
+                  <path d="M3 6l9 7 9-7"/>
+                </svg>
+                <span>antok.suryanto@gmail.com</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -219,17 +268,22 @@
         imageAlt5: "Pemeriksaan velg aluminium setelah proses pelapisan",
         imageAlt6: "Velg aluminium selesai coating hitam",
         imageAlt7: "Arsip lintasan Stadion Wibawa Mukti Cikarang 2017 - 2018",
-        imageAlt8: "Arsip sesi latihan Gegaz Fun Race 2017 - 2018",
+        imageAlt8: "Arsip paddock GEGAZ Bersinar Karting Circuit 2017 - 2018",
         imageAlt9: "Arsip tikungan lintasan Gegaz Fun Race 2017 - 2018",
         imageAlt10: "Arsip spanduk lintasan GEGAZ KARTING READY TO RACE 2017 - 2018",
         imageAlt11: "Arsip grid start Gegaz Fun Race dan balap 2018",
-        imageAlt12: "Armada gokart GEGAZ Honda 4-tak untuk pengadaan event",
-        imageAlt13: "Setir gokart berembos GEGAZ produksi internal",
+        imageAlt12: "Armada gokart GEGAZ Honda 4-tak untuk pengadaan event 2023",
+        imageAlt13: "Detail kokpit, kemudi berembos GEGAZ, dan linkage setir produksi internal",
         imageAlt14: "Arsip helm balap M. Irsyad Al-Bana dengan identitas awal Gegaz Kart Flow",
-        crestAlt: "Emblem ilustrasi GEGAZ Karting",
+        showcaseBadge: "SEJAK 2009",
+        showcaseH2: "Dari bengkel keluarga ke lintasan nasional",
+        showcaseLead: "Detail setir berembos GEGAZ hingga lintasan historis Cikarang yang membentuk standar produksi hari ini.",
+        showcaseAlt1: "Setir gokart berembos GEGAZ produksi internal",
+        showcaseAlt2: "Panorama lintasan historis GEGAZ Cikarang",
+        showcaseStamp: "SEJAK 2009 · CIKARANG",
         raceCaption: "Arsip grid start Gegaz Fun Race, 2018.",
-        eventCaption: "Armada gokart Honda 4-tak untuk pengadaan event.",
-        wheelCaption: "Setir gokart berembos GEGAZ produksi internal.",
+        eventCaption: "Armada gokart Honda 4-tak untuk pengadaan event, 2023.",
+        wheelCaption: "Detail kemudi berembos GEGAZ dan linkage setir internal.",
         helmetCaption: "Arsip helm M. Irsyad Al-Bana dengan identitas awal Gegaz Kart Flow.",
         title: "Pabrik & Profil | GEGAZ Karting Cikarang",
         desc: "Dokumentasi las jig sasis OD 32 mm, produksi velg aluminium internal, arsip Gegaz Fun Race 2017 - 2018, pasokan event PT Honda Prospect Motor, dan sejarah GEGAZ sejak 2009.",
@@ -247,7 +301,7 @@
         b2H2: "02 / Arsip sirkuit & Gegaz Fun Race 2017 - 2018",
         b2P: "Dokumentasi 2017 - 2018 ini merekam lintasan yang pernah dioperasikan GEGAZ di belakang Stadion Wibawa Mukti, Cikarang beserta seri pembibitan Gegaz Fun Race. Sirkuit publik lama tersebut kini tidak lagi beroperasi; seluruh fokus GEGAZ berada pada manufaktur unit, paket bisnis siap jalan, dan pengadaan armada event di workshop Sertajaya.",
         b2c1: "Area lintasan lama di belakang Stadion Wibawa Mukti, Cikarang.",
-        b2c2: "Sesi lintasan seri pembibitan Gegaz Fun Race.",
+        b2c2: "Area paddock GEGAZ Bersinar Karting Circuit saat operasional 2017 - 2018.",
         b2c3: "Tikungan utama lintasan operasional historis GEGAZ.",
         b2c4: "Spanduk lintasan GEGAZ KARTING - READY TO RACE.",
         raceLabel: "EVENT & KEJURNAS 2018",
@@ -257,7 +311,7 @@
         b4Label: "HERITAGE KELUARGA",
         b4Stat: "EST. 2009",
         b4H2: "Rekayasa internal & heritage sejak 2009",
-        b4P: "Perjalanan manufaktur ini dirintis Antok Suryanto sejak 2009 dengan nama awal Gegaz Kart Flow. Dokumentasi yang masih tersimpan di workshop, mulai dari setir berembos GEGAZ hingga arsip helm balap M. Irsyad Al-Bana (memuat tanda awal Gegaz Kart Flow / gegazkartflow.com), merekam fondasi keluarga di dunia gokart.",
+        b4P: "Perjalanan manufaktur ini dirintis Antok Suryanto sejak 2009 dengan nama awal Gegaz Kart Flow. Dokumentasi yang masih tersimpan di workshop, mulai dari komponen kokpit berembos GEGAZ hingga arsip helm balap M. Irsyad Al-Bana (memuat tanda awal Gegaz Kart Flow / gegazkartflow.com), merekam fondasi keluarga di dunia gokart.",
         fCtaH2: "Ingin meninjau proses produksi di Sertajaya, Cikarang?",
         fCtaP: "Workshop buka Senin - Sabtu, 08.00 - 17.00 WIB (Minggu tutup). Hubungi WhatsApp +62 815 1197 7397 sebelum berkunjung agar tim dapat menjadwalkan pendampingan."
       },
@@ -271,17 +325,22 @@
         imageAlt5: "Inspecting a coated aluminum rim",
         imageAlt6: "Black-coated aluminum rims",
         imageAlt7: "Former circuit at Wibawa Mukti Stadium, Cikarang, 2017 - 2018",
-        imageAlt8: "Gegaz Fun Race practice session, 2017 - 2018",
+        imageAlt8: "GEGAZ Bersinar Karting Circuit paddock area, 2017 - 2018",
         imageAlt9: "Corner on the former Gegaz Fun Race track, 2017 - 2018",
         imageAlt10: "GEGAZ KARTING track banner, 2017 - 2018",
         imageAlt11: "Gegaz Fun Race starting grid in 2018",
-        imageAlt12: "GEGAZ event karts with Honda 4-stroke engines",
-        imageAlt13: "Steering wheel embossed with the GEGAZ name",
+        imageAlt12: "GEGAZ event karts with Honda 4-stroke engines, 2023",
+        imageAlt13: "GEGAZ embossed steering wheel cockpit and linkage built in-house",
         imageAlt14: "M. Irsyad Al-Bana's archived racing helmet with the original Gegaz Kart Flow branding",
-        crestAlt: "GEGAZ Karting heritage emblem",
+        showcaseBadge: "SINCE 2009",
+        showcaseH2: "From family workshop to national tracks",
+        showcaseLead: "From the embossed GEGAZ steering wheel to the historic Cikarang track that shaped today's build standard.",
+        showcaseAlt1: "Steering wheel embossed with the GEGAZ name",
+        showcaseAlt2: "Wide view of the historic GEGAZ Cikarang circuit",
+        showcaseStamp: "SINCE 2009 · CIKARANG",
         raceCaption: "Gegaz Fun Race starting grid archive, 2018.",
-        eventCaption: "Honda 4-stroke event kart fleet built in Cikarang.",
-        wheelCaption: "In-house steering wheel embossed with the GEGAZ mark.",
+        eventCaption: "Honda 4-stroke event kart fleet built in Cikarang, 2023.",
+        wheelCaption: "In-house embossed GEGAZ steering wheel and linkage assembly.",
         helmetCaption: "M. Irsyad Al-Bana's archived helmet carrying the original Gegaz Kart Flow mark.",
         title: "Factory & Heritage | GEGAZ Karting Cikarang",
         desc: "Workshop documentation of OD 32 mm jig welding, in-house aluminum rims, 2017 - 2018 Gegaz Fun Race archive, PT Honda Prospect Motor event fleet, and GEGAZ heritage since 2009.",
@@ -299,7 +358,7 @@
         b2H2: "02 / 2017 - 2018 circuit & Gegaz Fun Race archive",
         b2P: "This 2017 - 2018 archive documents the circuit GEGAZ previously operated behind Wibawa Mukti Stadium in Cikarang alongside the Gegaz Fun Race series. That former public track no longer operates; GEGAZ now focuses entirely on kart manufacturing, turnkey business packages, and event fleet builds from our Sertajaya workshop.",
         b2c1: "Former circuit behind Wibawa Mukti Stadium, Cikarang.",
-        b2c2: "Gegaz Fun Race grassroots track session.",
+        b2c2: "GEGAZ Bersinar Karting Circuit paddock area during 2017 - 2018 operations.",
         b2c3: "Main corner of the historical GEGAZ rental track.",
         b2c4: "GEGAZ KARTING - READY TO RACE track banner.",
         raceLabel: "EVENT & 2018 NATIONAL CHAMPIONSHIP",
@@ -309,7 +368,7 @@
         b4Label: "FAMILY HERITAGE",
         b4Stat: "EST. 2009",
         b4H2: "In-house engineering & heritage since 2009",
-        b4P: "Founder Antok Suryanto began building karts in 2009 under the original name Gegaz Kart Flow. Keepsakes still at the workshop, from the embossed GEGAZ steering wheel to M. Irsyad Al-Bana's archived helmet carrying the original Gegaz Kart Flow / gegazkartflow.com mark, trace the family's roots in karting.",
+        b4P: "Founder Antok Suryanto began building karts in 2009 under the original name Gegaz Kart Flow. Keepsakes still at the workshop, from embossed GEGAZ cockpit hardware to M. Irsyad Al-Bana's archived helmet carrying the original Gegaz Kart Flow / gegazkartflow.com mark, trace the family's roots in karting.",
         fCtaH2: "Want to tour production at our Sertajaya, Cikarang workshop?",
         fCtaP: "We are open Monday - Saturday, 08:00 - 17:00 WIB (Closed Sunday). Message WhatsApp +62 815 1197 7397 ahead of your visit to schedule a walkthrough."
       }

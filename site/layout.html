@@ -66,19 +66,16 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand-link" href="/" aria-label="GEGAZ Karting">
-        <svg class="brand-wordmark" viewBox="0 0 184 36" width="164" height="32" role="img" aria-hidden="true">
-          <path d="M2 29L8 7h5l-6 22H2z" fill="var(--spot-marker)"/>
-          <text x="19" y="23" font-family="Chakra Petch, sans-serif" font-weight="700" font-size="22" letter-spacing="1.6" fill="currentColor">GEGAZ</text>
-          <text x="20" y="33" font-family="Chakra Petch, sans-serif" font-weight="600" font-size="8.5" letter-spacing="3.2" fill="var(--text-secondary)">KARTING · EST. 2009</text>
-        </svg>
+        <img sizes="(max-width: 1023px) 104px, 156px" class="brand-logo logo-light" src="/images/logo/GEGAZ_KART_Logo_transparent.webp" alt="GEGAZ Karting" width="1200" height="520" loading="eager" decoding="async">
+        <img sizes="(max-width: 1023px) 104px, 156px" class="brand-logo logo-dark" src="/images/logo/GEGAZ_KART_Logo_dark.webp" alt="GEGAZ Karting" width="1200" height="520" loading="eager" decoding="async">
       </a>
 
       <nav class="desktop-nav" aria-label="Navigasi utama" data-i18n-aria="navLabel">
         <div class="nav-item">
           <button type="button" class="nav-drop-btn" id="produk-trigger" popovertarget="produk-menu" aria-expanded="false" aria-controls="produk-menu">
             <span data-i18n="navProducts">Produk</span>
-            <svg class="nav-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M4 6l4 4 4-4" stroke-linecap="square" stroke-linejoin="miter"/>
+            <svg class="nav-chevron ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+              <path d="M6 9l6 6 6-6"/>
             </svg>
           </button>
           <div class="nav-dropdown" id="produk-menu" popover="auto">
@@ -96,7 +93,9 @@
             </a>
             <a class="drop-link drop-link--all" href="/products">
               <span data-i18n="dropAll">Semua Produk &amp; Spek</span>
-              <span aria-hidden="true">→</span>
+              <svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                <path d="M5 12h13M13 6l6 6-6 6"/>
+              </svg>
             </a>
           </div>
         </div>
@@ -119,12 +118,12 @@
         </div>
 
         <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Aktifkan tema gelap">
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+          <svg class="icon-moon ui-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+            <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/>
           </svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"/>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          <svg class="icon-sun ui-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+            <polygon points="12 7 15.5 8.5 17 12 15.5 15.5 12 17 8.5 15.5 7 12 8.5 8.5"/>
+            <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/>
           </svg>
         </button>
 
@@ -138,11 +137,8 @@
 
   <dialog class="mobile-drawer" id="mobile-drawer" data-i18n-aria="navLabel" aria-label="Navigasi utama">
     <div class="drawer-head">
-      <svg class="brand-wordmark" viewBox="0 0 184 36" width="150" height="30" role="img" aria-label="GEGAZ Karting">
-        <path d="M2 29L8 7h5l-6 22H2z" fill="var(--spot-marker)"/>
-        <text x="19" y="23" font-family="Chakra Petch, sans-serif" font-weight="700" font-size="22" letter-spacing="1.6" fill="currentColor">GEGAZ</text>
-        <text x="20" y="33" font-family="Chakra Petch, sans-serif" font-weight="600" font-size="8.5" letter-spacing="3.2" fill="var(--text-secondary)">KARTING · EST. 2009</text>
-      </svg>
+      <img sizes="120px" class="brand-logo drawer-logo logo-light" src="/images/logo/GEGAZ_KART_Logo_transparent.webp" alt="GEGAZ Karting" width="1200" height="520" loading="eager" decoding="async">
+      <img sizes="120px" class="brand-logo drawer-logo logo-dark" src="/images/logo/GEGAZ_KART_Logo_dark.webp" alt="GEGAZ Karting" width="1200" height="520" loading="eager" decoding="async">
       <button type="button" class="mobile-menu-btn" id="menu-close" style="display:inline-flex" data-i18n="menuClose">Tutup</button>
     </div>
     <nav class="drawer-nav" data-i18n-aria="navLabel" aria-label="Navigasi utama">
@@ -167,11 +163,8 @@
       <div class="footer-grid">
         <div>
           <a class="footer-brand" href="/" aria-label="GEGAZ Karting">
-            <svg class="brand-wordmark brand-wordmark--footer" viewBox="0 0 184 36" width="174" height="34" role="img" aria-hidden="true">
-              <path d="M2 29L8 7h5l-6 22H2z" fill="var(--spot-marker)"/>
-              <text x="19" y="23" font-family="Chakra Petch, sans-serif" font-weight="700" font-size="22" letter-spacing="1.6" fill="currentColor">GEGAZ</text>
-              <text x="20" y="33" font-family="Chakra Petch, sans-serif" font-weight="600" font-size="8.5" letter-spacing="3.2" fill="var(--text-secondary)">KARTING · EST. 2009</text>
-            </svg>
+            <img sizes="180px" class="footer-logo logo-light" src="/images/logo/GEGAZ_KART_Logo_transparent.webp" alt="GEGAZ Karting" width="1200" height="520" loading="lazy" decoding="async">
+            <img sizes="180px" class="footer-logo logo-dark" src="/images/logo/GEGAZ_KART_Logo_dark.webp" alt="GEGAZ Karting" width="1200" height="520" loading="lazy" decoding="async">
           </a>
           <p class="footer-desc" data-i18n="footDesc">PT GEGAZ Gokart Manufactura (GEGAZ Karting). Manufaktur gokart sejak 2009, paket sirkuit siap jalan, dan armada event dari Sertajaya, Cikarang, Kab. Bekasi.</p>
         </div>

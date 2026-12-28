@@ -272,11 +272,78 @@ if (!("popover" in HTMLElement.prototype)) import("@oddbird/popover-polyfill");
     try {
       await navigator.clipboard.writeText(coords);
       label.textContent = getMergedDict(currentLang).copied;
-      setTimeout(() => { label.textContent = getMergedDict(currentLang).copyPin; }, 2400);
+      pin.dataset.copied = "true";
+      setTimeout(() => {
+        label.textContent = getMergedDict(currentLang).copyPin;
+        delete pin.dataset.copied;
+      }, 2400);
     } catch {
       window.prompt(getMergedDict(currentLang).manual, coords);
     }
   });
+
+  // Init Interactive Wheel Rim Before/After Slider (/products Tab 04)
+  const rimCompare = document.querySelector("[data-rim-compare]");
+  if (rimCompare) {
+    const handle = rimCompare.querySelector("[data-rim-handle]");
+    let currentPct = 50;
+    let dragging = false;
+
+    function setRimPosition(pct, markUser) {
+      const clamped = Math.max(5, Math.min(95, Math.round(pct * 10) / 10));
+      currentPct = clamped;
+      rimCompare.style.setProperty("--wipe", clamped + "%");
+      if (handle) handle.setAttribute("aria-valuenow", String(Math.round(clamped)));
+      if (markUser) rimCompare.dataset.userDragged = "true";
+    }
+
+    function pctFromClientX(clientX) {
+      const rect = rimCompare.getBoundingClientRect();
+      if (!rect.width) return currentPct;
+      return ((clientX - rect.left) / rect.width) * 100;
+    }
+
+    rimCompare.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0 && e.pointerType === "mouse") return;
+      dragging = true;
+      rimCompare.setPointerCapture?.(e.pointerId);
+      setRimPosition(pctFromClientX(e.clientX), true);
+      handle?.focus({ preventScroll: true });
+    });
+
+    rimCompare.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      setRimPosition(pctFromClientX(e.clientX), true);
+    });
+
+    const endDrag = (e) => {
+      if (!dragging) return;
+      dragging = false;
+      try { rimCompare.releasePointerCapture?.(e.pointerId); } catch {}
+    };
+    rimCompare.addEventListener("pointerup", endDrag);
+    rimCompare.addEventListener("pointercancel", endDrag);
+
+    handle?.addEventListener("keydown", (e) => {
+      const step = e.shiftKey ? 15 : 5;
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        setRimPosition(currentPct - step, true);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        setRimPosition(currentPct + step, true);
+      } else if (e.key === "Home") {
+        e.preventDefault();
+        setRimPosition(10, true);
+      } else if (e.key === "End") {
+        e.preventDefault();
+        setRimPosition(90, true);
+      }
+    });
+
+    rimCompare._setWipe = (pct) => setRimPosition(pct, false);
+    setRimPosition(50, false);
+  }
 
   // Section reveals, hero entrance, scroll rail, and count-ups run in motion.js via GSAP ScrollTrigger.
 
@@ -305,7 +372,18 @@ if (!("popover" in HTMLElement.prototype)) import("@oddbird/popover-polyfill");
         if (panel) panel.hidden = !selected;
       });
       positionIndicator();
+      document.dispatchEvent(new CustomEvent("gegaz:tabchange", { detail: { id: tab.id } }));
       if (focusIt) tab.focus();
+    }
+    if (!CSS.supports?.("animation-timeline", "scroll(self inline)")) {
+      const syncTabFade = () => {
+        const maxScroll = Math.max(0, tablist.scrollWidth - tablist.clientWidth);
+        tablist.classList.toggle("more-start", tablist.scrollLeft > 4);
+        tablist.classList.toggle("at-end", maxScroll <= 4 || tablist.scrollLeft >= maxScroll - 4);
+      };
+      tablist.addEventListener("scroll", syncTabFade, { passive: true });
+      window.addEventListener("resize", syncTabFade);
+      syncTabFade();
     }
     tabs.forEach((tab, idx) => {
       tab.addEventListener("click", () => activateTab(tab, false));
@@ -395,16 +473,37 @@ if (!("popover" in HTMLElement.prototype)) import("@oddbird/popover-polyfill");
     });
   }
 
-  // Apply initial theme & language
+  // Apply initial theme & language (skip redundant DOM text rewrites when default Indonesian markup already matches)
   applyTheme(currentTheme, false);
   let savedLang = "id";
   try {
     const stored = localStorage.getItem("gegaz-lang");
     if (stored === "en" || stored === "id") savedLang = stored;
   } catch {}
-  applyLang(savedLang, false);
-  setupReel();
-  requestAnimationFrame(() => {
+  if (savedLang === "en") {
+    applyLang("en", false);
+  } else {
+    currentLang = "id";
+    updateEstimate();
+    updateThemeButtonLabel();
+  }
+  requestAnimationFrame(setupReel);
+  let motionBooted = false;
+  function bootMotion() {
+    if (motionBooted) return;
+    motionBooted = true;
+    ["scroll", "wheel", "pointerdown", "pointermove", "keydown", "touchstart"].forEach(ev => window.removeEventListener(ev, bootMotion));
     import("./motion.js").then(({ startMotion }) => startMotion()).catch(() => {});
-  });
+  }
+  ["scroll", "wheel", "pointerdown", "keydown", "touchstart"].forEach(ev => window.addEventListener(ev, bootMotion, { once: true, passive: true }));
+  const isDesktopPointer = matchMedia("(min-width: 768px) and (hover: hover) and (pointer: fine)").matches;
+  const scheduleMotion = () => {
+    if (isDesktopPointer) {
+      window.addEventListener("pointermove", bootMotion, { once: true, passive: true });
+      if ("requestIdleCallback" in window) requestIdleCallback(bootMotion, { timeout: 1200 });
+      else setTimeout(bootMotion, 400);
+    }
+  };
+  if (document.readyState === "complete") scheduleMotion();
+  else window.addEventListener("load", scheduleMotion, { once: true });
 })();

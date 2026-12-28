@@ -24,7 +24,10 @@ for (const [path, html] of pages) {
   assert.equal(image, origin + "/og-cover.jpg");
   assert(html.includes('name="twitter:image" content="' + image + '"'));
   assert(existsSync('dist' + new URL(image).pathname), image);
-  assert.doesNotMatch(html, /Terkonfirmasi owner|Owner.confirmed|#(?:3139|3178|2541|1901|1902)|19\x399|\u2014|\u2013|\u2019/i, path + ' forbidden token');
+  assert.doesNotMatch(html, /Terkonfirmasi owner|Owner.confirmed|#(?:3139|3178|2541|1901|1902)|19\x399|\u2014|\u2013|\u2019|band-dark|brand-wordmark/i, path + ' forbidden token');
+  const mainHtml = html.split('<main')[1].split('</main>')[0];
+  const photoStems = [...mainHtml.matchAll(/<img\b[^>]*?src="\/images\/(?!logo\/|clients\/)[^"]*\/(\d+)-[^"]+\.webp"/g)].map(m => m[1]);
+  assert.equal(new Set(photoStems).size, photoStems.length, path + ' duplicate image stems: ' + photoStems.join(','));
   const copy = languages(html.split('window.GEGAZ_PAGE_COPY = ')[1]);
   const keys = [...html.matchAll(/data-i18n(?:-[a-z]+)?="(\w+)"/g)].map(m => m[1]);
   for (const i of [0, 1]) {
@@ -66,10 +69,17 @@ assert(read('dist/_headers').includes('Permissions-Policy:'));
 assert(!read('dist/sitemap.xml').includes('/404'));
 const missing = read('dist/404.html');
 assert.match(missing, /name="robots" content="noindex"/);
+assert.match(missing, /404 \/ BATAS LINTASAN/);
+assert.match(missing, /404 \/ TRACK LIMITS/);
 for (const path of ['/', '/products']) assert(missing.split('<main')[1].split('</main>')[0].includes('href="' + path + '"'));
 const home = pages.get('/');
-const hero = home.match(/<img[^>]*src="\/images\/circuit\/157-20230305_111224.webp"[^>]*>/)[0];
+const hero = home.match(/<img[^>]*src="\/images\/hero\/3164-IMG_3759.webp"[^>]*>/)[0];
 assert(hero.includes('loading="eager"') && hero.includes('fetchpriority="high"'));
+assert.equal(home.match(/data-story-scene="/g)?.length, 5, 'Home Build Story 5 scenes');
+assert.doesNotMatch(read('theme.css'), /100vh|band-dark/, 'No 100vh or band-dark in theme.css');
+assert.doesNotMatch(pages.get('/factory'), /heritage-crest/, 'No floating crest in /factory');
+assert.match(pages.get('/factory'), /data-pullback-frame/, 'Factory pull-back showcase');
+assert.match(pages.get('/products'), /data-rim-compare/, 'Products wheel rim wipe');
 // The browser must preload precisely the candidate that picture will select.
 const preload = home.match(/<link [^>]*as="image"[^>]*>/)[0];
 const mobileSrc = home.match(/<source [^>]*type="image\/avif"[^>]*>/)[0];
