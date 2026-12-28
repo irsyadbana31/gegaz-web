@@ -385,6 +385,38 @@ function setupDialogScrollLock() {
   });
 }
 
+// Desktop-only subtle magnetic hover on primary CTAs (fine pointer + no reduced motion).
+function setupMagneticPrimaryCtas() {
+  if (reduced.matches || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  const buttons = document.querySelectorAll(".btn-primary");
+  buttons.forEach(btn => {
+    const moveX = gsap.quickTo(btn, "x", { duration: 0.28, ease: "power3.out" });
+    const moveY = gsap.quickTo(btn, "y", { duration: 0.28, ease: "power3.out" });
+    const onMove = event => {
+      if (reduced.matches || event.pointerType !== "mouse") return;
+      const rect = btn.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const relX = (event.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
+      const relY = (event.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
+      moveX(Math.max(-6, Math.min(6, relX * 6)));
+      moveY(Math.max(-4, Math.min(4, relY * 4)));
+    };
+    const onLeave = () => {
+      moveX(0);
+      moveY(0);
+    };
+    btn.addEventListener("pointermove", onMove);
+    btn.addEventListener("pointerleave", onLeave);
+    btn.addEventListener("blur", onLeave);
+    activeCleanups.push(() => {
+      btn.removeEventListener("pointermove", onMove);
+      btn.removeEventListener("pointerleave", onLeave);
+      btn.removeEventListener("blur", onLeave);
+      gsap.set(btn, { clearProps: "x,y,transform" });
+    });
+  });
+}
+
 function enableKinetic() {
   stopReducedRail();
   if (lenis || ctx) return;
@@ -423,6 +455,7 @@ function enableKinetic() {
     setupProductCardsAndHondaReveal();
     setupCountUpOnce();
     setupSectionReveals();
+    setupMagneticPrimaryCtas();
   });
 
   if ("ResizeObserver" in window) {
