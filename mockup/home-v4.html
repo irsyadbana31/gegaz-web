@@ -1,0 +1,2129 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GEGAZ Karting: Pabrik Gokart Cikarang</title>
+  <meta name="description" content="PT GEGAZ Gokart Manufactura di Cikarang, Bekasi (50 unit/bulan). Cadet 160 cc &amp; Dewasa 200/270 cc berguard bemper HDPE mulai dari Rp 35 juta. Klien termasuk PT Honda Prospect Motor (15 unit).">
+  <link rel="icon" type="image/webp" href="../site/public/images/logo/GEGAZ_KART_Logo_dark.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #0B0F17;
+      --bg-surface: #121824;
+      --bg-elevated: #172030;
+      --bg-navy: #0F2747;
+      --bg-navy-hi: #13345E;
+
+      --text-primary: #F3F6FA;
+      --text-secondary: #A8B3C5;
+      --text-muted: #8896AB;
+
+      --accent-tech: #38BDF8;
+      --accent-tech-hover: #5CC8FA;
+
+      --cta-bg: #F97316;
+      --cta-bg-hover: #FB923C;
+      --cta-bg-active: #EA580C;
+      --cta-text: #0B0F17;
+
+      --border-subtle: #1E2D45;
+      --border-control: #6B7F9E;
+
+      --font-display: "Chakra Petch", system-ui, -apple-system, sans-serif;
+      --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+      --radius-sm: 2px;
+      --radius-md: 4px;
+      --radius-lg: 6px;
+
+      --container-max: 1320px;
+      --gutter: 24px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-tech);
+      outline-offset: 2px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      z-index: 200;
+      background: var(--cta-bg);
+      color: var(--cta-text);
+      font-weight: 700;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+    }
+
+    .skip-link:focus {
+      left: 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    /* Slim Tony Kart style dark header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(11, 15, 23, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 84px;
+      padding-block: 4px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      min-height: 44px;
+      padding-block: 2px;
+    }
+
+    .brand-logo {
+      width: 196px;
+      height: auto;
+      aspect-ratio: 1200 / 520;
+      background: transparent;
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-link,
+    .nav-drop-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 14px;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease;
+    }
+
+    .nav-link:hover,
+    .nav-drop-btn:hover,
+    .nav-drop-btn[aria-expanded="true"] {
+      color: var(--accent-tech);
+      background-color: var(--bg-surface);
+      border-color: var(--border-subtle);
+    }
+
+    .nav-chevron {
+      width: 14px;
+      height: 14px;
+      transition: transform 160ms ease;
+    }
+
+    .nav-drop-btn[aria-expanded="true"] .nav-chevron {
+      transform: rotate(180deg);
+    }
+
+    .nav-dropdown {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      min-width: 240px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-control);
+      border-radius: var(--radius-md);
+      padding: 6px;
+      z-index: 120;
+    }
+
+    .nav-dropdown[hidden] {
+      display: none;
+    }
+
+    .drop-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      border-radius: var(--radius-sm);
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+
+    .drop-link:hover {
+      background-color: var(--bg-navy);
+      color: var(--accent-tech);
+    }
+
+    .drop-meta {
+      font-family: var(--font-display);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-control);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background-color: var(--bg-surface);
+    }
+
+    .lang-btn {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 10px;
+      border: 0;
+      background: transparent;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      background-color: var(--bg-navy);
+      color: var(--text-primary);
+    }
+
+    .lang-btn:hover:not([aria-pressed="true"]) {
+      color: var(--accent-tech);
+    }
+
+    .social-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--border-control);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
+      transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .social-btn:hover {
+      color: var(--accent-tech);
+      border-color: var(--accent-tech);
+      background-color: var(--bg-navy);
+    }
+
+    .social-btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 18px;
+      background-color: var(--cta-bg);
+      color: var(--cta-text);
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border: 1px solid var(--cta-bg);
+      border-radius: var(--radius-md);
+      transition: background-color 150ms ease, border-color 150ms ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--cta-bg-hover);
+      border-color: var(--cta-bg-hover);
+    }
+
+    .btn-primary:active {
+      background-color: var(--cta-bg-active);
+      border-color: var(--cta-bg-active);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 18px;
+      background-color: rgba(11, 15, 23, 0.72);
+      color: var(--text-primary);
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border: 1px solid var(--border-control);
+      border-radius: var(--radius-md);
+      transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+      white-space: nowrap;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-tech);
+      color: var(--accent-tech);
+      background-color: var(--bg-navy);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-width: 72px;
+      min-height: 44px;
+      padding: 0 14px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-control);
+      border-radius: var(--radius-md);
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .mobile-menu-btn:hover {
+      border-color: var(--accent-tech);
+      color: var(--accent-tech);
+    }
+
+    /* Mobile drawer */
+    .mobile-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 180;
+      background-color: var(--bg-canvas);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: 16px 20px 32px;
+    }
+
+    .mobile-drawer[hidden] {
+      display: none;
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .drawer-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-block: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .drawer-group-label {
+      padding: 10px 4px 4px;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-tech);
+    }
+
+    .drawer-link {
+      display: flex;
+      align-items: center;
+      min-height: 48px;
+      padding: 0 8px;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary);
+      border-radius: var(--radius-sm);
+    }
+
+    .drawer-link.sub {
+      padding-left: 20px;
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .drawer-link:hover {
+      background-color: var(--bg-surface);
+      color: var(--accent-tech);
+    }
+
+    .drawer-foot {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-top: 20px;
+    }
+
+    /* Full-bleed Tony Kart style editorial Hero */
+    .hero {
+      position: relative;
+      min-height: min(760px, calc(100svh - 92px));
+      display: flex;
+      align-items: flex-end;
+      background-color: var(--bg-canvas);
+      border-bottom: 1px solid var(--border-subtle);
+      overflow: hidden;
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(11, 15, 23, 0.92) 0%, rgba(11, 15, 23, 0.72) 45%, rgba(11, 15, 23, 0.16) 100%),
+        linear-gradient(180deg, rgba(11, 15, 23, 0.12) 0%, rgba(11, 15, 23, 0.72) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding-block: 64px 56px;
+    }
+
+    .hero-datum {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-tech);
+    }
+
+    .hero-datum::before {
+      content: "";
+      width: 28px;
+      height: 2px;
+      flex-shrink: 0;
+      background-color: var(--accent-tech);
+    }
+
+    .hero-title {
+      margin: 0;
+      max-width: 18ch;
+      font-family: var(--font-display);
+      font-size: clamp(2.25rem, 4.4vw, 3.75rem);
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+
+    .hero-sub {
+      margin: 18px 0 0;
+      max-width: 58ch;
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    /* Section scaffold */
+    .section {
+      padding-block: 72px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-surface {
+      background-color: var(--bg-surface);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px 32px;
+      margin-bottom: 32px;
+    }
+
+    .section-kicker {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-tech);
+    }
+
+    .section-kicker::before {
+      content: "";
+      width: 20px;
+      height: 2px;
+      background-color: var(--accent-tech);
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.625rem, 2.8vw, 2.25rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--text-primary);
+    }
+
+    .section-note {
+      margin: 0;
+      max-width: 50ch;
+      font-size: 15px;
+      color: var(--text-secondary);
+    }
+
+    /* News / Proof Grid (3 cards max) */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .news-card {
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .news-media {
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background-color: var(--bg-canvas);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .news-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 280ms ease;
+    }
+
+    .news-card:hover .news-media img {
+      transform: scale(1.03);
+    }
+
+    .news-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .news-tag {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-tech);
+    }
+
+    .news-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text-primary);
+    }
+
+    .news-caption {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .news-meta {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Photo Gallery Strip (Factory Process) */
+    .gallery-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .gallery-frame {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .gallery-img-wrap {
+      aspect-ratio: 3 / 2;
+      overflow: hidden;
+    }
+
+    .gallery-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 260ms ease;
+    }
+
+    .gallery-frame:hover .gallery-img-wrap img {
+      transform: scale(1.04);
+    }
+
+    .gallery-cap {
+      padding: 12px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .gallery-idx {
+      display: block;
+      margin-bottom: 4px;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent-tech);
+    }
+
+    /* Three Product Categories Only (No spec tables) */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .product-card {
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      scroll-margin-top: 112px;
+    }
+
+    .product-media {
+      aspect-ratio: 3 / 2;
+      overflow: hidden;
+      background-color: var(--bg-canvas);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 280ms ease;
+    }
+
+    .product-card:hover .product-media img {
+      transform: scale(1.03);
+    }
+
+    .product-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .product-index {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-tech);
+    }
+
+    .product-name {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--text-primary);
+    }
+
+    .product-line {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .product-action {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+    }
+
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent-tech);
+      transition: color 140ms ease;
+    }
+
+    .text-link:hover {
+      color: var(--accent-tech-hover);
+    }
+
+    .price-datum {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--accent-tech);
+    }
+
+    /* Turnkey Business Banner */
+    .turnkey-banner {
+      background-color: var(--bg-navy);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      scroll-margin-top: 112px;
+    }
+
+    .turnkey-copy {
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .turnkey-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 28px;
+      padding-block: 14px;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .metric-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .metric-val {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .metric-lbl {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .turnkey-media {
+      position: relative;
+      min-height: 300px;
+      background-color: var(--bg-canvas);
+      border-left: 1px solid var(--border-subtle);
+    }
+
+    .turnkey-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .turnkey-cap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 12px 16px;
+      background: linear-gradient(180deg, rgba(11, 15, 23, 0) 0%, rgba(11, 15, 23, 0.90) 100%);
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+
+    /* Closing CTA */
+    .closing-cta {
+      padding-block: 64px;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      scroll-margin-top: 112px;
+    }
+
+    .closing-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px 40px;
+    }
+
+    .closing-text {
+      max-width: 60ch;
+    }
+
+    .closing-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .inline-mail-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 12px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .inline-mail-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--accent-tech);
+      overflow-wrap: anywhere;
+    }
+
+    .inline-mail-link:hover {
+      color: var(--accent-tech-hover);
+      text-decoration: underline;
+    }
+
+    /* Compact Footer */
+    .site-footer {
+      background-color: var(--bg-canvas);
+      padding-block: 48px 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
+      gap: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .footer-logo {
+      width: 204px;
+      height: auto;
+      aspect-ratio: 1200 / 520;
+      margin-bottom: 14px;
+      background: transparent;
+    }
+
+    .footer-desc {
+      margin: 0;
+      max-width: 44ch;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .footer-heading {
+      margin: 0 0 12px;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-tech);
+    }
+
+    .footer-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .footer-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--text-secondary);
+      overflow-wrap: anywhere;
+      transition: color 140ms ease;
+    }
+
+    .footer-link:hover {
+      color: var(--accent-tech);
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      padding-top: 20px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 1180px) {
+      .brand-logo {
+        width: 176px;
+      }
+
+      .gallery-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 1023px) {
+      .header-inner {
+        min-height: 68px;
+        gap: 10px;
+      }
+
+      .brand-logo {
+        width: 122px;
+      }
+
+      .desktop-nav,
+      .header-actions .social-row,
+      .header-actions .btn-primary {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .news-grid,
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .turnkey-banner {
+        grid-template-columns: 1fr;
+      }
+
+      .turnkey-media {
+        border-left: 0;
+        border-top: 1px solid var(--border-subtle);
+        min-height: 240px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      :root {
+        --gutter: 16px;
+      }
+
+      .hero {
+        min-height: 540px;
+      }
+
+      .hero-content {
+        padding-block: 48px 36px;
+      }
+
+      .hero-ctas {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-ctas .btn-primary,
+      .hero-ctas .btn-outline {
+        width: 100%;
+      }
+
+      .section {
+        padding-block: 48px;
+      }
+
+      .news-grid,
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .gallery-strip .gallery-frame:last-child {
+        grid-column: 1 / -1;
+      }
+
+      .turnkey-copy {
+        padding: 24px 20px;
+      }
+
+      .turnkey-copy .btn-primary,
+      .closing-actions .btn-primary {
+        width: 100%;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .footer-logo {
+        width: 168px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skip">Langsung ke konten utama</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="#top" aria-label="GEGAZ Karting">
+        <img
+          class="brand-logo"
+          src="../site/public/images/logo/GEGAZ_KART_Logo_dark.webp"
+          alt="GEGAZ Karting"
+          width="1200"
+          height="520"
+          loading="eager"
+          decoding="async"
+        >
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navigasi utama" data-i18n-aria="navLabel">
+        <div class="nav-item">
+          <button
+            type="button"
+            class="nav-drop-btn"
+            id="produk-trigger"
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-controls="produk-menu"
+          >
+            <span data-i18n="navProducts">Produk</span>
+            <svg class="nav-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 6l4 4 4-4" stroke-linecap="square" stroke-linejoin="miter"/>
+            </svg>
+          </button>
+          <div class="nav-dropdown" id="produk-menu" hidden>
+            <a class="drop-link" href="#produk-dewasa">
+              <span data-i18n="dropAdult">Rental Dewasa</span>
+              <span class="drop-meta tabular">200 / 270 cc</span>
+            </a>
+            <a class="drop-link" href="#produk-cadet">
+              <span data-i18n="dropCadet">Cadet Anak</span>
+              <span class="drop-meta tabular">160 cc</span>
+            </a>
+            <a class="drop-link" href="#produk-racing">
+              <span data-i18n="dropRacing">Racing &amp; Custom</span>
+              <span class="drop-meta">OD 32 mm</span>
+            </a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a class="nav-link" href="#paket-bisnis" data-i18n="navBusiness">Paket Bisnis</a>
+        </div>
+        <div class="nav-item">
+          <a class="nav-link" href="#kontak" data-i18n="navContact">Kontak</a>
+        </div>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Pilih bahasa" data-i18n-aria="langLabel">
+          <button type="button" class="lang-btn" data-lang="id" aria-pressed="true">ID</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <div class="social-row">
+          <a
+            class="social-btn"
+            href="https://www.instagram.com/gegazkarting/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram @gegazkarting"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="4"/>
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+          </a>
+          <a
+            class="social-btn"
+            href="https://www.youtube.com/@gegazkarting2753"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="YouTube @gegazkarting2753"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="2.5" y="5.5" width="19" height="13" rx="3"/>
+              <polygon points="10,9 15.5,12 10,15" fill="currentColor" stroke="none"/>
+            </svg>
+          </a>
+          <a
+            class="social-btn"
+            href="#kontak"
+            aria-label="Facebook gegazmanufactura"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8a1 1 0 0 1 1-1z"/>
+            </svg>
+          </a>
+        </div>
+
+        <a
+          class="btn-primary"
+          data-wa="general"
+          href="https://wa.me/6281511977397?text=Halo%20GEGAZ%20Karting%2C%20saya%20ingin%20menanyakan%20informasi%20unit%20dan%20penawaran%20harga."
+          target="_blank"
+          rel="noopener noreferrer"
+          data-i18n="headerCta"
+        >Minta Penawaran</a>
+
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="menu-open"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          data-i18n="menuOpen"
+        >Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Menu navigasi" hidden>
+    <div class="drawer-head">
+      <img
+        class="brand-logo"
+        src="../site/public/images/logo/GEGAZ_KART_Logo_dark.webp"
+        alt="GEGAZ Karting"
+        width="1200"
+        height="520"
+        loading="eager"
+        decoding="async"
+      >
+      <button type="button" class="mobile-menu-btn" id="menu-close" style="display:inline-flex" data-i18n="menuClose">Tutup</button>
+    </div>
+
+    <nav class="drawer-nav" aria-label="Menu mobile">
+      <span class="drawer-group-label" data-i18n="navProducts">Produk</span>
+      <a class="drawer-link sub" href="#produk-dewasa" data-i18n="dropAdult">Rental Dewasa</a>
+      <a class="drawer-link sub" href="#produk-cadet" data-i18n="dropCadet">Cadet Anak</a>
+      <a class="drawer-link sub" href="#produk-racing" data-i18n="dropRacing">Racing &amp; Custom</a>
+      <a class="drawer-link" href="#paket-bisnis" data-i18n="navBusiness">Paket Bisnis</a>
+      <a class="drawer-link" href="#kontak" data-i18n="navContact">Kontak</a>
+    </nav>
+
+    <div class="drawer-foot">
+      <a
+        class="btn-primary"
+        data-wa="general"
+        href="https://wa.me/6281511977397?text=Halo%20GEGAZ%20Karting%2C%20saya%20ingin%20menanyakan%20informasi%20unit%20dan%20penawaran%20harga."
+        target="_blank"
+        rel="noopener noreferrer"
+        data-i18n="headerCta"
+      >Minta Penawaran</a>
+
+      <div class="social-row">
+        <a
+          class="social-btn"
+          href="https://www.instagram.com/gegazkarting/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram @gegazkarting"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="4"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+        </a>
+        <a
+          class="social-btn"
+          href="https://www.youtube.com/@gegazkarting2753"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="YouTube @gegazkarting2753"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="2.5" y="5.5" width="19" height="13" rx="3"/>
+            <polygon points="10,9 15.5,12 10,15" fill="currentColor" stroke="none"/>
+          </svg>
+        </a>
+        <a
+          class="social-btn"
+          href="#kontak"
+          aria-label="Facebook gegazmanufactura"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8a1 1 0 0 1 1-1z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <section class="hero" id="top">
+      <div class="hero-media">
+        <img
+          src="../site/public/images/hero/3362-IMG_2852.webp"
+          alt="Sasis gokart pipa OD 32 mm di atas jig las internal workshop Cikarang PT GEGAZ Gokart Manufactura"
+          data-i18n-alt="heroAlt"
+          width="1920"
+          height="1280"
+          fetchpriority="high"
+          loading="eager"
+          decoding="async"
+        >
+        <div class="hero-scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="container hero-content">
+        <p class="hero-datum tabular" data-i18n="heroDatum">GEGAZ KARTING / CIKARANG</p>
+        <h1 class="hero-title" data-i18n="heroTitle">Pabrik gokart buatan Cikarang untuk bisnis rental dan event</h1>
+        <p class="hero-sub tabular" data-i18n="heroSub">Sasis pipa OD 32 mm, guard bemper HDPE, velg aluminium, dan unit Honda 4-tak berkapasitas 50 unit/bulan. Mulai dari Rp 35 juta.</p>
+        <div class="hero-ctas">
+          <a class="btn-primary" href="#produk" data-i18n="heroCta1">Lihat Unit &amp; Spek</a>
+          <a class="btn-outline" href="#paket-bisnis" data-i18n="heroCta2">Konsultasi Paket Bisnis</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="bukti">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker tabular" data-i18n="newsKicker">01 / REKAM JEJAK &amp; ARMADA</p>
+            <h2 class="section-title" data-i18n="newsTitle">Klien, event, dan sejarah lintasan</h2>
+          </div>
+          <p class="section-note" data-i18n="newsNote">Dokumentasi pengadaan armada nyata dan arsip balap sejak 1999.</p>
+        </div>
+
+        <div class="news-grid">
+          <article class="news-card">
+            <div class="news-media">
+              <img
+                src="../site/public/images/factory/160-20230305_135200.webp"
+                alt="Unit gokart GEGAZ bermesin Honda 4-tak dengan guard bemper HDPE"
+                data-i18n-alt="news1Alt"
+                width="1200"
+                height="675"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="news-body">
+              <span class="news-tag tabular" data-i18n="news1Tag">EVENT KORPORAT / 15 UNIT</span>
+              <h3 class="news-title" data-i18n="news1Title">PT Honda Prospect Motor</h3>
+              <p class="news-caption" data-i18n="news1Copy">Mempercayakan pembuatan 15 unit gokart GEGAZ untuk penyelenggaraan event resmi mereka.</p>
+              <p class="news-meta tabular" data-i18n="news1Meta">Kapasitas workshop Cikarang: 50 unit/bulan</p>
+            </div>
+          </article>
+
+          <article class="news-card">
+            <div class="news-media">
+              <img
+                src="../site/public/images/circuit/163-IMG_20180513_112357_840.webp"
+                alt="Arsip garis start Gegaz Fun Race 2017 - 2018 di Cikarang"
+                data-i18n-alt="news2Alt"
+                width="1200"
+                height="900"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="news-body">
+              <span class="news-tag tabular" data-i18n="news2Tag">ARSIP 2017 - 2018</span>
+              <h3 class="news-title" data-i18n="news2Title">Gegaz Fun Race &amp; Kejurnas Sentul</h3>
+              <p class="news-caption" data-i18n="news2Copy">Seri pembibitan Gegaz Fun Race di Cikarang dan debut Gegaz Racing Team di Eshark Rok Cup Indonesia 2018 Seri 1, Sentul.</p>
+              <p class="news-meta" data-i18n="news2Meta">Arsip historis. Sirkuit publik lama sudah tutup; fokus penuh di manufaktur.</p>
+            </div>
+          </article>
+
+          <article class="news-card">
+            <div class="news-media">
+              <img
+                src="../site/public/images/chassis-parts/3431-IMG_3234.webp"
+                alt="Setir gokart berembos GEGAZ yang dipakai di sirkuit klien"
+                data-i18n-alt="news3Alt"
+                width="1200"
+                height="800"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="news-body">
+              <span class="news-tag" data-i18n="news3Tag">UNIT BEROPERASI</span>
+              <h3 class="news-title" data-i18n="news3Title">Noah Park &amp; Klien Sirkuit Rental</h3>
+              <p class="news-caption" data-i18n="news3Copy">Unit berbranding GEGAZ beroperasi di Noah Park serta dipercaya pengelola Bigs Bali, Champ Gokart, Twofive, Zone 73, dan Karting Star Bali.</p>
+              <p class="news-meta" data-i18n="news3Meta">Setir berembos GEGAZ &amp; suplai suku cadang langsung dari Cikarang.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-surface" id="galeri-pabrik">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker tabular" data-i18n="galKicker">02 / WORKSHOP SERTAJAYA, CIKARANG</p>
+            <h2 class="section-title" data-i18n="galTitle">Diproduksi langsung di workshop Cikarang</h2>
+          </div>
+          <p class="section-note" data-i18n="galNote">Las jig internal, velg aluminium, dan perakitan akhir.</p>
+        </div>
+
+        <div class="gallery-strip">
+          <figure class="gallery-frame">
+            <div class="gallery-img-wrap">
+              <img
+                src="../site/public/images/factory/3373-IMG_2864.webp"
+                alt="Pengelasan rangka sasis gokart di workshop Cikarang"
+                data-i18n-alt="gal1Alt"
+                width="1200"
+                height="800"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <figcaption class="gallery-cap">
+              <span class="gallery-idx tabular">01</span>
+              <span data-i18n="gal1Cap">Pengelasan rangka sasis OD 32 mm.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-frame">
+            <div class="gallery-img-wrap">
+              <img
+                src="../site/public/images/factory/3375-IMG_2867.webp"
+                alt="Pemotongan pipa rangka OD 32 mm dengan mesin potong"
+                data-i18n-alt="gal2Alt"
+                width="1200"
+                height="800"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <figcaption class="gallery-cap">
+              <span class="gallery-idx tabular">02</span>
+              <span data-i18n="gal2Cap">Pemotongan pipa rangka OD 32 mm.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-frame">
+            <div class="gallery-img-wrap">
+              <img
+                src="../site/public/images/chassis-parts/3139-IMG_3733.webp"
+                alt="Velg aluminium tahap mentah sebelum finishing"
+                data-i18n-alt="gal3Alt"
+                width="1200"
+                height="800"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <figcaption class="gallery-cap">
+              <span class="gallery-idx tabular">03</span>
+              <span data-i18n="gal3Cap">Velg aluminium tahap mentah internal.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-frame">
+            <div class="gallery-img-wrap">
+              <img
+                src="../site/public/images/chassis-parts/3178-IMG_3915.webp"
+                alt="Hasil akhir velg setelah proses coating hitam"
+                data-i18n-alt="gal4Alt"
+                width="1200"
+                height="800"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <figcaption class="gallery-cap">
+              <span class="gallery-idx tabular">04</span>
+              <span data-i18n="gal4Cap">Velg selesai setelah coating hitam.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-frame">
+            <div class="gallery-img-wrap">
+              <img
+                src="../site/public/images/factory/3162-IMG_3757.webp"
+                alt="Dua mekanik merakit mesin dan kelengkapan unit"
+                data-i18n-alt="gal5Alt"
+                width="1200"
+                height="800"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <figcaption class="gallery-cap">
+              <span class="gallery-idx tabular">05</span>
+              <span data-i18n="gal5Cap">Perakitan mesin dan uji fungsi unit.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="produk">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker tabular" data-i18n="prodKicker">03 / KATEGORI PRODUK</p>
+            <h2 class="section-title" data-i18n="prodTitle">Pilihan unit gokart GEGAZ</h2>
+          </div>
+          <p class="price-datum tabular" data-i18n="prodPrice">Mulai dari Rp 35 juta per unit</p>
+        </div>
+
+        <div class="product-grid">
+          <article class="product-card" id="produk-dewasa">
+            <div class="product-media">
+              <img
+                src="../site/public/images/circuit/157-20230305_111224.webp"
+                alt="Barisan unit Rental Kart Dewasa GEGAZ dengan guard bemper HDPE"
+                data-i18n-alt="prod1Alt"
+                width="1200"
+                height="663"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="product-body">
+              <span class="product-index tabular">01 / HONDA 200 CC - 270 CC</span>
+              <h3 class="product-name" data-i18n="prod1Name">Rental Kart Dewasa</h3>
+              <p class="product-line tabular" data-i18n="prod1Line">Mesin Honda 4-tak 200/270 cc, gearbox matic, rem hidrolik, guard bemper HDPE, ban Deli Tire, berat 135 kg.</p>
+              <div class="product-action">
+                <a
+                  class="text-link"
+                  data-wa="unit"
+                  href="https://wa.me/6281511977397?text=Halo%20Pak%20Antok%2C%20saya%20tertarik%20membeli%20unit%20gokart%20GEGAZ%20(Cadet%20160%20cc%20%2F%20Dewasa%20200%20cc%20%2F%20270%20cc%20%2F%20Racing%20Custom).%20Mohon%20kirimkan%20penawaran%20lengkap."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span data-i18n="prod1Cta">Tanya Harga Unit Dewasa</span>
+                  <span aria-hidden="true">-&gt;</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" id="produk-cadet">
+            <div class="product-media">
+              <img
+                src="../site/public/images/chassis-parts/3164-IMG_3759.webp"
+                alt="Sasis tubular biru GEGAZ pipa OD 32 mm hasil rakitan Cikarang"
+                data-i18n-alt="prod2Alt"
+                width="1200"
+                height="800"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="product-body">
+              <span class="product-index tabular">02 / HONDA 160 CC</span>
+              <h3 class="product-name" data-i18n="prod2Name">Cadet Kart (Anak)</h3>
+              <p class="product-line tabular" data-i18n="prod2Line">Mesin Honda 4-tak 160 cc, gearbox matic, rem hidrolik, sasis OD 32 mm, dan guard bemper HDPE. Foto khusus Cadet via WA.</p>
+              <div class="product-action">
+                <a
+                  class="text-link"
+                  data-wa="unit"
+                  href="https://wa.me/6281511977397?text=Halo%20Pak%20Antok%2C%20saya%20tertarik%20membeli%20unit%20gokart%20GEGAZ%20(Cadet%20160%20cc%20%2F%20Dewasa%20200%20cc%20%2F%20270%20cc%20%2F%20Racing%20Custom).%20Mohon%20kirimkan%20penawaran%20lengkap."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span data-i18n="prod2Cta">Tanya Harga Cadet 160 cc</span>
+                  <span aria-hidden="true">-&gt;</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" id="produk-racing">
+            <div class="product-media">
+              <img
+                src="../site/public/images/chassis-parts/3159-IMG_3754.webp"
+                alt="Unit gokart Racing dan Custom GEGAZ dengan sasis tubular biru"
+                data-i18n-alt="prod3Alt"
+                width="1200"
+                height="800"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="product-body">
+              <span class="product-index tabular">03 / OD 32 MM / GARANSI 1 TAHUN</span>
+              <h3 class="product-name" data-i18n="prod3Name">Racing &amp; Custom Kart</h3>
+              <p class="product-line" data-i18n="prod3Line">Sasis berstandar racing untuk kebutuhan sirkuit atau event, warna dan grafis kustom, dilindungi garansi rangka 1 tahun.</p>
+              <div class="product-action">
+                <a
+                  class="text-link"
+                  data-wa="unit"
+                  href="https://wa.me/6281511977397?text=Halo%20Pak%20Antok%2C%20saya%20tertarik%20membeli%20unit%20gokart%20GEGAZ%20(Cadet%20160%20cc%20%2F%20Dewasa%20200%20cc%20%2F%20270%20cc%20%2F%20Racing%20Custom).%20Mohon%20kirimkan%20penawaran%20lengkap."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span data-i18n="prod3Cta">Diskusi Unit Custom</span>
+                  <span aria-hidden="true">-&gt;</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="paket-bisnis">
+      <div class="container">
+        <div class="turnkey-banner">
+          <div class="turnkey-copy">
+            <p class="section-kicker tabular" data-i18n="bizKicker">04 / PAKET BISNIS TURNKEY</p>
+            <h2 class="section-title" data-i18n="bizTitle">Paket bisnis sirkuit rental dari nol</h2>
+            <p class="section-note" data-i18n="bizBody">Dengan minimum armada 10 unit, pengelola memperoleh gokart, safety gear, paket sparepart, konsultasi desain, konstruksi, dan perawatan trek, serta panduan operasional dan marketing. Unit dikirim memakai peti kayu ke seluruh Indonesia.</p>
+
+            <div class="turnkey-metrics">
+              <div class="metric-item">
+                <span class="metric-val tabular" data-i18n="bizM1Val">Min. 10 unit</span>
+                <span class="metric-lbl" data-i18n="bizM1Lbl">Armada paket bisnis</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-val tabular" data-i18n="bizM2Val">50 unit/bulan</span>
+                <span class="metric-lbl" data-i18n="bizM2Lbl">Kapasitas Cikarang</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-val tabular" data-i18n="bizM3Val">1 tahun</span>
+                <span class="metric-lbl" data-i18n="bizM3Lbl">Garansi rangka</span>
+              </div>
+            </div>
+
+            <div>
+              <a
+                class="btn-primary"
+                data-wa="business"
+                href="https://wa.me/6281511977397?text=Halo%20Pak%20Antok%2C%20saya%20berencana%20membuka%20sirkuit%20gokart%20rental%20(min.%2010%20unit).%20Mohon%20jadwal%20konsultasi%20paket%20bisnis%20turnkey%2C%20kebutuhan%20lahan%2C%20dan%20estimasi%20biaya."
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n="bizCta"
+              >Konsultasi Paket via WhatsApp</a>
+            </div>
+          </div>
+
+          <div class="turnkey-media">
+            <img
+              src="../site/public/images/shipping/2541-DSCN3968.webp"
+              alt="Pengemasan unit gokart GEGAZ dengan peti kayu sebelum pengiriman"
+              data-i18n-alt="bizImgAlt"
+              width="1200"
+              height="900"
+              loading="lazy"
+              decoding="async"
+            >
+            <p class="turnkey-cap" data-i18n="bizCap">Pengemasan peti kayu dari workshop Cikarang ke seluruh Indonesia.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing-cta" id="kontak">
+      <div class="container closing-inner">
+        <div class="closing-text">
+          <p class="section-kicker" data-i18n="ctaKicker">KONTAK LANGSUNG OWNER</p>
+          <h2 class="section-title" data-i18n="ctaTitle">Butuh penawaran unit, armada event, atau diskusi lahan sirkuit?</h2>
+          <p class="section-note" style="margin-top:12px" data-i18n="ctaBody">Kirim kebutuhan jumlah armada, kota lokasi, atau pertanyaan suku cadang langsung ke Antok Suryanto melalui WhatsApp. Workshop buka Senin - Sabtu, 08.00 - 17.00 WIB (Minggu tutup).</p>
+        </div>
+
+        <div class="closing-actions">
+          <a
+            class="btn-primary tabular"
+            data-wa="general"
+            href="https://wa.me/6281511977397?text=Halo%20GEGAZ%20Karting%2C%20saya%20ingin%20menanyakan%20informasi%20unit%20dan%20penawaran%20harga."
+            target="_blank"
+            rel="noopener noreferrer"
+            data-i18n="ctaBtn"
+          >Chat WhatsApp +62 815 1197 7397</a>
+          <div class="inline-mail-row">
+            <span data-i18n="ctaOr">Atau email:</span>
+            <a class="inline-mail-link" href="mailto:icad.albanna@gegazgokart.com">icad.albanna@gegazgokart.com</a>
+            <a class="inline-mail-link" href="mailto:antok.suryanto@gmail.com">antok.suryanto@gmail.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <img
+            class="footer-logo"
+            src="../site/public/images/logo/GEGAZ_KART_Logo_dark.webp"
+            alt="GEGAZ Karting"
+            width="1200"
+            height="520"
+            loading="eager"
+            decoding="async"
+          >
+          <p class="footer-desc" data-i18n="footDesc">PT GEGAZ Gokart Manufactura (GEGAZ Karting). Manufaktur gokart, paket bisnis sirkuit rental, dan pengadaan armada event di Sertajaya, Cikarang, Kab. Bekasi, Jawa Barat.</p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading" data-i18n="footContactHead">Kontak Langsung</h3>
+          <ul class="footer-list">
+            <li>
+              <a
+                class="footer-link tabular"
+                data-wa="general"
+                href="https://wa.me/6281511977397?text=Halo%20GEGAZ%20Karting%2C%20saya%20ingin%20menanyakan%20informasi%20unit%20dan%20penawaran%20harga."
+                target="_blank"
+                rel="noopener noreferrer"
+              >WhatsApp: +62 815 1197 7397</a>
+            </li>
+            <li><a class="footer-link" href="mailto:icad.albanna@gegazgokart.com">icad.albanna@gegazgokart.com</a></li>
+            <li><a class="footer-link" href="mailto:antok.suryanto@gmail.com">antok.suryanto@gmail.com</a></li>
+            <li style="padding-block:6px" class="tabular" data-i18n="footHours">Senin - Sabtu, 08.00 - 17.00 WIB (Minggu tutup)</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading" data-i18n="footLocHead">Workshop &amp; Sosial</h3>
+          <ul class="footer-list">
+            <li style="padding-block:4px" data-i18n="footAddr">Sertajaya, Cikarang, Kab. Bekasi, Jawa Barat</li>
+            <li>
+              <a
+                class="footer-link"
+                href="https://maps.app.goo.gl/67yAuAZ6egbiyxzc6?g_st=ac"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n="footMaps"
+              >Buka Pin Workshop di Google Maps</a>
+            </li>
+            <li>
+              <a
+                class="footer-link"
+                href="https://www.instagram.com/gegazkarting/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Instagram: @gegazkarting</a>
+            </li>
+            <li>
+              <a
+                class="footer-link"
+                href="https://www.youtube.com/@gegazkarting2753"
+                target="_blank"
+                rel="noopener noreferrer"
+              >YouTube: @gegazkarting2753</a>
+            </li>
+            <li style="padding-block:4px">Facebook: gegazmanufactura</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>(c) 2026 PT GEGAZ Gokart Manufactura. Sertajaya, Cikarang, Bekasi.</span>
+        <span data-i18n="footNote">Workshop manufaktur aktif. Sirkuit publik lama sudah tidak beroperasi.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const WA_BASE = "https://wa.me/6281511977397?text=";
+
+      const WA_TEXT = {
+        id: {
+          general: "Halo GEGAZ Karting, saya ingin menanyakan informasi unit dan penawaran harga.",
+          unit: "Halo Pak Antok, saya tertarik membeli unit gokart GEGAZ (Cadet 160 cc / Dewasa 200 cc / 270 cc / Racing Custom). Mohon kirimkan penawaran lengkap.",
+          business: "Halo Pak Antok, saya berencana membuka sirkuit gokart rental (min. 10 unit). Mohon jadwal konsultasi paket bisnis turnkey, kebutuhan lahan, dan estimasi biaya."
+        },
+        en: {
+          general: "Hello GEGAZ Karting, I would like to ask about your kart models and pricing.",
+          unit: "Hello Mr. Antok, I am interested in buying GEGAZ karts (Cadet 160 cc / Adult 200 cc / 270 cc / Racing Custom). Please share a full quote.",
+          business: "Hello Mr. Antok, I am planning to open a rental kart circuit (min. 10 units). Please share details for a turnkey consultation, site area guidance, and cost estimate."
+        }
+      };
+
+      const COPY = {
+        id: {
+          title: "GEGAZ Karting: Pabrik Gokart Cikarang",
+          desc: "PT GEGAZ Gokart Manufactura di Cikarang, Bekasi (50 unit/bulan). Cadet 160 cc & Dewasa 200/270 cc berguard bemper HDPE mulai dari Rp 35 juta. Klien termasuk PT Honda Prospect Motor (15 unit).",
+          skip: "Langsung ke konten utama",
+          navLabel: "Navigasi utama",
+          langLabel: "Pilih bahasa",
+          navProducts: "Produk",
+          dropAdult: "Rental Dewasa",
+          dropCadet: "Cadet Anak",
+          dropRacing: "Racing & Custom",
+          navBusiness: "Paket Bisnis",
+          navContact: "Kontak",
+          headerCta: "Minta Penawaran",
+          menuOpen: "Menu",
+          menuClose: "Tutup",
+          heroAlt: "Sasis gokart pipa OD 32 mm di atas jig las internal workshop Cikarang PT GEGAZ Gokart Manufactura",
+          heroDatum: "GEGAZ KARTING / CIKARANG",
+          heroTitle: "Pabrik gokart buatan Cikarang untuk bisnis rental dan event",
+          heroSub: "Sasis pipa OD 32 mm, guard bemper HDPE, velg aluminium, dan unit Honda 4-tak berkapasitas 50 unit/bulan. Mulai dari Rp 35 juta.",
+          heroCta1: "Lihat Unit & Spek",
+          heroCta2: "Konsultasi Paket Bisnis",
+          newsKicker: "01 / REKAM JEJAK & ARMADA",
+          newsTitle: "Klien, event, dan sejarah lintasan",
+          newsNote: "Dokumentasi pengadaan armada nyata dan arsip balap sejak 1999.",
+          news1Alt: "Unit gokart GEGAZ bermesin Honda 4-tak dengan guard bemper HDPE",
+          news1Tag: "EVENT KORPORAT / 15 UNIT",
+          news1Title: "PT Honda Prospect Motor",
+          news1Copy: "Mempercayakan pembuatan 15 unit gokart GEGAZ untuk penyelenggaraan event resmi mereka.",
+          news1Meta: "Kapasitas workshop Cikarang: 50 unit/bulan",
+          news2Alt: "Arsip garis start Gegaz Fun Race 2017 - 2018 di Cikarang",
+          news2Tag: "ARSIP 2017 - 2018",
+          news2Title: "Gegaz Fun Race & Kejurnas Sentul",
+          news2Copy: "Seri pembibitan Gegaz Fun Race di Cikarang dan debut Gegaz Racing Team di Eshark Rok Cup Indonesia 2018 Seri 1, Sentul.",
+          news2Meta: "Arsip historis. Sirkuit publik lama sudah tutup; fokus penuh di manufaktur.",
+          news3Alt: "Setir gokart berembos GEGAZ yang dipakai di sirkuit klien",
+          news3Tag: "UNIT BEROPERASI",
+          news3Title: "Noah Park & Klien Sirkuit Rental",
+          news3Copy: "Unit berbranding GEGAZ beroperasi di Noah Park serta dipercaya pengelola Bigs Bali, Champ Gokart, Twofive, Zone 73, dan Karting Star Bali.",
+          news3Meta: "Setir berembos GEGAZ & suplai suku cadang langsung dari Cikarang.",
+          galKicker: "02 / WORKSHOP SERTAJAYA, CIKARANG",
+          galTitle: "Diproduksi langsung di workshop Cikarang",
+          galNote: "Las jig internal, velg aluminium, dan perakitan akhir.",
+          gal1Alt: "Pengelasan rangka sasis gokart di workshop Cikarang",
+          gal1Cap: "Pengelasan rangka sasis OD 32 mm.",
+          gal2Alt: "Pemotongan pipa rangka OD 32 mm dengan mesin potong",
+          gal2Cap: "Pemotongan pipa rangka OD 32 mm.",
+          gal3Alt: "Velg aluminium tahap mentah sebelum finishing",
+          gal3Cap: "Velg aluminium tahap mentah internal.",
+          gal4Alt: "Hasil akhir velg setelah proses coating hitam",
+          gal4Cap: "Velg selesai setelah coating hitam.",
+          gal5Alt: "Dua mekanik merakit mesin dan kelengkapan unit",
+          gal5Cap: "Perakitan mesin dan uji fungsi unit.",
+          prodKicker: "03 / KATEGORI PRODUK",
+          prodTitle: "Pilihan unit gokart GEGAZ",
+          prodPrice: "Mulai dari Rp 35 juta per unit",
+          prod1Alt: "Barisan unit Rental Kart Dewasa GEGAZ dengan guard bemper HDPE",
+          prod1Name: "Rental Kart Dewasa",
+          prod1Line: "Mesin Honda 4-tak 200/270 cc, gearbox matic, rem hidrolik, guard bemper HDPE, ban Deli Tire, berat 135 kg.",
+          prod1Cta: "Tanya Harga Unit Dewasa",
+          prod2Alt: "Sasis tubular biru GEGAZ pipa OD 32 mm hasil rakitan Cikarang",
+          prod2Name: "Cadet Kart (Anak)",
+          prod2Line: "Mesin Honda 4-tak 160 cc, gearbox matic, rem hidrolik, sasis OD 32 mm, dan guard bemper HDPE. Foto khusus Cadet via WA.",
+          prod2Cta: "Tanya Harga Cadet 160 cc",
+          prod3Alt: "Unit gokart Racing dan Custom GEGAZ dengan sasis tubular biru",
+          prod3Name: "Racing & Custom Kart",
+          prod3Line: "Sasis berstandar racing untuk kebutuhan sirkuit atau event, warna dan grafis kustom, dilindungi garansi rangka 1 tahun.",
+          prod3Cta: "Diskusi Unit Custom",
+          bizKicker: "04 / PAKET BISNIS TURNKEY",
+          bizTitle: "Paket bisnis sirkuit rental dari nol",
+          bizBody: "Dengan minimum armada 10 unit, pengelola memperoleh gokart, safety gear, paket sparepart, konsultasi desain, konstruksi, dan perawatan trek, serta panduan operasional dan marketing. Unit dikirim memakai peti kayu ke seluruh Indonesia.",
+          bizM1Val: "Min. 10 unit",
+          bizM1Lbl: "Armada paket bisnis",
+          bizM2Val: "50 unit/bulan",
+          bizM2Lbl: "Kapasitas Cikarang",
+          bizM3Val: "1 tahun",
+          bizM3Lbl: "Garansi rangka",
+          bizCta: "Konsultasi Paket via WhatsApp",
+          bizImgAlt: "Pengemasan unit gokart GEGAZ dengan peti kayu sebelum pengiriman",
+          bizCap: "Pengemasan peti kayu dari workshop Cikarang ke seluruh Indonesia.",
+          ctaKicker: "KONTAK LANGSUNG OWNER",
+          ctaTitle: "Butuh penawaran unit, armada event, atau diskusi lahan sirkuit?",
+          ctaBody: "Kirim kebutuhan jumlah armada, kota lokasi, atau pertanyaan suku cadang langsung ke Antok Suryanto melalui WhatsApp. Workshop buka Senin - Sabtu, 08.00 - 17.00 WIB (Minggu tutup).",
+          ctaBtn: "Chat WhatsApp +62 815 1197 7397",
+          ctaOr: "Atau email:",
+          footDesc: "PT GEGAZ Gokart Manufactura (GEGAZ Karting). Manufaktur gokart, paket bisnis sirkuit rental, dan pengadaan armada event di Sertajaya, Cikarang, Kab. Bekasi, Jawa Barat.",
+          footContactHead: "Kontak Langsung",
+          footHours: "Senin - Sabtu, 08.00 - 17.00 WIB (Minggu tutup)",
+          footLocHead: "Workshop & Sosial",
+          footAddr: "Sertajaya, Cikarang, Kab. Bekasi, Jawa Barat",
+          footMaps: "Buka Pin Workshop di Google Maps",
+          footNote: "Workshop manufaktur aktif. Sirkuit publik lama sudah tidak beroperasi."
+        },
+        en: {
+          title: "GEGAZ Karting: Kart Manufacturer in Cikarang",
+          desc: "PT GEGAZ Gokart Manufactura in Cikarang, Bekasi (50 units/month). Cadet 160 cc and Adult 200/270 cc karts with HDPE bumper guard from IDR 35M. Supplied 15 event karts for PT Honda Prospect Motor.",
+          skip: "Skip to main content",
+          navLabel: "Main navigation",
+          langLabel: "Select language",
+          navProducts: "Products",
+          dropAdult: "Adult Rental",
+          dropCadet: "Cadet (Junior)",
+          dropRacing: "Racing & Custom",
+          navBusiness: "Business Package",
+          navContact: "Contact",
+          headerCta: "Request Quote",
+          menuOpen: "Menu",
+          menuClose: "Close",
+          heroAlt: "OD 32 mm kart chassis mounted on the in-house welding jig at PT GEGAZ Gokart Manufactura in Cikarang",
+          heroDatum: "GEGAZ KARTING / CIKARANG",
+          heroTitle: "Kart manufacturer in Cikarang for rental tracks and events",
+          heroSub: "OD 32 mm tubular frames, HDPE bumper guards, aluminum rims, and Honda 4-stroke karts at 50 units/month capacity. Starting from IDR 35M.",
+          heroCta1: "View Karts & Specs",
+          heroCta2: "Discuss Business Package",
+          newsKicker: "01 / TRACK RECORD & FLEETS",
+          newsTitle: "Clients, events, and track heritage",
+          newsNote: "Real fleet deliveries and karting heritage since 1999.",
+          news1Alt: "GEGAZ Honda 4-stroke karts fitted with wrap-around HDPE bumper guards",
+          news1Tag: "CORPORATE EVENT / 15 UNITS",
+          news1Title: "PT Honda Prospect Motor",
+          news1Copy: "Commissioned 15 GEGAZ karts for their official corporate event program.",
+          news1Meta: "Cikarang workshop capacity: 50 units/month",
+          news2Alt: "2017 - 2018 Gegaz Fun Race starting grid archive in Cikarang",
+          news2Tag: "2017 - 2018 ARCHIVE",
+          news2Title: "Gegaz Fun Race & Sentul Nationals",
+          news2Copy: "Gegaz Fun Race grassroots series in Cikarang and Gegaz Racing Team's debut at Eshark Rok Cup Indonesia 2018 Round 1 in Sentul.",
+          news2Meta: "Historical archive. The former public rental track is closed; focus is strictly manufacturing.",
+          news3Alt: "Embossed GEGAZ steering wheel used on client rental karts",
+          news3Tag: "UNITS IN OPERATION",
+          news3Title: "Noah Park & Rental Circuit Clients",
+          news3Copy: "GEGAZ-branded units operate at Noah Park and serve venues including Bigs Bali, Champ Gokart, Twofive, Zone 73, and Karting Star Bali.",
+          news3Meta: "Embossed GEGAZ hardware & direct spare parts supply from Cikarang.",
+          galKicker: "02 / SERTAJAYA WORKSHOP, CIKARANG",
+          galTitle: "Built inside our Cikarang workshop",
+          galNote: "In-house jig welding, aluminum rims, and final assembly.",
+          gal1Alt: "Kart frame welding inside the Cikarang workshop",
+          gal1Cap: "OD 32 mm frame welding.",
+          gal2Alt: "OD 32 mm frame tube cutting on the chop saw",
+          gal2Cap: "OD 32 mm frame tube cutting.",
+          gal3Alt: "Raw aluminum wheel rims before finishing",
+          gal3Cap: "Raw in-house aluminum rims.",
+          gal4Alt: "Finished aluminum wheel rims after black coating",
+          gal4Cap: "Finished rims after black coating.",
+          gal5Alt: "Two technicians assembling engine and drivetrain parts",
+          gal5Cap: "Engine assembly and function checks.",
+          prodKicker: "03 / PRODUCT LINEUP",
+          prodTitle: "GEGAZ kart lineup",
+          prodPrice: "Starting from IDR 35M per unit",
+          prod1Alt: "Row of GEGAZ Adult Rental karts with HDPE bumper guards",
+          prod1Name: "Adult Rental Kart",
+          prod1Line: "Honda 4-stroke 200/270 cc engine, automatic gearbox, hydraulic brake, HDPE bumper guard, Deli Tire, 135 kg weight.",
+          prod1Cta: "Ask Adult Rental Quote",
+          prod2Alt: "GEGAZ blue OD 32 mm tubular chassis built in Cikarang",
+          prod2Name: "Cadet Kart (Junior)",
+          prod2Line: "Honda 4-stroke 160 cc engine, automatic gearbox, hydraulic brake, OD 32 mm frame, and HDPE bumper guard. Dedicated Cadet photos via WA.",
+          prod2Cta: "Ask Cadet 160 cc Quote",
+          prod3Alt: "GEGAZ Racing and Custom kart on blue tubular chassis",
+          prod3Name: "Racing & Custom Kart",
+          prod3Line: "Racing-standard chassis built for track or event orders, custom paint and graphics, backed by a 1-year frame warranty.",
+          prod3Cta: "Discuss Custom Build",
+          bizKicker: "04 / TURNKEY BUSINESS PACKAGE",
+          bizTitle: "Turnkey rental circuit setup",
+          bizBody: "Starting from a 10-unit minimum fleet, operators receive karts, safety gear, spare parts, track design, construction, and maintenance guidance, plus operations and marketing manuals. Units ship in wooden crates across Indonesia.",
+          bizM1Val: "Min. 10 units",
+          bizM1Lbl: "Turnkey fleet size",
+          bizM2Val: "50 units/mo",
+          bizM2Lbl: "Cikarang capacity",
+          bizM3Val: "1 year",
+          bizM3Lbl: "Frame warranty",
+          bizCta: "Consult Package on WhatsApp",
+          bizImgAlt: "GEGAZ karts packed inside wooden crates for nationwide dispatch",
+          bizCap: "Wooden crate dispatch from our Cikarang workshop across Indonesia.",
+          ctaKicker: "DIRECT OWNER CONTACT",
+          ctaTitle: "Need a unit quote, event fleet, or circuit consultation?",
+          ctaBody: "Send your fleet size, project city, or spare parts inquiry directly to Antok Suryanto on WhatsApp. Workshop hours: Monday - Saturday, 08:00 - 17:00 WIB (Closed Sunday).",
+          ctaBtn: "Chat WhatsApp +62 815 1197 7397",
+          ctaOr: "Or email:",
+          footDesc: "PT GEGAZ Gokart Manufactura (GEGAZ Karting). Kart manufacturer, turnkey rental circuit supplier, and event fleet builder based in Sertajaya, Cikarang, Bekasi, West Java.",
+          footContactHead: "Direct Contact",
+          footHours: "Monday - Saturday, 08:00 - 17:00 WIB (Closed Sunday)",
+          footLocHead: "Workshop & Social",
+          footAddr: "Sertajaya, Cikarang, Bekasi, West Java",
+          footMaps: "Open Workshop Pin in Google Maps",
+          footNote: "Active manufacturing workshop. The former public rental circuit is closed."
+        }
+      };
+
+      const langButtons = document.querySelectorAll(".lang-btn");
+
+      function applyLang(lang) {
+        const dict = COPY[lang] || COPY.id;
+        document.documentElement.lang = lang;
+        document.title = dict.title;
+        const metaDesc = document.querySelector('meta[name="description"]');
+        if (metaDesc) metaDesc.setAttribute("content", dict.desc);
+
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (dict[key] !== undefined) el.textContent = dict[key];
+        });
+
+        document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+          const key = el.getAttribute("data-i18n-aria");
+          if (dict[key] !== undefined) el.setAttribute("aria-label", dict[key]);
+        });
+
+        document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
+          const key = el.getAttribute("data-i18n-alt");
+          if (dict[key] !== undefined) el.setAttribute("alt", dict[key]);
+        });
+
+        document.querySelectorAll("[data-wa]").forEach((el) => {
+          const kind = el.getAttribute("data-wa");
+          const msg = (WA_TEXT[lang] && WA_TEXT[lang][kind]) || WA_TEXT.id.general;
+          el.setAttribute("href", WA_BASE + encodeURIComponent(msg));
+        });
+
+        langButtons.forEach((btn) => {
+          btn.setAttribute("aria-pressed", btn.dataset.lang === lang ? "true" : "false");
+        });
+      }
+
+      langButtons.forEach((btn) => {
+        btn.addEventListener("click", () => applyLang(btn.dataset.lang));
+      });
+
+      // Desktop Produk dropdown
+      const dropTrigger = document.getElementById("produk-trigger");
+      const dropMenu = document.getElementById("produk-menu");
+
+      function closeDropdown(returnFocus) {
+        if (!dropMenu || dropMenu.hidden) return;
+        dropMenu.hidden = true;
+        dropTrigger.setAttribute("aria-expanded", "false");
+        if (returnFocus) dropTrigger.focus();
+      }
+
+      function toggleDropdown() {
+        const willOpen = dropMenu.hidden;
+        dropMenu.hidden = !willOpen;
+        dropTrigger.setAttribute("aria-expanded", willOpen ? "true" : "false");
+      }
+
+      dropTrigger.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleDropdown();
+      });
+
+      dropMenu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => closeDropdown(false));
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!dropMenu.hidden && !dropMenu.contains(e.target) && !dropTrigger.contains(e.target)) {
+          closeDropdown(false);
+        }
+      });
+
+      // Mobile drawer
+      const menuOpen = document.getElementById("menu-open");
+      const menuClose = document.getElementById("menu-close");
+      const drawer = document.getElementById("mobile-drawer");
+
+      function openDrawer() {
+        drawer.hidden = false;
+        menuOpen.setAttribute("aria-expanded", "true");
+        document.body.style.overflow = "hidden";
+        menuClose.focus();
+      }
+
+      function closeDrawer(returnFocus) {
+        if (drawer.hidden) return;
+        drawer.hidden = true;
+        menuOpen.setAttribute("aria-expanded", "false");
+        document.body.style.overflow = "";
+        if (returnFocus) menuOpen.focus();
+      }
+
+      menuOpen.addEventListener("click", openDrawer);
+      menuClose.addEventListener("click", () => closeDrawer(true));
+      drawer.querySelectorAll("a").forEach((a) => {
+        a.addEventListener("click", () => closeDrawer(false));
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if (!drawer.hidden) closeDrawer(true);
+          if (!dropMenu.hidden) closeDropdown(true);
+        }
+      });
+
+      applyLang("id");
+    })();
+  </script>
+</body>
+</html>
