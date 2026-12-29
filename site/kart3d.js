@@ -27,13 +27,13 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 // Curated mid-distance camera poses (kart length along X [-0.91,+0.91], front=+X, engine=+Z, Y up, tires on y=0)
 const CHAPTER_POSES = [
   // 01 / SASIS OD 32 MM - Front-right 3/4 heroic angle (blueprint -> solid reveal)
-  { pos: new Vector3(2.12, 0.92, 1.92), target: new Vector3(0.04, 0.25, 0.0) },
-  // 02 / BEMPER KELILING HDPE - Low side-front 3/4 orbit showcasing wrap-around HDPE bumper
-  { pos: new Vector3(1.52, 0.50, 2.34), target: new Vector3(0.08, 0.19, 0.05) },
+  { pos: new Vector3(2.34, 1.00, 2.12), target: new Vector3(0.02, 0.24, 0.0) },
+  // 02 / BEMPER KELILING HDPE - Low side-front 3/4 orbit showcasing full wrap-around HDPE bumper
+  { pos: new Vector3(1.88, 0.56, 2.74), target: new Vector3(0.02, 0.20, 0.02) },
   // 03 / MESIN HONDA & AXLE 30 MM - Smooth rear-right 3/4 orbit spotlighting Honda engine & rear axle
-  { pos: new Vector3(-2.08, 0.86, 2.06), target: new Vector3(-0.24, 0.24, 0.10) },
+  { pos: new Vector3(-2.38, 0.92, 2.34), target: new Vector3(-0.14, 0.24, 0.06) },
   // 04 / SIAP ARMADA RENTAL - Elevated top-3/4 studio overview
-  { pos: new Vector3(1.38, 2.02, 2.02), target: new Vector3(0.0, 0.16, 0.0) }
+  { pos: new Vector3(1.54, 2.18, 2.22), target: new Vector3(0.0, 0.16, 0.0) }
 ];
 
 function createContactShadowTexture() {
@@ -46,15 +46,14 @@ function createContactShadowTexture() {
 
   ctx.clearRect(0, 0, size, size);
 
-  // Soft outer studio contact shadow matching kart footprint (wider in X, narrower in Z)
   const drawEllipse = (cx, cy, rx, ry, alpha) => {
     ctx.save();
     ctx.translate(cx, cy);
     ctx.scale(rx, ry);
-    const g = ctx.createRadialGradient(0, 0, 0.12, 0, 0, 1);
-    g.addColorStop(0, `rgba(4, 10, 20, ${alpha})`);
-    g.addColorStop(0.55, `rgba(4, 10, 20, ${alpha * 0.45})`);
-    g.addColorStop(1, "rgba(4, 10, 20, 0)");
+    const g = ctx.createRadialGradient(0, 0, 0.1, 0, 0, 1);
+    g.addColorStop(0, `rgba(6, 12, 24, ${alpha})`);
+    g.addColorStop(0.5, `rgba(6, 12, 24, ${alpha * 0.52})`);
+    g.addColorStop(1, "rgba(6, 12, 24, 0)");
     ctx.fillStyle = g;
     ctx.beginPath();
     ctx.arc(0, 0, 1, 0, Math.PI * 2);
@@ -62,13 +61,14 @@ function createContactShadowTexture() {
     ctx.restore();
   };
 
-  // Main chassis ambient occlusion underbody shadow
-  drawEllipse(256, 256, 212, 162, 0.46);
-  // Four tire contact patches (front +X right side of texture, rear -X left side)
-  drawEllipse(345, 166, 46, 28, 0.55);
-  drawEllipse(345, 346, 46, 28, 0.55);
-  drawEllipse(152, 152, 54, 34, 0.62);
-  drawEllipse(152, 360, 54, 34, 0.62);
+  // Soft outer studio AO under full bumper & chassis footprint
+  drawEllipse(256, 256, 224, 174, 0.54);
+  drawEllipse(256, 256, 186, 134, 0.42);
+  // Crisp grounded tire contact patches (front +X right side, rear -X left side)
+  drawEllipse(346, 164, 50, 30, 0.82);
+  drawEllipse(346, 348, 50, 30, 0.82);
+  drawEllipse(150, 148, 58, 36, 0.88);
+  drawEllipse(150, 364, 58, 36, 0.88);
 
   const tex = new CanvasTexture(c);
   tex.colorSpace = SRGBColorSpace;
@@ -109,15 +109,15 @@ function tunePartMaterial(mat) {
     mat.metalness = 0.78;
     mat.envMapIntensity = 1.25;
   } else if (max <= 0.036) {
-    // Matte black HDPE bumper, rubber slick tires, bucket seat
-    mat.roughness = 0.86;
-    mat.metalness = 0.04;
-    mat.envMapIntensity = 0.55;
+    // Matte black HDPE bumper, rubber slick tires, bucket seat (subtle sheen so rim light separates edge)
+    mat.roughness = 0.78;
+    mat.metalness = 0.06;
+    mat.envMapIntensity = 0.68;
   } else {
     // Dark gunmetal wheel rims, brackets, steering plate
-    mat.roughness = 0.42;
-    mat.metalness = 0.52;
-    mat.envMapIntensity = 0.95;
+    mat.roughness = 0.40;
+    mat.metalness = 0.54;
+    mat.envMapIntensity = 0.98;
   }
   mat.needsUpdate = true;
 }
@@ -166,6 +166,7 @@ export function mountKart3D(sectionEl) {
   let rafId = 0;
   let needsRender = true;
   let loaded = false;
+  let kartRadius = 1.08;
 
   const isFinePointer = window.matchMedia?.("(hover: hover) and (pointer: fine)").matches;
   const getDpr = () => Math.min(window.devicePixelRatio || 1, 1.5);
@@ -177,7 +178,7 @@ export function mountKart3D(sectionEl) {
   renderer.setClearColor(0x000000, 0);
 
   const scene = new Scene();
-  const camera = new PerspectiveCamera(35, 16 / 10, 0.1, 30);
+  const camera = new PerspectiveCamera(34, 16 / 10, 0.1, 30);
 
   // Studio IBL reflections via RoomEnvironment (bundled locally in Three.js, zero CDN)
   const pmrem = new PMREMGenerator(renderer);
@@ -185,25 +186,27 @@ export function mountKart3D(sectionEl) {
   scene.environment = envRT.texture;
   pmrem.dispose();
 
-  // Studio lighting rig tuned per theme (Light bright studio vs Dark carbon studio + Racing Pink rim)
-  const ambientLight = new AmbientLight(0xffffff, 0.55);
+  // Studio lighting rig tuned per theme (Light bright studio vs Dark carbon studio + dual cool/Racing Pink rim)
+  const ambientLight = new AmbientLight(0xffffff, 0.58);
   const keyLight = new DirectionalLight(0xfffcf5, 1.9);
   keyLight.position.set(3.5, 5.2, 3.8);
-  const fillLight = new DirectionalLight(0xdbeafe, 0.85);
-  fillLight.position.set(-3.6, 2.6, 2.2);
-  const rimLight = new DirectionalLight(0xd9166f, 0.0);
-  rimLight.position.set(-3.2, 1.9, -2.8);
-  scene.add(ambientLight, keyLight, fillLight, rimLight);
+  const fillLight = new DirectionalLight(0xdbeafe, 0.95);
+  fillLight.position.set(-3.6, 2.6, 2.4);
+  const rimCoolLight = new DirectionalLight(0x93c5fd, 0.0);
+  rimCoolLight.position.set(-3.4, 2.3, -2.6);
+  const rimPinkLight = new DirectionalLight(0xd9166f, 0.0);
+  rimPinkLight.position.set(-2.8, 1.35, 2.7);
+  scene.add(ambientLight, keyLight, fillLight, rimCoolLight, rimPinkLight);
 
   // Soft baked ground contact shadow plane sitting cleanly at y = 0.002
   const shadowTex = createContactShadowTexture();
   const shadowMat = new MeshBasicMaterial({
     map: shadowTex,
     transparent: true,
-    opacity: 0.42,
+    opacity: 0.58,
     depthWrite: false
   });
-  const shadowPlane = new Mesh(new PlaneGeometry(2.45, 1.88), shadowMat);
+  const shadowPlane = new Mesh(new PlaneGeometry(2.55, 1.98), shadowMat);
   shadowPlane.rotation.x = -Math.PI / 2;
   shadowPlane.position.set(0, 0.002, 0);
   scene.add(shadowPlane);
@@ -218,7 +221,7 @@ export function mountKart3D(sectionEl) {
   const wireMaterial = new LineBasicMaterial({
     color: 0x0f172a,
     transparent: true,
-    opacity: 0.82,
+    opacity: 0.90,
     depthWrite: false
   });
   wireMaterials.push(wireMaterial);
@@ -238,16 +241,17 @@ export function mountKart3D(sectionEl) {
   function applyTheme() {
     const isDark = document.documentElement.getAttribute("data-theme") === "dark";
     if (isDark) {
-      wireMaterial.color.setHex(0x94a3b8);
-      ambientLight.intensity = 0.42;
-      keyLight.intensity = 1.85;
+      wireMaterial.color.setHex(0x93c5fd);
+      ambientLight.intensity = 0.46;
+      keyLight.intensity = 1.9;
       keyLight.color.setHex(0xf8fafc);
-      fillLight.intensity = 0.75;
-      fillLight.color.setHex(0x93c5fd);
-      rimLight.color.setHex(0xd9166f);
-      rimLight.intensity = 1.65;
-      shadowMat.opacity = 0.68;
-      renderer.toneMappingExposure = 1.06;
+      fillLight.intensity = 1.05;
+      fillLight.color.setHex(0xbfdbfe);
+      rimCoolLight.intensity = 2.1;
+      rimPinkLight.color.setHex(0xd9166f);
+      rimPinkLight.intensity = 2.45;
+      shadowMat.opacity = 0.85;
+      renderer.toneMappingExposure = 1.08;
     } else {
       wireMaterial.color.setHex(0x0f172a);
       ambientLight.intensity = 0.68;
@@ -255,9 +259,10 @@ export function mountKart3D(sectionEl) {
       keyLight.color.setHex(0xffffff);
       fillLight.intensity = 0.95;
       fillLight.color.setHex(0xe2e8f0);
-      rimLight.color.setHex(0x0a3d8f);
-      rimLight.intensity = 0.45;
-      shadowMat.opacity = 0.38;
+      rimCoolLight.intensity = 0.45;
+      rimPinkLight.color.setHex(0x0a3d8f);
+      rimPinkLight.intensity = 0.35;
+      shadowMat.opacity = 0.58;
       renderer.toneMappingExposure = 1.12;
     }
     needsRender = true;
@@ -265,11 +270,11 @@ export function mountKart3D(sectionEl) {
   }
 
   function applyBlueprintBlend(progress) {
-    // Chapter 01 (0.0 -> 0.26): technical CAD wireframe overlay smoothly transitions to satin PBR solid
-    const t = MathUtils.clamp(progress / 0.26, 0, 1);
+    // Chapter 01 (0.0 -> 0.28): crisp CAD wireframe & translucent fairings revealing OD 32 mm frame -> solid PBR
+    const t = MathUtils.clamp(progress / 0.28, 0, 1);
     const smoothT = t * t * (3 - 2 * t);
-    const wireOpacity = MathUtils.lerp(0.84, 0.0, smoothT);
-    const solidOpacity = MathUtils.lerp(0.56, 1.0, smoothT);
+    const wireOpacity = MathUtils.lerp(0.90, 0.0, smoothT);
+    const solidOpacity = MathUtils.lerp(0.46, 1.0, smoothT);
     const quantized = Math.round(smoothT * 100);
     if (quantized === solidBlendState) return;
     solidBlendState = quantized;
@@ -296,7 +301,7 @@ export function mountKart3D(sectionEl) {
     renderer.setPixelRatio(getDpr());
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    camera.fov = w / h < 1.15 ? 40 : 34;
+    camera.fov = w / h < 1.2 ? 38 : 34;
     camera.updateProjectionMatrix();
     needsRender = true;
     if (loaded) renderFrame();
@@ -305,11 +310,17 @@ export function mountKart3D(sectionEl) {
   function updateCamera() {
     samplePose(currentProgress, camPos, camTarget);
 
-    // Responsive distance pull-back on narrow/portrait frames so kart never clips
-    const aspect = camera.aspect || 1.6;
-    const distScale = aspect < 0.95 ? 1.30 : aspect < 1.25 ? 1.22 : 1.0;
+    offsetVec.copy(camPos).sub(camTarget);
 
-    offsetVec.copy(camPos).sub(camTarget).multiplyScalar(distScale);
+    // Aspect-aware bounding-sphere hFOV framing so rear HDPE bumper & front wheels never clip at any aspect
+    const aspect = Math.max(0.5, camera.aspect || 1.6);
+    const vFovRad = MathUtils.degToRad(camera.fov);
+    const hFovRad = 2 * Math.atan(Math.tan(vFovRad / 2) * aspect);
+    const minDistHoriz = (kartRadius / Math.sin(hFovRad / 2)) * 1.18;
+    const minDistVert = ((kartRadius * 0.66) / Math.sin(vFovRad / 2)) * 1.12;
+    const baseDist = offsetVec.length();
+    const fitDist = Math.max(baseDist, minDistHoriz, minDistVert);
+    offsetVec.setLength(fitDist);
 
     // Subtle +-3 deg desktop pointer-tilt parallax (never allows zoom or pan)
     if (Math.abs(currentTiltX) > 1e-4 || Math.abs(currentTiltY) > 1e-4) {
@@ -321,7 +332,7 @@ export function mountKart3D(sectionEl) {
       const nz = offsetVec.x * sinY + offsetVec.z * cosY;
       offsetVec.x = nx;
       offsetVec.z = nz;
-      offsetVec.y = Math.max(0.26, offsetVec.y + pitch * offsetVec.length() * 0.45);
+      offsetVec.y = Math.max(0.28, offsetVec.y + pitch * offsetVec.length() * 0.42);
     }
 
     camera.position.copy(camTarget).add(offsetVec);
@@ -472,13 +483,16 @@ export function mountKart3D(sectionEl) {
         }
         const model = gltf.scene;
 
-        // Guarantee exact horizontal centering at (0,0) and tires resting on y=0
+        // Guarantee exact horizontal centering at (0,0), tires resting on y=0, and exact bounding radius
         model.updateMatrixWorld(true);
         const box = new Box3().setFromObject(model);
         const center = box.getCenter(new Vector3());
+        const size = box.getSize(new Vector3());
         model.position.x -= center.x;
         model.position.z -= center.z;
         model.position.y -= box.min.y;
+        // Effective horizontal half-extent radius for crisp hFOV framing without excessive whitespace
+        kartRadius = Math.min(1.12, Math.hypot(size.x * 0.5, size.z * 0.46));
 
         model.traverse((obj) => {
           if (!obj.isMesh) return;
@@ -491,7 +505,7 @@ export function mountKart3D(sectionEl) {
           });
 
           // Crisp architectural wireframe edge overlay for blueprint -> solid transition
-          const edges = new EdgesGeometry(obj.geometry, 28);
+          const edges = new EdgesGeometry(obj.geometry, 26);
           disposableGeoms.push(edges);
           const lines = new LineSegments(edges, wireMaterial);
           lines.renderOrder = 2;
@@ -503,6 +517,7 @@ export function mountKart3D(sectionEl) {
         applyTheme();
         resize();
         renderFrame();
+        requestAnimationFrame(() => resize());
         sectionEl.classList.add("is-3d-ready");
         sectionEl.setAttribute("data-3d-state", "ready");
         resolveReady(true);

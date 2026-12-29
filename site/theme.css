@@ -1387,6 +1387,7 @@ button {
 
 /* Scroll-Driven 3D Kart Architecture Stage (Dual-Theme Light & Dark Studio Parity) */
 .kart3d-section {
+  --header-h: 77px;
   background-color: var(--bg-canvas);
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -1455,18 +1456,19 @@ button {
 
 .kart3d-stage-col {
   position: sticky;
-  top: 96px;
+  top: calc(var(--header-h) + 24px);
   z-index: 2;
 }
 
 .kart3d-stage-box {
   position: relative;
   width: 100%;
-  height: clamp(420px, 66svh, 600px);
+  height: clamp(420px, calc(100svh - var(--header-h) - 56px), 580px);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   background: radial-gradient(ellipse 80% 62% at 50% 72%, #FFFFFF 0%, #F5F5F0 68%, #ECECE6 100%);
   overflow: hidden;
+  contain: layout paint;
   user-select: none;
 }
 
@@ -1562,8 +1564,9 @@ button {
   z-index: 3;
   margin: 0;
   padding: 6px 10px;
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  background-color: rgba(255, 255, 255, 0.84);
+  background-color: rgba(255, 255, 255, 0.86);
   color: var(--text-secondary);
   font-size: 12px;
   line-height: 1.4;
@@ -1573,7 +1576,8 @@ button {
 }
 
 :root[data-theme="dark"] .kart3d-disclaimer {
-  background-color: rgba(8, 17, 31, 0.78);
+  background-color: rgba(8, 17, 31, 0.82);
+  border-color: rgba(248, 250, 252, 0.16);
   color: #CBD5E1;
 }
 
@@ -1581,7 +1585,7 @@ button {
   display: flex;
   flex-direction: column;
   gap: 20px;
-  padding-block: 12px 24px;
+  padding-block: 12px clamp(180px, 30svh, 280px);
 }
 
 .kart3d-chapter {
@@ -1637,6 +1641,10 @@ button {
 }
 
 @media (max-width: 1023px), (orientation: portrait) and (max-width: 1180px) {
+  .kart3d-section {
+    --header-h: 65px;
+  }
+
   .kart3d-layout {
     grid-template-columns: 1fr;
     gap: 18px;
@@ -1644,7 +1652,7 @@ button {
 
   .kart3d-stage-col {
     position: sticky;
-    top: 66px;
+    top: calc(var(--header-h) + 2px);
     z-index: 6;
     background-color: var(--bg-canvas);
     padding-bottom: 6px;

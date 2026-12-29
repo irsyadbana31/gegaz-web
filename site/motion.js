@@ -165,10 +165,12 @@ function setupKart3D() {
     startLoad();
   }
 
+  const lastChapter = chapters[chapters.length - 1];
   const st = ScrollTrigger.create({
     trigger: chaptersWrap,
-    start: "top 58%",
-    end: "bottom 58%",
+    start: () => (window.innerWidth <= 1023 ? "top 62%" : "top 54%"),
+    endTrigger: lastChapter,
+    end: () => (window.innerWidth <= 1023 ? "bottom 68%" : "center 52%"),
     scrub: 0.6,
     invalidateOnRefresh: true,
     onUpdate: (self) => {
