@@ -1,4 +1,11 @@
 # GEGAZ Karting | Handover and verification ledger
+**29 December 2026 · main · Light Home hero**
+
+Based on `cb56c00`. The unfiltered photo fades to white with separate desktop and mobile gradients. Light mode uses the portrait overlap on all screens to keep the kicker legible. The CTA, HUD and typography overrides are local to Home. The floating header and dark rules are unchanged.
+
+- Production build and checks passed. Chromium CDP at 375×812, 768×1024 and 1440×900 showed no console errors or horizontal overflow in either theme. The scrolled Light header was white. Minimum sampled Light hero text contrast was 4.89:1. Local Lighthouse Accessibility scored 100.
+- Desktop and tablet Dark screenshots matched the baseline pixel for pixel. An initial mobile comparison showed different font rendering in the secondary CTA.
+
 **29 December 2026 · main · Square app icons and channel links**
 
 Based on `e456d94`. The approved dark-v2 logo is centered on #08111F with approximately 6% horizontal padding. The shared head declares the multi-size ICO (16, 32, 48), 32 and 48 px PNG favicons, 180 px Apple touch icon, theme color and standalone manifest with 192 and 512 px icons. Vite copies all seven public files. The production checker validates their dimensions and references.

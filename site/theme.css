@@ -1208,6 +1208,63 @@ button {
   white-space: nowrap;
 }
 
+/* Keep the light palette local to the Home hero. */
+:root:not([data-theme="dark"]) .hero-cinema {
+  --text-primary: #0B1220;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  background-color: #FFFFFF;
+  color: var(--text-primary);
+}
+
+/* Keep the kicker over the near-white end of the fade at every aspect ratio. */
+:root:not([data-theme="dark"]) .hero-media-stage {
+  margin-bottom: clamp(-48px, -4svh, -24px);
+}
+
+:root:not([data-theme="dark"]) .hero-img { filter: none; }
+
+:root:not([data-theme="dark"]) .hero-scrim {
+  background: linear-gradient(to bottom,
+    rgba(8,17,31,.22) 0%, rgba(8,17,31,0) 26%,
+    rgba(255,255,255,0) 56%, rgba(255,255,255,.34) 70%,
+    rgba(255,255,255,.78) 84%, rgba(255,255,255,.96) 94%, #FFFFFF 100%);
+}
+
+@media (max-width: 680px) {
+  :root:not([data-theme="dark"]) .hero-scrim {
+    background: linear-gradient(to bottom,
+      rgba(8,17,31,.20) 0%, rgba(8,17,31,0) 28%,
+      rgba(255,255,255,0) 60%, rgba(255,255,255,.42) 76%,
+      rgba(255,255,255,.86) 89%, #FFFFFF 100%);
+  }
+}
+
+:root:not([data-theme="dark"]) .hero-cinema .hero-kicker { color: #B8105C; }
+:root:not([data-theme="dark"]) .hero-h1 { color: var(--text-primary); }
+:root:not([data-theme="dark"]) .hero-cinema .hero-sub { color: var(--text-secondary); }
+
+:root:not([data-theme="dark"]) .hero-cinema .btn-glass {
+  background-color: rgba(255, 255, 255, 0.92);
+  color: var(--text-primary);
+  border-color: #CBD5E1;
+}
+
+:root:not([data-theme="dark"]) .hero-cinema .btn-glass:hover {
+  background-color: #F8FAFC;
+  border-color: var(--text-primary);
+}
+
+:root:not([data-theme="dark"]) .hero-hud {
+  background-color: rgba(255, 255, 255, 0.96);
+  border-block: 1px solid var(--border-subtle);
+}
+
+:root:not([data-theme="dark"]) .hero-hud .tele-cell { border-color: var(--border-subtle); }
+:root:not([data-theme="dark"]) .hero-hud .tele-label { color: var(--text-muted); }
+:root:not([data-theme="dark"]) .hero-hud .tele-val { color: var(--text-primary); }
+:root:not([data-theme="dark"]) .hero-hud .tele-val--accent { color: var(--spot-marker); }
+
 /* Stage 3: Kinetic Oversized Typography Marquee Band */
 .kinetic-ribbon {
   overflow: clip;
