@@ -4589,3 +4589,56 @@ html:has(.lightbox[open]) { overflow: hidden; }
 [data-theme="dark"] .manifesto-row::after { border-color: #CBD5E1; opacity: .8; }
 [data-theme="dark"] .story-swipe-hint { color: #FF83B8; }
 [data-theme="dark"] .footer-bottom { color: #B9C8DB; }
+
+/* Shared channel marks and touch targets */
+.channel-symbols {
+  position: absolute;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.channel-icon {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  color: currentColor;
+}
+
+.channel-link,
+.social-row,
+.social-row a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.channel-link {
+  min-height: 44px;
+  min-width: 0;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.channel-link > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.social-row a {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--text-primary);
+  background-color: var(--bg-raised);
+  transition: color 150ms var(--ease-out);
+}
+
+.footer-desc + .social-row { margin-top: 16px; }
+
+.social-row a:is(:hover, :focus-visible),
+.channel-link:is(:hover, :focus-visible) .channel-icon {
+  color: var(--spot-marker);
+}
+.drawer-foot .social-row { margin-top: 12px; justify-content: center; }

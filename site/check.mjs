@@ -63,6 +63,27 @@ assert.equal(products.match(/class="spec-table /g)?.length, 4);
 assert.equal(products.match(/data-i18n="thStatus"/g)?.length, 1, 'Only table 01 keeps Note column');
 assert.equal(products.match(/data-i18n="stConf"/g)?.length || 0, 0);
 assert.equal(products.match(/data-i18n="stEst"/g)?.length, 2);
+const iconSizes = {
+  'favicon-32x32.png': 32, 'favicon-48x48.png': 48,
+  'apple-touch-icon.png': 180, 'icon-192.png': 192, 'icon-512.png': 512
+};
+for (const [file, size] of Object.entries(iconSizes)) {
+  const { format, width, height } = await sharp('dist/' + file).metadata();
+  assert.deepEqual([format, width, height], ['png', size, size], file);
+}
+const ico = readFileSync('dist/favicon.ico');
+assert.equal(ico.readUInt16LE(4), 3);
+for (const [i, size] of [16, 32, 48].entries()) {
+  const entry = 6 + i * 16;
+  assert.deepEqual([ico[entry], ico[entry + 1]], [size, size], 'favicon.ico frame');
+}
+const manifest = JSON.parse(read('dist/site.webmanifest'));
+assert.deepEqual(manifest.icons.map(icon => icon.src), ['/icon-192.png', '/icon-512.png']);
+for (const [path, html] of pages) {
+  for (const file of ['favicon.ico', 'favicon-32x32.png', 'favicon-48x48.png', 'apple-touch-icon.png', 'site.webmanifest']) {
+    assert(html.includes('href="/' + file + '"'), path + ' missing ' + file);
+  }
+}
 const cover = await sharp('dist/og-cover.jpg').metadata();
 assert.deepEqual([cover.format, cover.width, cover.height], ['jpeg', 1200, 630]);
 assert.equal(read('dist/_headers'), read('public/_headers'));

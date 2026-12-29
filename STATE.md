@@ -1,4 +1,12 @@
 # GEGAZ Karting | Handover and verification ledger
+**29 December 2026 · main · Square app icons and channel links**
+
+Based on `e456d94`. The approved dark-v2 logo is centered on #08111F with approximately 6% horizontal padding. The shared head declares the multi-size ICO (16, 32, 48), 32 and 48 px PNG favicons, 180 px Apple touch icon, theme color and standalone manifest with 192 and 512 px icons. Vite copies all seven public files. The production checker validates their dimensions and references.
+
+The shared layout defines six inline SVG symbols that inherit link color. The footer includes labeled contact links and 44 px social buttons below the brand description. The mobile drawer and Contact direct channels use the same social destinations. The verified URLs and handles are unchanged.
+
+- Production build and checks passed. Chromium covered all five routes at 375x812 and Contact at 768x1024 and 1440x900. Playwright WebKit covered Contact at iPhone 15 Pro dimensions. Both themes and languages were exercised, including the drawer, with zero console errors, failed requests, document overflow or visible mobile tap targets below 44 px. Minimum measured default icon contrast was 4.89:1. Hover colors matched Racing Pink in both themes.
+
 **29 December 2026 · main · Swipe deck and hardware tabs**
 
 Based on `8eac347`. Home uses native proximity snapping, contained horizontal overscroll and opacity-only card emphasis. A single animation frame reads the nearest card center and only updates the rail when the active step changes. The final 8 px select step 05, and its button scrolls to the end. A scrollend listener reconciles the final position. Products hides the previous hardware panel immediately and fades in only the selected panel.

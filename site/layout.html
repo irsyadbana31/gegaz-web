@@ -60,11 +60,41 @@
   <meta property="og:image:type" content="image/jpeg">
   <meta name="twitter:image" content="{{image}}">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/webp" href="/images/logo/GEGAZ_KART_Logo_transparent.webp">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#08111F">
   <link rel="stylesheet" href="/theme.css">
   <script type="module" blocking="render" src="/main.js"></script>
 </head>
 <body>
+  <svg class="channel-symbols" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false">
+    <symbol id="icon-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <rect x="3" y="3" width="18" height="18" rx="5"/>
+      <circle cx="12" cy="12" r="4.25"/>
+      <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="icon-youtube" viewBox="0 0 24 24" fill="currentColor">
+      <path fill-rule="evenodd" d="M12 4.5c-2.8 0-5.8.1-7.5.4A3.4 3.4 0 0 0 1.8 7.6a27 27 0 0 0 0 8.8 3.4 3.4 0 0 0 2.7 2.7c1.7.3 4.7.4 7.5.4s5.8-.1 7.5-.4a3.4 3.4 0 0 0 2.7-2.7 27 27 0 0 0 0-8.8 3.4 3.4 0 0 0-2.7-2.7c-1.7-.3-4.7-.4-7.5-.4ZM10 8.5v7l6-3.5Z"/>
+    </symbol>
+    <symbol id="icon-facebook" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M22 12a10 10 0 1 0-11.6 9.87V15H7.9v-3h2.5V9.8c0-2.55 1.5-4 3.85-4 .85 0 1.68.08 2.45.22v2.7h-1.45c-1.2 0-1.65.69-1.65 1.6V12h2.98l-.48 3h-2.5v6.87A10 10 0 0 0 22 12Z"/>
+    </symbol>
+    <symbol id="icon-whatsapp" viewBox="0 0 24 24" fill="currentColor">
+      <path fill="none" stroke="currentColor" stroke-width="1.9" d="M3 21.2 4.3 16.6A9.2 9.2 0 1 1 7.6 20Z"/>
+      <path d="M9.6 7.3c-.2-.5-.5-.5-1.2-.5-.6 0-1.8 1.2-1.8 2.9 0 2.3 3.6 6.7 7.6 7.4 1.6.3 3.1-.8 3.2-2.2.1-.6 0-.7-.4-.9l-2.3-1.1c-.4-.2-.6-.1-.8.2l-1 1.2c-1.6-.7-2.7-1.7-3.5-3.1l.9-1.2c.2-.3.2-.5.1-.8Z"/>
+    </symbol>
+    <symbol id="icon-maps" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M20 10c0 5.4-8 12-8 12S4 15.4 4 10a8 8 0 1 1 16 0Z"/>
+      <circle cx="12" cy="10" r="2.8"/>
+    </symbol>
+    <symbol id="icon-email" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <rect x="2.5" y="5" width="19" height="14" rx="1.5"/>
+      <path d="m3 6 9 7 9-7"/>
+    </symbol>
+  </svg>
   <a class="skip-link" href="#main-content" data-i18n="skip">Langsung ke konten utama</a>
 
   <div class="site-preloader" id="site-preloader" aria-hidden="true">
@@ -175,6 +205,11 @@
     </nav>
     <div class="drawer-foot">
       <a class="btn-primary" data-wa="general" href="https://wa.me/6281511977397?text=Halo%20GEGAZ%20Karting%2C%20saya%20ingin%20menanyakan%20informasi%20unit%20dan%20penawaran%20harga." target="_blank" rel="noopener noreferrer" data-i18n="headerCta">Minta Penawaran</a>
+      <div class="social-row">
+        <a href="https://www.instagram.com/gegazkarting/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg class="channel-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-instagram"/></svg></a>
+        <a href="https://www.youtube.com/@gegazkarting2753" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg class="channel-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-youtube"/></svg></a>
+        <a href="https://www.facebook.com/gegazmanufactura/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg class="channel-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-facebook"/></svg></a>
+      </div>
     </div>
   </dialog>
 
@@ -189,6 +224,11 @@
             <img sizes="180px" class="footer-logo logo-dark" src="/images/logo/GEGAZ_KART_Logo_dark-v2.webp" alt="GEGAZ Karting" width="1200" height="520" loading="lazy" decoding="async">
           </a>
           <p class="footer-desc" data-i18n="footDesc">PT GEGAZ Gokart Manufactura (GEGAZ Karting). Manufaktur gokart sejak 2009, paket sirkuit siap jalan, dan armada event dari Sertajaya, Cikarang, Kab. Bekasi.</p>
+          <div class="social-row">
+            <a href="https://www.instagram.com/gegazkarting/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg class="channel-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-instagram"/></svg></a>
+            <a href="https://www.youtube.com/@gegazkarting2753" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg class="channel-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-youtube"/></svg></a>
+            <a href="https://www.facebook.com/gegazmanufactura/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg class="channel-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-facebook"/></svg></a>
+          </div>
         </div>
 
         <div>
@@ -206,10 +246,10 @@
           <h3 class="footer-heading" data-i18n="footContactHead">Kontak Langsung</h3>
           <ul class="footer-list">
             <li>
-              <a class="footer-link tabular" data-wa="general" href="https://wa.me/6281511977397?text=Halo%20GEGAZ%20Karting%2C%20saya%20ingin%20menanyakan%20informasi%20unit%20dan%20penawaran%20harga." target="_blank" rel="noopener noreferrer">WhatsApp:&nbsp;<span class="wa-num">+62 815 1197 7397</span></a>
+              <a class="footer-link channel-link tabular" data-wa="general" href="https://wa.me/6281511977397?text=Halo%20GEGAZ%20Karting%2C%20saya%20ingin%20menanyakan%20informasi%20unit%20dan%20penawaran%20harga." target="_blank" rel="noopener noreferrer"><svg class="channel-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-whatsapp"/></svg><span>WhatsApp:&nbsp;<span class="wa-num">+62 815 1197 7397</span></span></a>
             </li>
-            <li><a class="footer-link" href="mailto:icad.albanna@gegazgokart.com">icad.albanna@gegazgokart.com</a></li>
-            <li><a class="footer-link" href="mailto:antok.suryanto@gmail.com">antok.suryanto@gmail.com</a></li>
+            <li><a class="footer-link channel-link" href="mailto:icad.albanna@gegazgokart.com"><svg class="channel-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-email"/></svg><span>icad.albanna@gegazgokart.com</span></a></li>
+            <li><a class="footer-link channel-link" href="mailto:antok.suryanto@gmail.com"><svg class="channel-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-email"/></svg><span>antok.suryanto@gmail.com</span></a></li>
             <li class="footer-meta tabular" data-i18n="footHours">Senin - Sabtu, 08.00 - 17.00 WIB (Minggu tutup)</li>
           </ul>
         </div>
@@ -218,10 +258,10 @@
           <h3 class="footer-heading" data-i18n="footLocHead">Workshop &amp; Sosial</h3>
           <ul class="footer-list">
             <li class="footer-meta" data-i18n="footAddr">Sertajaya, Cikarang, Kab. Bekasi, Jawa Barat</li>
-            <li><a class="footer-link" href="https://maps.app.goo.gl/67yAuAZ6egbiyxzc6?g_st=ac" target="_blank" rel="noopener noreferrer" data-i18n="footMaps">Buka Pin Workshop di Google Maps</a></li>
-            <li><a class="footer-link" href="https://www.instagram.com/gegazkarting/" target="_blank" rel="noopener noreferrer">Instagram: @gegazkarting</a></li>
-            <li><a class="footer-link" href="https://www.youtube.com/@gegazkarting2753" target="_blank" rel="noopener noreferrer">YouTube: @gegazkarting2753</a></li>
-            <li><a class="footer-link" href="https://www.facebook.com/gegazmanufactura/" target="_blank" rel="noopener noreferrer">Facebook: gegazmanufactura</a></li>
+            <li><a class="footer-link channel-link" href="https://maps.app.goo.gl/67yAuAZ6egbiyxzc6?g_st=ac" target="_blank" rel="noopener noreferrer"><svg class="channel-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-maps"/></svg><span data-i18n="footMaps">Buka Pin Workshop di Google Maps</span></a></li>
+            <li><a class="footer-link channel-link" href="https://www.instagram.com/gegazkarting/" target="_blank" rel="noopener noreferrer"><svg class="channel-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-instagram"/></svg><span>Instagram: @gegazkarting</span></a></li>
+            <li><a class="footer-link channel-link" href="https://www.youtube.com/@gegazkarting2753" target="_blank" rel="noopener noreferrer"><svg class="channel-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-youtube"/></svg><span>YouTube: @gegazkarting2753</span></a></li>
+            <li><a class="footer-link channel-link" href="https://www.facebook.com/gegazmanufactura/" target="_blank" rel="noopener noreferrer"><svg class="channel-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-facebook"/></svg><span>Facebook: gegazmanufactura</span></a></li>
           </ul>
         </div>
       </div>

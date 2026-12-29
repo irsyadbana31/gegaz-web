@@ -44,13 +44,6 @@ async function prepareMedia(source) {
     sets.set(url, [...candidates, url + ' ' + width + 'w'].join(', '));
   }
 
-  // Keep favicon webp available in dist even when small chrome uses the SVG wordmark.
-  const favicon = '/images/logo/GEGAZ_KART_Logo_transparent.webp';
-  if (!images.has(favicon)) {
-    mkdirSync(dirname(output + favicon), { recursive: true });
-    copyFileSync('public' + favicon, output + favicon);
-  }
-
   // Mobile 4:3 hero crop from the track-ready rental kart fleet photo focused on Kart #08 and lineup.
   const hero = '/images/circuit/157-20230305_111224.webp';
   const photo = sharp('public' + hero);
@@ -75,7 +68,11 @@ export default defineConfig(async ({ isPreview }) => {
   const input = [...pages, '404'].map(page => page + '.html');
   const readLayout = () => read('layout.html');
   const sets = await prepareMedia([readLayout(), ...input.map(read)].join('\n'));
-  for (const file of ['_headers', 'og-cover.jpg']) {
+  for (const file of [
+    '_headers', 'og-cover.jpg', 'site.webmanifest', 'favicon.ico',
+    'favicon-32x32.png', 'favicon-48x48.png', 'apple-touch-icon.png',
+    'icon-192.png', 'icon-512.png'
+  ]) {
     copyFileSync('public/' + file, output + '/' + file);
   }
   writeFileSync(output + '/robots.txt', 'User-agent: *\nAllow: /\nSitemap: ' + origin + '/sitemap.xml\n');
