@@ -4,6 +4,7 @@ import Lenis from "lenis";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const CINEMA_QUERY = "(min-width: 1024px) and (orientation: landscape) and (hover: hover) and (pointer: fine)";
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const REVEAL_SELECTOR = ".section-head, .split-row, .closing-inner, .pillars-grid, .turnkey-banner, .location-card";
 const PARALLAX_SELECTOR = [
@@ -72,7 +73,7 @@ function runHeroEntrance() {
   const heading = document.querySelector(".hero-h1");
   const hero = heading?.closest(".masthead-hero");
   const heroImg = hero?.querySelector(".hero-photo-wrap img");
-  if (!heading || !hero || reduced.matches) return;
+  if (!heading || !hero || reduced.matches || !matchMedia(CINEMA_QUERY).matches) return;
 
   if (heroImg && scrollY < innerHeight) {
     gsap.fromTo(
@@ -185,127 +186,129 @@ function setupBuildStory() {
 
   mm = gsap.matchMedia();
 
-  // Desktop & Tablet: sticky 100svh scrubbed cinema stage with plateau holds
-  mm.add("(min-width: 768px)", () => {
-    track.classList.add("is-scrubbed");
-    track.classList.remove("is-mobile-flow");
+  mm.add({ isCinema: CINEMA_QUERY, all: "all" }, (context) => {
+    if (context.conditions.isCinema) {
+      // Desktop landscape fine-pointer: sticky scrubbed cinema stage with plateau holds
+      track.classList.add("is-scrubbed");
+      track.classList.remove("is-mobile-flow");
 
-    // Initialize stacking order and starting clip states
-    scenes.forEach((scene, i) => {
-      scene.style.zIndex = String(i + 1);
-      if (i === 0) {
-        gsap.set(scene, { clipPath: "inset(0% 0% 0% 0%)" });
-      } else {
-        gsap.set(scene, { clipPath: "inset(100% 0% 0% 0%)" });
-      }
-      const wipe = scene.querySelector("[data-story-wipe]");
-      if (wipe) gsap.set(wipe, { clipPath: "inset(0% 100% 0% 0%)" });
-      const wipeLine = scene.querySelector("[data-story-wipe-line]");
-      if (wipeLine) gsap.set(wipeLine, { xPercent: 0, opacity: 0 });
-      const baseImg = scene.querySelector(".story-media-base img");
-      if (baseImg) gsap.set(baseImg, { scale: i === 0 ? 1.04 : 1.06 });
-      const wipeImg = wipe?.querySelector("img");
-      if (wipeImg) gsap.set(wipeImg, { scale: 1.05 });
-    });
+      const stage = track.querySelector(".story-sticky-stage");
 
-    // 5 normalized chapters [0..5] with reading plateaus and mid-scene wipes
-    const tl = gsap.timeline({
-      defaults: { ease: "power2.inOut" },
-      scrollTrigger: {
-        trigger: track,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: 0.35,
-        invalidateOnRefresh: true,
-        onUpdate: self => {
-          const total = self.progress * scenes.length;
-          const idx = Math.min(scenes.length - 1, Math.floor(total));
-          const local = total - idx;
-          setActiveStep(idx, local);
+      // Initialize stacking order and starting clip states
+      scenes.forEach((scene, i) => {
+        scene.style.zIndex = String(i + 1);
+        if (i === 0) {
+          gsap.set(scene, { clipPath: "inset(0% 0% 0% 0%)" });
+        } else {
+          gsap.set(scene, { clipPath: "inset(100% 0% 0% 0%)" });
         }
-      }
-    });
-
-    scenes.forEach((scene, i) => {
-      const start = i;
-      const baseImg = scene.querySelector(".story-media-base img");
-      const wipe = scene.querySelector("[data-story-wipe]");
-      const wipeLine = scene.querySelector("[data-story-wipe-line]");
-      const wipeImg = wipe?.querySelector("img");
-
-      if (i === 0) {
-        if (baseImg) tl.to(baseImg, { scale: 1, duration: 0.7, ease: "none" }, 0);
-        // Hold plateau through 1.0
-        tl.to({}, { duration: 0.3 }, 0.7);
-      } else {
-        // Reveal scene via vertical clip wipe
-        tl.to(scene, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.24, ease: "power2.out" }, start);
-        if (baseImg) tl.to(baseImg, { scale: 1, duration: 0.32, ease: "power2.out" }, start);
-        // Reading plateau: 0.24 -> 0.48
-        if (wipe) {
-          tl.to(wipe, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.28, ease: "power2.inOut" }, start + 0.48);
-          if (wipeLine) {
-            tl.fromTo(wipeLine, { xPercent: 0 }, { xPercent: 100, duration: 0.28, ease: "power2.inOut" }, start + 0.48);
-            tl.to(wipeLine, { opacity: 0.75, duration: 0.04, ease: "none" }, start + 0.48);
-            tl.to(wipeLine, { opacity: 0, duration: 0.04, ease: "none" }, start + 0.72);
-          }
-          if (wipeImg) tl.to(wipeImg, { scale: 1, duration: 0.3, ease: "power2.out" }, start + 0.48);
-        }
-        // Hold final plateau through start + 1.0
-        tl.to({}, { duration: 0.24 }, start + 0.76);
-      }
-    });
-
-    const st = tl.scrollTrigger;
-    setActiveStep(0, 0.15);
-
-    const onJump = idx => {
-      if (!st) return;
-      const targetProgress = Math.min(0.96, (idx + 0.38) / scenes.length);
-      const y = st.start + (st.end - st.start) * targetProgress;
-      if (lenis) lenis.scrollTo(y, { duration: 0.75 });
-      else window.scrollTo({ top: y, behavior: "smooth" });
-    };
-
-    const listeners = jumpBtns.map((btn, idx) => {
-      const onClick = () => onJump(idx);
-      const onKey = e => {
-        let next = null;
-        if (e.key === "ArrowRight") next = (idx + 1) % jumpBtns.length;
-        else if (e.key === "ArrowLeft") next = (idx - 1 + jumpBtns.length) % jumpBtns.length;
-        else if (e.key === "Home") next = 0;
-        else if (e.key === "End") next = jumpBtns.length - 1;
-        if (next !== null) {
-          e.preventDefault();
-          jumpBtns[next].focus();
-          onJump(next);
-        }
-      };
-      btn.addEventListener("click", onClick);
-      btn.addEventListener("keydown", onKey);
-      return () => {
-        btn.removeEventListener("click", onClick);
-        btn.removeEventListener("keydown", onKey);
-      };
-    });
-
-    return () => {
-      listeners.forEach(off => off());
-      track.classList.remove("is-scrubbed");
-      scenes.forEach(scene => {
-        scene.style.zIndex = "";
-        gsap.set(scene, { clearProps: "clipPath" });
         const wipe = scene.querySelector("[data-story-wipe]");
-        if (wipe) gsap.set(wipe, { clearProps: "clipPath" });
+        if (wipe) gsap.set(wipe, { clipPath: "inset(0% 100% 0% 0%)" });
         const wipeLine = scene.querySelector("[data-story-wipe-line]");
-        if (wipeLine) gsap.set(wipeLine, { clearProps: "transform,opacity" });
-        scene.querySelectorAll("img").forEach(img => gsap.set(img, { clearProps: "transform" }));
+        if (wipeLine) gsap.set(wipeLine, { xPercent: 0, opacity: 0 });
+        const baseImg = scene.querySelector(".story-media-base img");
+        if (baseImg) gsap.set(baseImg, { scale: i === 0 ? 1.04 : 1.06 });
+        const wipeImg = wipe?.querySelector("img");
+        if (wipeImg) gsap.set(wipeImg, { scale: 1.05 });
       });
-    };
-  });
 
-  // Mobile (< 768px): compact touch-friendly stacked flow with subtle dual-photo wipes
-  mm.add("(max-width: 767px)", () => {
+      // 5 normalized chapters [0..5] with reading plateaus and mid-scene wipes
+      const tl = gsap.timeline({
+        defaults: { ease: "power2.inOut" },
+        scrollTrigger: {
+          trigger: track,
+          start: "top top",
+          end: () => "+=" + Math.max(1, track.offsetHeight - (stage?.offsetHeight || innerHeight)),
+          scrub: 0.35,
+          invalidateOnRefresh: true,
+          onUpdate: self => {
+            const total = self.progress * scenes.length;
+            const idx = Math.min(scenes.length - 1, Math.floor(total));
+            const local = total - idx;
+            setActiveStep(idx, local);
+          }
+        }
+      });
+
+      scenes.forEach((scene, i) => {
+        const start = i;
+        const baseImg = scene.querySelector(".story-media-base img");
+        const wipe = scene.querySelector("[data-story-wipe]");
+        const wipeLine = scene.querySelector("[data-story-wipe-line]");
+        const wipeImg = wipe?.querySelector("img");
+
+        if (i === 0) {
+          if (baseImg) tl.to(baseImg, { scale: 1, duration: 0.7, ease: "none" }, 0);
+          // Hold plateau through 1.0
+          tl.to({}, { duration: 0.3 }, 0.7);
+        } else {
+          // Reveal scene via vertical clip wipe
+          tl.to(scene, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.24, ease: "power2.out" }, start);
+          if (baseImg) tl.to(baseImg, { scale: 1, duration: 0.32, ease: "power2.out" }, start);
+          // Reading plateau: 0.24 -> 0.48
+          if (wipe) {
+            tl.to(wipe, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.28, ease: "power2.inOut" }, start + 0.48);
+            if (wipeLine) {
+              tl.fromTo(wipeLine, { xPercent: 0 }, { xPercent: 100, duration: 0.28, ease: "power2.inOut" }, start + 0.48);
+              tl.to(wipeLine, { opacity: 0.75, duration: 0.04, ease: "none" }, start + 0.48);
+              tl.to(wipeLine, { opacity: 0, duration: 0.04, ease: "none" }, start + 0.72);
+            }
+            if (wipeImg) tl.to(wipeImg, { scale: 1, duration: 0.3, ease: "power2.out" }, start + 0.48);
+          }
+          // Hold final plateau through start + 1.0
+          tl.to({}, { duration: 0.24 }, start + 0.76);
+        }
+      });
+
+      const st = tl.scrollTrigger;
+      setActiveStep(0, 0.15);
+
+      const onJump = idx => {
+        if (!st) return;
+        const targetProgress = Math.min(0.96, (idx + 0.38) / scenes.length);
+        const y = st.start + (st.end - st.start) * targetProgress;
+        if (lenis) lenis.scrollTo(y, { duration: 0.75 });
+        else window.scrollTo({ top: y, behavior: "smooth" });
+      };
+
+      const listeners = jumpBtns.map((btn, idx) => {
+        const onClick = () => onJump(idx);
+        const onKey = e => {
+          let next = null;
+          if (e.key === "ArrowRight") next = (idx + 1) % jumpBtns.length;
+          else if (e.key === "ArrowLeft") next = (idx - 1 + jumpBtns.length) % jumpBtns.length;
+          else if (e.key === "Home") next = 0;
+          else if (e.key === "End") next = jumpBtns.length - 1;
+          if (next !== null) {
+            e.preventDefault();
+            jumpBtns[next].focus();
+            onJump(next);
+          }
+        };
+        btn.addEventListener("click", onClick);
+        btn.addEventListener("keydown", onKey);
+        return () => {
+          btn.removeEventListener("click", onClick);
+          btn.removeEventListener("keydown", onKey);
+        };
+      });
+
+      return () => {
+        listeners.forEach(off => off());
+        track.classList.remove("is-scrubbed");
+        scenes.forEach(scene => {
+          scene.style.zIndex = "";
+          gsap.set(scene, { clearProps: "clipPath" });
+          const wipe = scene.querySelector("[data-story-wipe]");
+          if (wipe) gsap.set(wipe, { clearProps: "clipPath" });
+          const wipeLine = scene.querySelector("[data-story-wipe-line]");
+          if (wipeLine) gsap.set(wipeLine, { clearProps: "transform,opacity" });
+          scene.querySelectorAll("img").forEach(img => gsap.set(img, { clearProps: "transform" }));
+        });
+      };
+    }
+
+    // Mobile, portrait tablet, phone Desktop-site mode, and touch devices: stacked flow
     track.classList.remove("is-scrubbed");
     track.classList.add("is-mobile-flow");
 
@@ -635,7 +638,7 @@ function enableKinetic() {
   stopReducedRail();
   if (lenis || ctx) return;
 
-  const finePointer = matchMedia("(min-width: 768px) and (hover: hover) and (pointer: fine)").matches;
+  const finePointer = matchMedia(CINEMA_QUERY).matches;
   if (finePointer) {
     lenis = new Lenis({
       lerp: 0.1,
@@ -747,8 +750,8 @@ function marquee() {
   }
   toggle.addEventListener("click", () => {
     const paused = roster.classList.toggle("paused");
-    if (iconPause) iconPause.hidden = paused;
-    if (iconPlay) iconPlay.hidden = !paused;
+    if (iconPause) iconPause.toggleAttribute("hidden", paused);
+    if (iconPlay) iconPlay.toggleAttribute("hidden", !paused);
     label.dataset.i18n = paused ? "playLogos" : "pauseLogos";
     label.textContent = window.GEGAZ_PAGE_COPY[document.documentElement.lang][label.dataset.i18n];
   });

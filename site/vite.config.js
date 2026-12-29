@@ -64,7 +64,7 @@ async function prepareMedia(source) {
   });
   for (const w of [500, 820]) {
     const suffix = w === 820 ? '-mobile.avif' : '-mobile-500.avif';
-    await mobileCrop.clone().resize(w).avif({ quality: 72, effort: 5 })
+    await mobileCrop.clone().resize(w).avif({ quality: 58, effort: 6 })
       .toFile(output + hero.replace('.webp', suffix));
   }
   return sets;

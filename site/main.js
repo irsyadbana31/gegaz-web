@@ -521,7 +521,7 @@ if (!("popover" in HTMLElement.prototype)) import("@oddbird/popover-polyfill");
     import("./motion.js").then(({ startMotion }) => startMotion()).catch(() => {});
   }
   ["scroll", "wheel", "pointerdown", "keydown", "touchstart"].forEach(ev => window.addEventListener(ev, bootMotion, { once: true, passive: true }));
-  const isDesktopPointer = matchMedia("(min-width: 768px) and (hover: hover) and (pointer: fine)").matches;
+  const isDesktopPointer = matchMedia("(min-width: 1024px) and (orientation: landscape) and (hover: hover) and (pointer: fine)").matches;
   const scheduleMotion = () => {
     startImagePreloader();
     if (isDesktopPointer) {

@@ -60,6 +60,7 @@ for (const [path, html] of pages) {
 }
 const products = pages.get('/products');
 assert.equal(products.match(/class="spec-table /g)?.length, 4);
+assert.equal(products.match(/data-i18n="thStatus"/g)?.length, 1, 'Only table 01 keeps Note column');
 assert.equal(products.match(/data-i18n="stConf"/g)?.length || 0, 0);
 assert.equal(products.match(/data-i18n="stEst"/g)?.length, 2);
 const cover = await sharp('dist/og-cover.jpg').metadata();
@@ -80,6 +81,9 @@ assert.match(home, /id="story-step-1"[\s\S]*?loading="eager"/, 'Build Story scen
 for (const m of home.matchAll(/<span[^>]*class="tele-val[^"]*"[^>]*>/g)) assert(m[0].includes('data-no-count'), 'tele-val no count-up');
 assert.match(home, /class="case-big-num[^"]*"[^>]*data-no-count/, 'case-big-num no count-up');
 assert.doesNotMatch(read('theme.css'), /100vh|band-dark/, 'No 100vh or band-dark in theme.css');
+assert.match(read('theme.css'), /\.ui-icon\[hidden\]\s*\{\s*display:\s*none\s*!important;/, 'hidden overrides ui-icon');
+assert.match(read('theme.css'), /min-width:\s*1024px\)\s*and\s*\(orientation:\s*landscape\)\s*and\s*\(hover:\s*hover\)\s*and\s*\(pointer:\s*fine\)/, 'strict cinema query');
+assert.match(home, /data-i18n="prod3Tag"/, 'Card 3 tag translated');
 assert.doesNotMatch(pages.get('/factory'), /heritage-crest/, 'No floating crest in /factory');
 assert.match(pages.get('/factory'), /data-pullback-frame/, 'Factory pull-back showcase');
 assert.match(pages.get('/factory'), /3431-IMG_3234\.webp"[^>]*loading="eager"/, 'Factory pullback 3431 eager');
