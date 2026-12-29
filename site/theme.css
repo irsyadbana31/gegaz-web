@@ -1089,8 +1089,11 @@ button {
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #FBCFE8;
+  color: var(--spot-marker);
 }
+
+.hero-cinema .hero-kicker { color: #FBCFE8; }
+.hero-cinema .hero-sub { color: #E2E8F0; }
 
 .hero-h1 {
   font-size: clamp(2.4rem, 5.4vw, 5.15rem);
@@ -1111,7 +1114,7 @@ button {
 .hero-sub {
   line-height: 1.55;
   font-size: clamp(0.975rem, 1.15vw, 1.125rem);
-  color: #E2E8F0;
+  color: var(--text-secondary);
 }
 
 .btn-glass {
