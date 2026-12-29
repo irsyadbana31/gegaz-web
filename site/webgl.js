@@ -110,8 +110,7 @@ export function mountHeroWebGL(heroSection) {
   let tabVisible = !document.hidden;
 
   try {
-    renderer = new WebGLRenderer({
-      canvas,
+    const context = canvas.getContext("webgl2", {
       alpha: true,
       antialias: false,
       depth: false,
@@ -119,6 +118,8 @@ export function mountHeroWebGL(heroSection) {
       preserveDrawingBuffer: true,
       powerPreference: "high-performance"
     });
+    if (!context) return null;
+    renderer = new WebGLRenderer({ canvas, context, alpha: true });
   } catch {
     return null;
   }
@@ -208,45 +209,50 @@ export function mountHeroWebGL(heroSection) {
     }
   }
 
-  let sourceUrl;
-  async function bindTexture() {
-    if (disposed || !img.complete || !img.naturalWidth || img.currentSrc === sourceUrl) return;
-    const url = sourceUrl = img.currentSrc;
-    // A responsive img reports CSS dimensions. Upload the decoded bitmap at
-    // its true pixel size so the GPU allocation matches the selected source.
-    let bitmap;
-    try {
-      bitmap = await createImageBitmap(img, { imageOrientation: "flipY" });
-    } catch {
-      heroSection.classList.remove("is-webgl-ready");
-      return;
+  // Check only the first frame of each source, never the animation loop.
+  function hasPhotoPixels() {
+    const pixel = new Uint8Array(4);
+    for (const x of [0.5, 0.25, 0.75]) {
+      gl.readPixels(Math.floor(gl.drawingBufferWidth * x), Math.floor(gl.drawingBufferHeight / 2),
+        1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+      if (pixel[0] || pixel[1] || pixel[2]) return true;
     }
-    if (disposed || url !== img.currentSrc) {
-      bitmap.close();
-      return;
-    }
-    texture?.image.close();
-    texture?.dispose();
-    texture = new Texture(bitmap);
-    texture.flipY = false;
-    texture.colorSpace = SRGBColorSpace;
-    texture.minFilter = LinearFilter;
-    texture.magFilter = LinearFilter;
-    texture.wrapS = ClampToEdgeWrapping;
-    texture.wrapT = ClampToEdgeWrapping;
-    texture.generateMipmaps = false;
-    texture.needsUpdate = true;
-    uniforms.uTexture.value = texture;
-    uniforms.uImageSize.value.set(bitmap.width, bitmap.height);
-    resize();
-    heroSection.classList.add("is-webgl-ready");
-    if (!isSoftwareRenderer) wakeLoop();
-    return true;
+    return false;
   }
 
-  const onImgLoad = () => { bindTexture(); };
-  img.addEventListener("load", onImgLoad);
-  bindTexture();
+  let sourceUrl;
+  function bindTexture() {
+    if (disposed || !img.complete || !img.naturalWidth || img.currentSrc === sourceUrl) return;
+    sourceUrl = img.currentSrc;
+    try {
+      // WebKit can silently return a black flipped ImageBitmap. Flip on upload instead.
+      const source = document.createElement("canvas");
+      source.width = img.naturalWidth;
+      source.height = img.naturalHeight;
+      const ctx = source.getContext("2d");
+      if (!ctx) return dispose();
+      ctx.drawImage(img, 0, 0, source.width, source.height);
+
+      texture?.dispose();
+      texture = new Texture(source);
+      texture.flipY = true;
+      texture.colorSpace = SRGBColorSpace;
+      texture.minFilter = LinearFilter;
+      texture.magFilter = LinearFilter;
+      texture.wrapS = ClampToEdgeWrapping;
+      texture.wrapT = ClampToEdgeWrapping;
+      texture.generateMipmaps = false;
+      texture.needsUpdate = true;
+      uniforms.uTexture.value = texture;
+      uniforms.uImageSize.value.set(source.width, source.height);
+      resize();
+      if (!hasPhotoPixels()) return dispose();
+      heroSection.classList.add("is-webgl-ready");
+      if (!isSoftwareRenderer) wakeLoop();
+    } catch {
+      dispose();
+    }
+  }
 
   const onPointerMove = (e) => {
     const rect = canvas.getBoundingClientRect();
@@ -360,28 +366,29 @@ export function mountHeroWebGL(heroSection) {
     rafId = requestAnimationFrame(tick);
   }
 
-  return {
-    dispose() {
-      if (disposed) return;
-      disposed = true;
-      cancelAnimationFrame(rafId);
-      rafId = 0;
-      heroSection.classList.remove("is-webgl-ready");
-      img.removeEventListener("load", onImgLoad);
-      heroSection.removeEventListener("pointermove", onPointerMove);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", resize);
-      document.removeEventListener("gegaz:introexit", onIntroExit);
-      document.removeEventListener("visibilitychange", onVisChange);
-      canvas.removeEventListener("webglcontextlost", onContextLost);
-      io?.disconnect();
-      ro?.disconnect();
-      texture?.image.close();
-      texture?.dispose();
-      geometry?.dispose();
-      material?.dispose();
-      renderer?.dispose();
-      renderer = null;
-    }
-  };
+  function dispose() {
+    if (disposed) return;
+    disposed = true;
+    cancelAnimationFrame(rafId);
+    rafId = 0;
+    heroSection.classList.remove("is-webgl-ready");
+    img.removeEventListener("load", bindTexture);
+    heroSection.removeEventListener("pointermove", onPointerMove);
+    window.removeEventListener("scroll", onScroll);
+    window.removeEventListener("resize", resize);
+    document.removeEventListener("gegaz:introexit", onIntroExit);
+    document.removeEventListener("visibilitychange", onVisChange);
+    canvas.removeEventListener("webglcontextlost", onContextLost);
+    io?.disconnect();
+    ro?.disconnect();
+    texture?.dispose();
+    geometry?.dispose();
+    material?.dispose();
+    renderer?.dispose();
+    renderer = null;
+  }
+
+  img.addEventListener("load", bindTexture);
+  bindTexture();
+  return disposed ? null : { dispose };
 }

@@ -4315,8 +4315,13 @@ html:has(.lightbox[open]) { overflow: hidden; }
   }
 
   .hero-cinema {
-    height: 100svh;
-    min-height: 600px;
+    height: auto;
+    min-height: 100svh;
+    max-height: none;
+  }
+
+  .hero-media-stage {
+    min-height: clamp(270px, 42svh, 400px);
   }
 
   .hero-img {

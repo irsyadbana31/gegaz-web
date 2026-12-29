@@ -68,14 +68,16 @@ function stopReducedRail() {
   if (reducedRailCleanup) reducedRailCleanup();
 }
 
-// Mount Three.js WebGL GLSL shader over the full-bleed 100svh Home Hero
+// Keep the native picture on touch devices, including tablets with a trackpad.
 function setupHeroWebGL() {
   const hero = document.querySelector(".hero-cinema");
-  if (!hero || reduced.matches) return;
+  const finePointer = window.matchMedia(FINE_POINTER_QUERY);
+  const canMount = () => finePointer.matches && !navigator.maxTouchPoints && !reduced.matches;
+  if (!hero || !canMount()) return;
   let cancelled = false;
   import("./webgl.js")
     .then(({ mountHeroWebGL }) => {
-      if (cancelled || reduced.matches) return;
+      if (cancelled || !canMount()) return;
       heroWebGL = mountHeroWebGL(hero);
     })
     .catch(() => {});
