@@ -4,36 +4,44 @@
 <!-- content -->
   <main id="main-content">
 
-    <section class="masthead-hero" id="top">
-      <div class="container">
-        <div class="masthead-grid">
-          <h1 class="hero-h1" data-i18n="heroTitle">Pabrik gokart Cikarang untuk sirkuit rental &amp; event</h1>
-          <div class="masthead-side">
+    <section class="hero-cinema" id="top" data-cursor="explore">
+      <div class="hero-media-stage">
+        <picture class="hero-picture">
+          <source media="(max-width: 639px)" type="image/avif" srcset="/images/circuit/157-20230305_111224-mobile-500.avif 500w, /images/circuit/157-20230305_111224-mobile.avif 820w" sizes="105vw" width="820" height="615">
+          <img id="hero-source-img"
+            class="hero-img"
+            sizes="(max-width: 639px) 105vw, 100vw"
+            src="/images/circuit/157-20230305_111224.webp"
+            alt="Deretan armada gokart rental GEGAZ bermesin Honda 4-tak dengan bemper HDPE keliling siap beroperasi di lintasan"
+            data-i18n-alt="heroAlt"
+            width="1200"
+            height="663"
+            fetchpriority="high"
+            loading="eager"
+            decoding="sync"
+          >
+        </picture>
+        <canvas class="hero-webgl-canvas" id="hero-webgl-canvas" aria-hidden="true"></canvas>
+        <div class="hero-scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="hero-foreground">
+        <div class="container hero-overlay">
+          <div class="hero-copy-col">
             <span class="hero-kicker tabular" data-i18n="heroKicker">CIKARANG · SEJAK 2009</span>
+            <h1 class="hero-h1" data-i18n="heroTitle">Pabrik gokart Cikarang untuk sirkuit rental &amp; event</h1>
+          </div>
+          <div class="hero-aside-col">
             <p class="hero-sub tabular" data-i18n="heroSub">Rangka pipa OD 32 mm dengan bemper HDPE, velg aluminium internal, dan mesin Honda 4-tak. Mulai dari Rp&nbsp;35&nbsp;juta per unit.</p>
             <div class="hero-actions">
-              <a class="btn-primary btn-lg" href="/products" data-i18n="heroCta1">Lihat Unit &amp; Spek</a>
-              <a class="btn-outline btn-lg" href="/business-package" data-i18n="heroCta2">Paket Bisnis</a>
+              <a class="btn-primary btn-lg" data-cursor="explore" href="/products" data-i18n="heroCta1">Lihat Unit &amp; Spek</a>
+              <a class="btn-glass btn-lg" data-cursor="explore" href="/business-package" data-i18n="heroCta2">Paket Bisnis</a>
             </div>
           </div>
         </div>
 
-        <div class="hero-stage">
-          <picture class="photo-box hero-photo-wrap">
-            <source media="(max-width: 639px)" type="image/avif" srcset="/images/circuit/157-20230305_111224-mobile-500.avif 500w, /images/circuit/157-20230305_111224-mobile.avif 820w" sizes="105vw" width="820" height="615">
-            <img sizes="(max-width: 639px) 105vw, (min-width: 1280px) 1232px, 96vw"
-              src="/images/circuit/157-20230305_111224.webp"
-              alt="Deretan armada gokart rental GEGAZ bermesin Honda 4-tak dengan bemper HDPE keliling siap beroperasi di lintasan"
-              data-i18n-alt="heroAlt"
-              width="1200"
-              height="663"
-              fetchpriority="high"
-              loading="eager"
-              decoding="async"
-            >
-          </picture>
-
-          <div class="telemetry-flush" aria-label="Ringkasan kapasitas dan spesifikasi pabrik" data-i18n-aria="teleAria">
+        <div class="hero-hud" aria-label="Ringkasan kapasitas dan spesifikasi pabrik" data-i18n-aria="teleAria">
+          <div class="container hero-hud-grid">
             <div class="tele-cell">
               <span class="tele-label" data-i18n="t1Label">Mulai dari</span>
               <span class="tele-val tele-val--accent tabular" data-no-count data-i18n="priceTagShort">RP 35 JT</span>
@@ -55,25 +63,58 @@
       </div>
     </section>
 
-    <section class="pillars-section" aria-label="Tiga lini bisnis utama" data-i18n-aria="pillarsAria">
-      <div class="container">
-        <div class="pillars-grid">
-          <article class="pillar-item datum-rule">
-            <span class="pillar-idx tabular">01</span>
-            <h2 class="pillar-title" data-i18n="p1Title">Manufaktur gokart lokal</h2>
-            <p class="pillar-body tabular" data-i18n="p1Body">Produksi unit Cadet (anak, Honda 4-tak 160 cc), Rental Dewasa (200 / 270 cc), serta Racing/Custom dengan bemper HDPE dari workshop Cikarang.</p>
-          </article>
-          <article class="pillar-item datum-rule">
-            <span class="pillar-idx tabular">02</span>
-            <h2 class="pillar-title" data-i18n="p2Title">Paket sirkuit siap jalan</h2>
-            <p class="pillar-body tabular" data-i18n="p2Body">Pengadaan armada mulai 10 unit, safety gear, paket suku cadang, konsultasi desain dan konstruksi trek, plus panduan operasional dan pemasaran.</p>
-          </article>
-          <article class="pillar-item datum-rule">
-            <span class="pillar-idx tabular">03</span>
-            <h2 class="pillar-title" data-i18n="p3Title">Armada event &amp; suku cadang</h2>
-            <p class="pillar-body tabular" data-i18n="p3Body">Pembangunan armada skala event korporat (termasuk pasokan untuk PT Honda Prospect Motor) serta suplai suku cadang langsung dari Sertajaya.</p>
-          </article>
+    <section class="kinetic-ribbon" aria-hidden="true">
+      <div class="kinetic-track" data-kinetic-track>
+        <div class="kinetic-group">
+          <span class="rib-solid" data-i18n="rib1">WORKSHOP CIKARANG</span>
+          <span class="rib-dot">·</span>
+          <span class="rib-stroke" data-i18n="rib2">RANGKA OD 32 MM</span>
+          <span class="rib-dot">·</span>
+          <span class="rib-solid" data-i18n="rib3">HONDA 4-TAK</span>
+          <span class="rib-dot">·</span>
+          <span class="rib-stroke" data-i18n="rib4">SEJAK 2009</span>
+          <span class="rib-dot">·</span>
+          <span class="rib-solid" data-i18n="rib5">50 UNIT/BULAN</span>
+          <span class="rib-dot">·</span>
+          <span class="rib-stroke" data-i18n="rib6">BEMPER HDPE</span>
+          <span class="rib-dot">·</span>
         </div>
+        <div class="kinetic-group">
+          <span class="rib-solid" data-i18n="rib1">WORKSHOP CIKARANG</span>
+          <span class="rib-dot">·</span>
+          <span class="rib-stroke" data-i18n="rib2">RANGKA OD 32 MM</span>
+          <span class="rib-dot">·</span>
+          <span class="rib-solid" data-i18n="rib3">HONDA 4-TAK</span>
+          <span class="rib-dot">·</span>
+          <span class="rib-stroke" data-i18n="rib4">SEJAK 2009</span>
+          <span class="rib-dot">·</span>
+          <span class="rib-solid" data-i18n="rib5">50 UNIT/BULAN</span>
+          <span class="rib-dot">·</span>
+          <span class="rib-stroke" data-i18n="rib6">BEMPER HDPE</span>
+          <span class="rib-dot">·</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="manifesto-section" aria-label="Tiga lini bisnis utama" data-i18n-aria="pillarsAria">
+      <div class="container">
+        <ol class="manifesto-list">
+          <li class="manifesto-row">
+            <span class="manifesto-num tabular">01</span>
+            <h2 class="manifesto-title" data-i18n="p1Title">Manufaktur gokart lokal</h2>
+            <p class="manifesto-body tabular" data-i18n="p1Body">Produksi unit Cadet (anak, Honda 4-tak 160 cc), Rental Dewasa (200 / 270 cc), serta Racing/Custom dengan bemper HDPE dari workshop Cikarang.</p>
+          </li>
+          <li class="manifesto-row">
+            <span class="manifesto-num tabular">02</span>
+            <h2 class="manifesto-title" data-i18n="p2Title">Paket sirkuit siap jalan</h2>
+            <p class="manifesto-body tabular" data-i18n="p2Body">Pengadaan armada mulai 10 unit, safety gear, paket suku cadang, konsultasi desain dan konstruksi trek, plus panduan operasional dan pemasaran.</p>
+          </li>
+          <li class="manifesto-row">
+            <span class="manifesto-num tabular">03</span>
+            <h2 class="manifesto-title" data-i18n="p3Title">Armada event &amp; suku cadang</h2>
+            <p class="manifesto-body tabular" data-i18n="p3Body">Pembangunan armada skala event korporat (termasuk pasokan untuk PT Honda Prospect Motor) serta suplai suku cadang langsung dari Sertajaya.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -84,7 +125,8 @@
             <h2 class="section-h2" id="build-story-title" data-i18n="facTitle">Diproduksi langsung di workshop Cikarang</h2>
           </div>
           <div class="story-head-actions">
-            <a class="action-link" href="/factory">
+            <span class="story-swipe-hint tabular" data-i18n="storySwipeHint">Geser →</span>
+            <a class="action-link" data-cursor="explore" href="/factory">
               <span data-i18n="facMore">Profil Pabrik &amp; Arsip</span>
               <svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
                 <path d="M5 12h13M13 6l6 6-6 6"/>
@@ -100,132 +142,141 @@
         </div>
       </div>
 
-      <div class="story-scroll-track" data-build-story>
+      <div class="story-scroll-track" data-build-story data-cursor="swipe">
         <div class="story-sticky-stage">
-          <div class="container story-stage-inner">
-            <div class="story-viewport">
+          <div class="story-stage-inner">
+            <div class="story-viewport" data-story-viewport>
+              <div class="story-horizontal-track" data-story-track>
 
-              <article class="story-scene is-active" data-story-scene="0" id="story-step-1">
-                <div class="story-media-layer story-media-base">
-                  <img sizes="(min-width: 1280px) 1232px, 96vw" src="/images/factory/3375-IMG_2867.webp" alt="Pemotongan pipa rangka OD 32 mm dengan mesin potong di workshop Cikarang" data-i18n-alt="s1Alt" style="object-position: 34% 44%" width="1200" height="800" loading="eager" decoding="sync">
-                </div>
-                <div class="story-scrim">
-                  <div class="story-caption">
-                    <span class="story-step-tag tabular">01 / 05</span>
-                    <h3 class="story-scene-title" data-i18n="s1Title">Potong Pipa OD 32 mm</h3>
-                    <p class="story-scene-spec tabular" data-i18n="s1Spec">Pemotongan pipa rangka tubular OD 32 mm sesuai ukuran tiap model di workshop Cikarang.</p>
+                <article class="story-scene is-active" data-story-scene="0" id="story-step-1">
+                  <div class="story-media-layer story-media-base">
+                    <img sizes="(max-width: 1023px) 86vw, 72vw" src="/images/factory/3375-IMG_2867.webp" alt="Pemotongan pipa rangka OD 32 mm dengan mesin potong di workshop Cikarang" data-i18n-alt="s1Alt" style="object-position: 34% 44%" width="1200" height="800" loading="eager" decoding="sync">
                   </div>
-                </div>
-              </article>
-
-              <article class="story-scene" data-story-scene="1" data-has-wipe="true" id="story-step-2">
-                <div class="story-media-layer story-media-base">
-                  <picture>
-                    <source media="(max-width: 767px)" srcset="/images/factory/3362-IMG_2852.webp">
-                    <img sizes="(min-width: 1280px) 1232px, 96vw" src="/images/hero/3362-IMG_2852.webp" alt="Sasis gokart tubular dikunci di atas jig las internal" data-i18n-alt="s2AltA" width="1920" height="1280" loading="lazy" decoding="async">
-                  </picture>
-                </div>
-                <div class="story-media-layer story-media-wipe" data-story-wipe>
-                  <picture>
-                    <source media="(max-width: 767px)" srcset="/images/factory/3373-IMG_2864.webp">
-                    <img sizes="(min-width: 1280px) 1232px, 96vw" src="/images/hero/3373-IMG_2864.webp" alt="Pengelasan sambungan sasis OD 32 mm di atas jig oleh teknisi GEGAZ" data-i18n-alt="s2AltB" style="object-position: center 12%" width="1920" height="1280" loading="lazy" decoding="async">
-                  </picture>
-                </div>
-                <span class="story-wipe-line" data-story-wipe-line aria-hidden="true"></span>
-                <div class="story-scrim">
-                  <div class="story-caption">
-                    <span class="story-step-tag tabular">02 / 05</span>
-                    <h3 class="story-scene-title" data-i18n="s2Title">Jig &amp; Pengelasan Sasis</h3>
-                    <p class="story-scene-spec tabular" data-i18n="s2Spec">Rangka dikunci di atas jig las internal agar posisi dudukan mesin dan poros tetap presisi.</p>
+                  <span class="story-ghost-num tabular" aria-hidden="true">01</span>
+                  <div class="story-scrim">
+                    <div class="story-caption">
+                      <span class="story-step-tag tabular">01 / 05</span>
+                      <h3 class="story-scene-title" data-i18n="s1Title">Potong Pipa OD 32 mm</h3>
+                      <p class="story-scene-spec tabular" data-i18n="s1Spec">Pemotongan pipa rangka tubular OD 32 mm sesuai ukuran tiap model di workshop Cikarang.</p>
+                    </div>
                   </div>
-                </div>
-              </article>
+                </article>
 
-              <article class="story-scene" data-story-scene="2" data-has-wipe="true" id="story-step-3">
-                <div class="story-media-layer story-media-base">
-                  <img sizes="(min-width: 1280px) 1232px, 96vw" src="/images/chassis-parts/3139-IMG_3733.webp" alt="Velg aluminium tahap mentah produksi internal GEGAZ" data-i18n-alt="s3AltA" width="1200" height="800" loading="lazy" decoding="async">
-                </div>
-                <div class="story-media-layer story-media-wipe" data-story-wipe>
-                  <img sizes="(min-width: 1280px) 1232px, 96vw" src="/images/chassis-parts/3178-IMG_3915.webp" alt="Velg aluminium selesai dilapisi powder coat hitam" data-i18n-alt="s3AltB" width="1200" height="800" loading="lazy" decoding="async">
-                </div>
-                <span class="story-wipe-line" data-story-wipe-line aria-hidden="true"></span>
-                <div class="story-scrim">
-                  <div class="story-caption">
-                    <span class="story-step-tag tabular">03 / 05</span>
-                    <h3 class="story-scene-title" data-i18n="s3Title">Velg Aluminium Internal</h3>
-                    <p class="story-scene-spec tabular" data-i18n="s3Spec">Produksi velg aluminium internal dari bahan mentah hingga hasil akhir powder coat hitam.</p>
+                <article class="story-scene" data-story-scene="1" data-has-wipe="true" id="story-step-2">
+                  <div class="story-media-layer story-media-base">
+                    <picture>
+                      <source media="(max-width: 767px)" srcset="/images/factory/3362-IMG_2852.webp">
+                      <img sizes="(max-width: 1023px) 86vw, 72vw" src="/images/hero/3362-IMG_2852.webp" alt="Sasis gokart tubular dikunci di atas jig las internal" data-i18n-alt="s2AltA" width="1920" height="1280" loading="lazy" decoding="async">
+                    </picture>
                   </div>
-                </div>
-              </article>
-
-              <article class="story-scene" data-story-scene="3" id="story-step-4">
-                <div class="story-media-layer story-media-base">
-                  <img sizes="(min-width: 1280px) 1232px, 96vw" src="/images/factory/3162-IMG_3757.webp" alt="Dua mekanik GEGAZ merakit mesin Honda 4-tak, rem hidrolik, dan kelengkapan unit" data-i18n-alt="s4Alt" width="1200" height="800" loading="lazy" decoding="async">
-                </div>
-                <div class="story-scrim">
-                  <div class="story-caption">
-                    <span class="story-step-tag tabular">04 / 05</span>
-                    <h3 class="story-scene-title" data-i18n="s4Title">Perakitan Mesin &amp; Rem</h3>
-                    <p class="story-scene-spec tabular" data-i18n="s4Spec">Pemasangan mesin Honda 4-tak, gearbox matic, rem hidrolik, dan axle 30 mm sebelum uji fungsi.</p>
+                  <div class="story-media-layer story-media-wipe" data-story-wipe>
+                    <picture>
+                      <source media="(max-width: 767px)" srcset="/images/factory/3373-IMG_2864.webp">
+                      <img sizes="(max-width: 1023px) 86vw, 72vw" src="/images/hero/3373-IMG_2864.webp" alt="Pengelasan sambungan sasis OD 32 mm di atas jig oleh teknisi GEGAZ" data-i18n-alt="s2AltB" style="object-position: center 12%" width="1920" height="1280" loading="lazy" decoding="async">
+                    </picture>
                   </div>
-                </div>
-              </article>
-
-              <article class="story-scene" data-story-scene="4" data-has-wipe="true" id="story-step-5">
-                <div class="story-media-layer story-media-base">
-                  <img sizes="(min-width: 1280px) 1232px, 96vw" src="/images/circuit/158-20230305_134826.webp" alt="Armada gokart rental GEGAZ bermesin Honda 4-tak ber-bemper HDPE siap operasional lintasan" data-i18n-alt="s5AltA" style="object-position: center 62%" width="1200" height="675" loading="lazy" decoding="async">
-                </div>
-                <div class="story-media-layer story-media-wipe" data-story-wipe>
-                  <img sizes="(min-width: 1280px) 1232px, 96vw" src="/images/shipping/2541-DSCN3968.webp" alt="Pengemasan unit gokart GEGAZ dalam peti kayu untuk pengiriman nasional" data-i18n-alt="s5AltB" width="1200" height="900" loading="lazy" decoding="async">
-                </div>
-                <span class="story-wipe-line" data-story-wipe-line aria-hidden="true"></span>
-                <div class="story-scrim">
-                  <div class="story-caption">
-                    <span class="story-step-tag tabular">05 / 05</span>
-                    <h3 class="story-scene-title" data-i18n="s5Title">Siap Lintasan &amp; Kirim Nasional</h3>
-                    <p class="story-scene-spec tabular" data-i18n="s5Spec">Unit siap lintasan dikemas peti kayu pelindung untuk pengiriman ke sirkuit seluruh Indonesia.</p>
+                  <span class="story-wipe-line" data-story-wipe-line aria-hidden="true"></span>
+                  <span class="story-ghost-num tabular" aria-hidden="true">02</span>
+                  <div class="story-scrim">
+                    <div class="story-caption">
+                      <span class="story-step-tag tabular">02 / 05</span>
+                      <h3 class="story-scene-title" data-i18n="s2Title">Jig &amp; Pengelasan Sasis</h3>
+                      <p class="story-scene-spec tabular" data-i18n="s2Spec">Rangka dikunci di atas jig las internal agar posisi dudukan mesin dan poros tetap presisi.</p>
+                    </div>
                   </div>
-                </div>
-              </article>
+                </article>
 
+                <article class="story-scene" data-story-scene="2" data-has-wipe="true" id="story-step-3">
+                  <div class="story-media-layer story-media-base">
+                    <img sizes="(max-width: 1023px) 86vw, 72vw" src="/images/chassis-parts/3139-IMG_3733.webp" alt="Velg aluminium tahap mentah produksi internal GEGAZ" data-i18n-alt="s3AltA" width="1200" height="800" loading="lazy" decoding="async">
+                  </div>
+                  <div class="story-media-layer story-media-wipe" data-story-wipe>
+                    <img sizes="(max-width: 1023px) 86vw, 72vw" src="/images/chassis-parts/3178-IMG_3915.webp" alt="Velg aluminium selesai dilapisi powder coat hitam" data-i18n-alt="s3AltB" width="1200" height="800" loading="lazy" decoding="async">
+                  </div>
+                  <span class="story-wipe-line" data-story-wipe-line aria-hidden="true"></span>
+                  <span class="story-ghost-num tabular" aria-hidden="true">03</span>
+                  <div class="story-scrim">
+                    <div class="story-caption">
+                      <span class="story-step-tag tabular">03 / 05</span>
+                      <h3 class="story-scene-title" data-i18n="s3Title">Velg Aluminium Internal</h3>
+                      <p class="story-scene-spec tabular" data-i18n="s3Spec">Produksi velg aluminium internal dari bahan mentah hingga hasil akhir powder coat hitam.</p>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="story-scene" data-story-scene="3" id="story-step-4">
+                  <div class="story-media-layer story-media-base">
+                    <img sizes="(max-width: 1023px) 86vw, 72vw" src="/images/factory/3162-IMG_3757.webp" alt="Dua mekanik GEGAZ merakit mesin Honda 4-tak, rem hidrolik, dan kelengkapan unit" data-i18n-alt="s4Alt" width="1200" height="800" loading="lazy" decoding="async">
+                  </div>
+                  <span class="story-ghost-num tabular" aria-hidden="true">04</span>
+                  <div class="story-scrim">
+                    <div class="story-caption">
+                      <span class="story-step-tag tabular">04 / 05</span>
+                      <h3 class="story-scene-title" data-i18n="s4Title">Perakitan Mesin &amp; Rem</h3>
+                      <p class="story-scene-spec tabular" data-i18n="s4Spec">Pemasangan mesin Honda 4-tak, gearbox matic, rem hidrolik, dan axle 30 mm sebelum uji fungsi.</p>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="story-scene" data-story-scene="4" data-has-wipe="true" id="story-step-5">
+                  <div class="story-media-layer story-media-base">
+                    <img sizes="(max-width: 1023px) 86vw, 72vw" src="/images/circuit/158-20230305_134826.webp" alt="Armada gokart rental GEGAZ bermesin Honda 4-tak ber-bemper HDPE siap operasional lintasan" data-i18n-alt="s5AltA" style="object-position: center 62%" width="1200" height="675" loading="lazy" decoding="async">
+                  </div>
+                  <div class="story-media-layer story-media-wipe" data-story-wipe>
+                    <img sizes="(max-width: 1023px) 86vw, 72vw" src="/images/shipping/2541-DSCN3968.webp" alt="Pengemasan unit gokart GEGAZ dalam peti kayu untuk pengiriman nasional" data-i18n-alt="s5AltB" width="1200" height="900" loading="lazy" decoding="async">
+                  </div>
+                  <span class="story-wipe-line" data-story-wipe-line aria-hidden="true"></span>
+                  <span class="story-ghost-num tabular" aria-hidden="true">05</span>
+                  <div class="story-scrim">
+                    <div class="story-caption">
+                      <span class="story-step-tag tabular">05 / 05</span>
+                      <h3 class="story-scene-title" data-i18n="s5Title">Siap Lintasan &amp; Kirim Nasional</h3>
+                      <p class="story-scene-spec tabular" data-i18n="s5Spec">Unit siap lintasan dikemas peti kayu pelindung untuk pengiriman ke sirkuit seluruh Indonesia.</p>
+                    </div>
+                  </div>
+                </article>
+
+              </div>
             </div>
 
-            <div class="story-rail-bar">
-              <div class="story-rail" role="group" aria-label="Tahap produksi 01 sampai 05" data-i18n-aria="storyRailAria">
-                <button type="button" class="story-step-btn" data-story-jump="0" aria-current="step">
-                  <span class="story-step-bar" aria-hidden="true"><span class="story-step-fill"></span></span>
-                  <span class="story-step-meta"><span class="story-step-num tabular">01</span> <span class="story-step-name" data-i18n="s1Short">Potong Pipa</span></span>
-                </button>
-                <button type="button" class="story-step-btn" data-story-jump="1">
-                  <span class="story-step-bar" aria-hidden="true"><span class="story-step-fill"></span></span>
-                  <span class="story-step-meta"><span class="story-step-num tabular">02</span> <span class="story-step-name" data-i18n="s2Short">Jig &amp; Las</span></span>
-                </button>
-                <button type="button" class="story-step-btn" data-story-jump="2">
-                  <span class="story-step-bar" aria-hidden="true"><span class="story-step-fill"></span></span>
-                  <span class="story-step-meta"><span class="story-step-num tabular">03</span> <span class="story-step-name" data-i18n="s3Short">Velg Internal</span></span>
-                </button>
-                <button type="button" class="story-step-btn" data-story-jump="3">
-                  <span class="story-step-bar" aria-hidden="true"><span class="story-step-fill"></span></span>
-                  <span class="story-step-meta"><span class="story-step-num tabular">04</span> <span class="story-step-name" data-i18n="s4Short">Perakitan</span></span>
-                </button>
-                <button type="button" class="story-step-btn" data-story-jump="4">
-                  <span class="story-step-bar" aria-hidden="true"><span class="story-step-fill"></span></span>
-                  <span class="story-step-meta"><span class="story-step-num tabular">05</span> <span class="story-step-name" data-i18n="s5Short">Siap Kirim</span></span>
-                </button>
+            <div class="container story-rail-wrap">
+              <div class="story-rail-bar">
+                <div class="story-rail" role="group" aria-label="Tahap produksi 01 sampai 05" data-i18n-aria="storyRailAria">
+                  <button type="button" class="story-step-btn" data-story-jump="0" aria-current="step">
+                    <span class="story-step-bar" aria-hidden="true"><span class="story-step-fill"></span></span>
+                    <span class="story-step-meta"><span class="story-step-num tabular">01</span> <span class="story-step-name" data-i18n="s1Short">Potong Pipa</span></span>
+                  </button>
+                  <button type="button" class="story-step-btn" data-story-jump="1">
+                    <span class="story-step-bar" aria-hidden="true"><span class="story-step-fill"></span></span>
+                    <span class="story-step-meta"><span class="story-step-num tabular">02</span> <span class="story-step-name" data-i18n="s2Short">Jig &amp; Las</span></span>
+                  </button>
+                  <button type="button" class="story-step-btn" data-story-jump="2">
+                    <span class="story-step-bar" aria-hidden="true"><span class="story-step-fill"></span></span>
+                    <span class="story-step-meta"><span class="story-step-num tabular">03</span> <span class="story-step-name" data-i18n="s3Short">Velg Internal</span></span>
+                  </button>
+                  <button type="button" class="story-step-btn" data-story-jump="3">
+                    <span class="story-step-bar" aria-hidden="true"><span class="story-step-fill"></span></span>
+                    <span class="story-step-meta"><span class="story-step-num tabular">04</span> <span class="story-step-name" data-i18n="s4Short">Perakitan</span></span>
+                  </button>
+                  <button type="button" class="story-step-btn" data-story-jump="4">
+                    <span class="story-step-bar" aria-hidden="true"><span class="story-step-fill"></span></span>
+                    <span class="story-step-meta"><span class="story-step-num tabular">05</span> <span class="story-step-name" data-i18n="s5Short">Siap Kirim</span></span>
+                  </button>
+                </div>
+                <a class="story-skip-inline" href="#produk">
+                  <span data-i18n="storySkip">Lewati</span>
+                  <svg class="ui-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                    <path d="M12 5v13M6 13l6 6 6-6"/>
+                  </svg>
+                </a>
               </div>
-              <a class="story-skip-inline" href="#produk">
-                <span data-i18n="storySkip">Lewati</span>
-                <svg class="ui-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
-                  <path d="M12 5v13M6 13l6 6 6-6"/>
-                </svg>
-              </a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section section-surface" id="produk">
+    <section class="section section-surface garage-section" id="produk" data-garage>
       <div class="container">
         <div class="section-head">
           <div class="datum-rule">
@@ -234,65 +285,87 @@
           <p class="price-datum tabular" data-i18n="prodPrice">Mulai dari Rp&nbsp;35&nbsp;juta per unit</p>
         </div>
 
-        <div class="product-grid">
-          <article class="product-card" id="produk-dewasa">
-            <div class="photo-box">
-              <img sizes="(max-width: 680px) 95vw, (max-width: 1023px) 48vw, 32vw" src="/images/circuit/159-20230305_135137.webp" alt="Unit Rental Kart Dewasa GEGAZ bermesin Honda 4-tak dengan bemper HDPE" data-i18n-alt="prod1Alt" width="1200" height="675" loading="lazy" decoding="async">
-            </div>
-            <div class="product-body">
-              <span class="product-tag tabular">HONDA 200 CC / 270 CC</span>
-              <h3 class="product-name" data-i18n="prod1Name">Rental Kart Dewasa</h3>
-              <p class="product-line tabular" data-i18n="prod1Line">Mesin Honda 4-tak 200 atau 270 cc, gearbox matic, rem hidrolik, bemper HDPE, ban Deli Tire, bobot 135 kg.</p>
-              <a class="product-link" href="/products#produk-dewasa">
-                <span data-i18n="viewSpecLink">Lihat spek</span>
-                <svg class="ui-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
-                  <path d="M5 12h13M13 6l6 6-6 6"/>
-                </svg>
-              </a>
-            </div>
-          </article>
+        <div class="garage-tablist" role="tablist" aria-label="Pilih model gokart GEGAZ" data-i18n-aria="garageTabAria">
+          <button type="button" class="garage-tab" role="tab" id="garage-tab-adult" data-garage-tab="0" aria-selected="true" aria-controls="garage-panel" tabindex="0">
+            <span class="garage-tab-num tabular">01</span>
+            <span class="garage-tab-name" data-i18n="gTab0">Rental Dewasa</span>
+            <span class="garage-tab-meta tabular">200 / 270 cc</span>
+          </button>
+          <button type="button" class="garage-tab" role="tab" id="garage-tab-cadet" data-garage-tab="1" aria-selected="false" aria-controls="garage-panel" tabindex="-1">
+            <span class="garage-tab-num tabular">02</span>
+            <span class="garage-tab-name" data-i18n="gTab1">Cadet 160</span>
+            <span class="garage-tab-meta tabular">160 cc</span>
+          </button>
+          <button type="button" class="garage-tab" role="tab" id="garage-tab-racing" data-garage-tab="2" aria-selected="false" aria-controls="garage-panel" tabindex="-1">
+            <span class="garage-tab-num tabular">03</span>
+            <span class="garage-tab-name" data-i18n="gTab2">Racing &amp; Custom</span>
+            <span class="garage-tab-meta tabular">OD 32 mm</span>
+          </button>
+        </div>
 
-          <article class="product-card" id="produk-cadet">
-            <div class="photo-box">
-              <img sizes="(max-width: 680px) 95vw, (max-width: 1023px) 48vw, 32vw" src="/images/circuit/3339-IMG_7342.webp" alt="Pengemudi muda mengendarai gokart GEGAZ di lintasan dengan pembatas ban" data-i18n-alt="prod2Alt" aria-describedby="cadet-photo-note" style="object-position: center 72%" width="1920" height="1280" loading="lazy" decoding="async">
-            </div>
-            <div class="product-body">
-              <span class="product-tag tabular">HONDA 160 CC</span>
-              <h3 class="product-name" data-i18n="prod2Name">Cadet Kart (Anak)</h3>
-              <p class="product-line tabular" data-i18n="prod2Line">Mesin Honda 4-tak 160 cc, gearbox matic, rem hidrolik, rangka OD 32 mm, dan bemper keliling HDPE.</p>
-              <p id="cadet-photo-note" class="photo-footnote" data-i18n="fleetCaption">Foto sesi lintasan arsip; foto khusus Cadet 160 cc via WhatsApp.</p>
-              <a class="product-link" href="/products#produk-cadet">
-                <span data-i18n="viewSpecLink">Lihat spek</span>
-                <svg class="ui-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
-                  <path d="M5 12h13M13 6l6 6-6 6"/>
-                </svg>
-              </a>
-            </div>
-          </article>
+        <div class="garage-stage" id="garage-panel" role="tabpanel" aria-labelledby="garage-tab-adult">
+          <p class="garage-wordmark tabular" id="garage-wordmark" aria-hidden="true">ADULT 270</p>
 
-          <article class="product-card" id="produk-racing">
-            <div class="photo-box">
-              <img sizes="(max-width: 680px) 95vw, (max-width: 1023px) 48vw, 32vw" src="/images/chassis-parts/3159-IMG_3754.webp" alt="Unit gokart Racing dan Custom GEGAZ bersasis tubular biru" data-i18n-alt="prod3Alt" width="1200" height="800" loading="lazy" decoding="async">
+          <div class="garage-grid">
+            <div class="garage-visual-stage" data-garage-stage data-cursor="select">
+              <div class="garage-slides">
+                <figure class="garage-slide is-active" data-garage-slide="0">
+                  <img sizes="(max-width: 1023px) 96vw, 58vw" src="/images/circuit/159-20230305_135137.webp" alt="Unit Rental Kart Dewasa GEGAZ bermesin Honda 4-tak dengan bemper HDPE" data-i18n-alt="prod1Alt" width="1200" height="675" loading="lazy" decoding="async">
+                </figure>
+                <figure class="garage-slide" data-garage-slide="1">
+                  <img sizes="(max-width: 1023px) 96vw, 58vw" src="/images/circuit/3339-IMG_7342.webp" alt="Pengemudi muda mengendarai gokart GEGAZ di lintasan dengan pembatas ban" data-i18n-alt="prod2Alt" style="object-position: center 72%" width="1920" height="1280" loading="lazy" decoding="async">
+                </figure>
+                <figure class="garage-slide" data-garage-slide="2">
+                  <img sizes="(max-width: 1023px) 96vw, 58vw" src="/images/chassis-parts/3159-IMG_3754.webp" alt="Unit gokart Racing dan Custom GEGAZ bersasis tubular biru" data-i18n-alt="prod3Alt" width="1200" height="800" loading="lazy" decoding="async">
+                </figure>
+              </div>
+              <span class="garage-corner-tag tabular" id="garage-corner-tag">01 / 03</span>
             </div>
-            <div class="product-body">
-              <span class="product-tag tabular" data-i18n="prod3Tag">OD 32 MM / GARANSI 1 TAHUN</span>
-              <h3 class="product-name" data-i18n="prod3Name">Racing &amp; Custom Kart</h3>
-              <p class="product-line" data-i18n="prod3Line">Rangka berstandar racing untuk sirkuit atau event, warna powder coat dan grafis kustom, bergaransi rangka 1 tahun.</p>
-              <a class="product-link" href="/products#produk-racing">
-                <span data-i18n="viewSpecLink">Lihat spek</span>
-                <svg class="ui-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
-                  <path d="M5 12h13M13 6l6 6-6 6"/>
-                </svg>
-              </a>
+
+            <div class="garage-hud">
+              <span class="garage-tag tabular" id="garage-tag">HONDA 200 CC / 270 CC</span>
+              <h3 class="garage-name" id="garage-name" data-i18n="prod1Name">Rental Kart Dewasa</h3>
+              <p class="garage-desc tabular" id="garage-desc" data-i18n="prod1Line">Mesin Honda 4-tak 200 atau 270 cc, gearbox matic, rem hidrolik, bemper HDPE, ban Deli Tire, bobot 135 kg.</p>
+
+              <dl class="garage-specs tabular">
+                <div class="garage-spec-cell">
+                  <dt data-i18n="gSpecLbl1">Mesin</dt>
+                  <dd id="garage-s1" data-i18n="g0s1">Honda 4-tak 200 / 270 cc</dd>
+                </div>
+                <div class="garage-spec-cell">
+                  <dt data-i18n="gSpecLbl2">Rangka &amp; Proteksi</dt>
+                  <dd id="garage-s2" data-i18n="g0s2">OD 32 mm + Bemper HDPE</dd>
+                </div>
+                <div class="garage-spec-cell">
+                  <dt data-i18n="gSpecLbl3">Bobot / Fitur</dt>
+                  <dd id="garage-s3" data-i18n="g0s3">135 kg · Rem hidrolik · Deli Tire</dd>
+                </div>
+                <div class="garage-spec-cell">
+                  <dt data-i18n="gSpecLbl4">Estimasi</dt>
+                  <dd id="garage-s4" data-i18n="g0s4">Mulai Rp 35 juta</dd>
+                </div>
+              </dl>
+
+              <p class="photo-footnote garage-note" id="garage-note" data-i18n="fleetCaption" hidden>Foto sesi lintasan arsip; foto khusus Cadet 160 cc via WhatsApp.</p>
+
+              <div class="garage-actions">
+                <a class="btn-primary" id="garage-wa-cta" data-cursor="quote" data-wa="adult" href="https://wa.me/6281511977397?text=Halo%20Pak%20Antok%2C%20mohon%20penawaran%20Rental%20Kart%20Dewasa%20200%20cc%20atau%20270%20cc." target="_blank" rel="noopener noreferrer" data-i18n="gWaCta0">Tanya Harga Dewasa</a>
+                <a class="action-link" id="garage-spec-link" data-cursor="explore" href="/products#produk-dewasa">
+                  <span data-i18n="viewFullSpec">Lihat Spek Lengkap</span>
+                  <svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                    <path d="M5 12h13M13 6l6 6-6 6"/>
+                  </svg>
+                </a>
+              </div>
             </div>
-          </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="paket-bisnis">
+    <section class="section turnkey-section" id="paket-bisnis">
       <div class="container">
-        <div class="turnkey-banner">
+        <div class="turnkey-editorial">
           <div class="turnkey-copy">
             <div class="datum-rule">
               <h2 class="section-h2" data-i18n="bizTitle">Paket bisnis sirkuit rental dari nol</h2>
@@ -301,31 +374,31 @@
 
             <div class="turnkey-metrics">
               <div class="metric-item">
-                <span class="metric-val tabular" data-i18n="bizM1Val">MIN. 10 UNIT</span>
+                <span class="metric-val tabular" data-no-count data-i18n="bizM1Val">MIN. 10</span>
                 <span class="metric-lbl" data-i18n="bizM1Lbl">Armada paket bisnis</span>
               </div>
               <div class="metric-item">
-                <span class="metric-val tabular" data-i18n="bizM3Val">1 TAHUN</span>
+                <span class="metric-val tabular" data-no-count data-i18n="bizM3Val">1 THN</span>
                 <span class="metric-lbl" data-i18n="bizM3Lbl">Garansi rangka</span>
               </div>
             </div>
 
             <div class="hero-actions">
-              <a class="btn-primary" data-wa="business" href="https://wa.me/6281511977397?text=Halo%20Pak%20Antok%2C%20saya%20berencana%20membuka%20sirkuit%20gokart%20rental%20(min.%2010%20unit).%20Mohon%20jadwal%20konsultasi%20paket%20bisnis%20siap%20jalan%2C%20kebutuhan%20lahan%2C%20dan%20estimasi%20biaya." target="_blank" rel="noopener noreferrer" data-i18n="bizCta">Rencanakan Sirkuit via WhatsApp</a>
-              <a class="btn-outline" href="/business-package" data-i18n="bizDetail">Rincian Paket Bisnis</a>
+              <a class="btn-primary" data-cursor="quote" data-wa="business" href="https://wa.me/6281511977397?text=Halo%20Pak%20Antok%2C%20saya%20berencana%20membuka%20sirkuit%20gokart%20rental%20(min.%2010%20unit).%20Mohon%20jadwal%20konsultasi%20paket%20bisnis%20siap%20jalan%2C%20kebutuhan%20lahan%2C%20dan%20estimasi%20biaya." target="_blank" rel="noopener noreferrer" data-i18n="bizCta">Rencanakan Sirkuit via WhatsApp</a>
+              <a class="btn-outline" data-cursor="explore" href="/business-package" data-i18n="bizDetail">Rincian Paket Bisnis</a>
             </div>
           </div>
 
-          <div class="turnkey-media-col">
-            <div class="turnkey-media-pair">
-              <div class="photo-box">
+          <div class="turnkey-media-editorial">
+            <div class="turnkey-media-stagger">
+              <div class="photo-box turnkey-frame-a">
                 <img sizes="(max-width: 680px) 48vw, (max-width: 1023px) 46vw, 24vw" src="/images/shipping/1901-IMG_20161012_163926.webp" alt="Penanganan muatan unit gokart terbungkus dengan forklift gudang" data-i18n-alt="bizImgAlt1" width="1200" height="900" loading="lazy" decoding="async">
               </div>
-              <div class="photo-box photo-tame photo-truck">
+              <div class="photo-box photo-tame photo-truck turnkey-frame-b">
                 <img sizes="(max-width: 680px) 48vw, (max-width: 1023px) 46vw, 24vw" src="/images/shipping/1902-IMG_20161017_144705.webp" alt="Armada gokart GEGAZ dimuat ke truk untuk pengiriman ke lokasi klien" data-i18n-alt="bizImgAlt2" width="1200" height="900" loading="lazy" decoding="async">
               </div>
             </div>
-            <p class="turnkey-cap-bar" data-i18n="bizCap">Penanganan forklift gudang dan pengiriman truk armada dari Cikarang ke seluruh Indonesia.</p>
+            <p class="turnkey-cap-editorial" data-i18n="bizCap">Penanganan forklift gudang dan pengiriman truk armada dari Cikarang ke seluruh Indonesia.</p>
           </div>
         </div>
       </div>
@@ -385,7 +458,7 @@
         </div>
 
         <div class="closing-actions">
-          <a class="btn-primary btn-wide tabular" data-wa="general" href="https://wa.me/6281511977397?text=Halo%20GEGAZ%20Karting%2C%20saya%20ingin%20menanyakan%20informasi%20unit%20dan%20penawaran%20harga." target="_blank" rel="noopener noreferrer">
+          <a class="btn-primary btn-wide tabular" data-cursor="quote" data-wa="general" href="https://wa.me/6281511977397?text=Halo%20GEGAZ%20Karting%2C%20saya%20ingin%20menanyakan%20informasi%20unit%20dan%20penawaran%20harga." target="_blank" rel="noopener noreferrer">
             <svg class="btn-icon ui-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
               <path d="M4 4h16v12H9l-5 4V4z"/>
             </svg>
@@ -421,7 +494,7 @@
       id: {
         pauseLogos: "Jeda",
         playLogos: "Putar",
-        viewSpecLink: "Lihat spek",
+        viewFullSpec: "Lihat Spek Lengkap",
         fleetCaption: "Foto sesi lintasan arsip; foto khusus Cadet 160 cc via WhatsApp.",
         title: "GEGAZ Karting: Pabrik Gokart Cikarang Sejak 2009",
         desc: "PT GEGAZ Gokart Manufactura di Cikarang sejak 2009 (50 unit/bulan). Gokart Cadet 160 cc & Dewasa 200/270 cc dengan bemper HDPE mulai dari Rp 35 juta. Pemasok 15 unit event PT Honda Prospect Motor.",
@@ -439,6 +512,12 @@
         t3Label: "Sasis pipa + HDPE",
         t4Label: "Manufaktur lokal",
         t4Val: "SEJAK 2009",
+        rib1: "WORKSHOP CIKARANG",
+        rib2: "RANGKA OD 32 MM",
+        rib3: "HONDA 4-TAK",
+        rib4: "SEJAK 2009",
+        rib5: "50 UNIT/BULAN",
+        rib6: "BEMPER HDPE",
         pillarsAria: "Tiga lini bisnis utama",
         p1Title: "Manufaktur gokart lokal",
         p1Body: "Produksi unit Cadet (anak, Honda 4-tak 160 cc), Rental Dewasa (200 / 270 cc), serta Racing/Custom dengan bemper HDPE dari workshop Cikarang.",
@@ -449,6 +528,7 @@
         facTitle: "Diproduksi langsung di workshop Cikarang",
         facMore: "Profil Pabrik & Arsip",
         storySkip: "Lewati",
+        storySwipeHint: "Geser →",
         storyRailAria: "Tahap produksi 01 sampai 05",
         s1Short: "Potong Pipa",
         s2Short: "Jig & Las",
@@ -475,6 +555,32 @@
         s5AltB: "Pengemasan unit gokart GEGAZ dalam peti kayu untuk pengiriman nasional",
         prodTitle: "Pilihan unit gokart GEGAZ",
         prodPrice: "Mulai dari Rp 35 juta per unit",
+        garageTabAria: "Pilih model gokart GEGAZ",
+        gTab0: "Rental Dewasa",
+        gTab1: "Cadet 160",
+        gTab2: "Racing & Custom",
+        gSpecLbl1: "Mesin",
+        gSpecLbl2: "Rangka & Proteksi",
+        gSpecLbl3: "Bobot / Fitur",
+        gSpecLbl4: "Estimasi",
+        g0Tag: "HONDA 200 CC / 270 CC",
+        g0s1: "Honda 4-tak 200 / 270 cc",
+        g0s2: "OD 32 mm + Bemper HDPE",
+        g0s3: "135 kg · Rem hidrolik · Deli Tire",
+        g0s4: "Mulai Rp 35 juta",
+        gWaCta0: "Tanya Harga Dewasa",
+        g1Tag: "HONDA 160 CC",
+        g1s1: "Honda 4-tak 160 cc",
+        g1s2: "OD 32 mm + Bemper HDPE",
+        g1s3: "Gearbox matic · Rem hidrolik",
+        g1s4: "Mulai Rp 35 juta",
+        gWaCta1: "Tanya Harga Cadet 160",
+        g2Tag: "OD 32 MM / GARANSI 1 TAHUN",
+        g2s1: "Konfigurasi sesuai pesanan",
+        g2s2: "OD 32 mm · Garansi 1 Tahun",
+        g2s3: "Powder coat & grafis kustom",
+        g2s4: "Penawaran via WhatsApp",
+        gWaCta2: "Diskusi Unit Custom",
         prod1Alt: "Unit Rental Kart Dewasa GEGAZ bermesin Honda 4-tak dengan bemper HDPE",
         prod1Name: "Rental Kart Dewasa",
         prod1Line: "Mesin Honda 4-tak 200 atau 270 cc, gearbox matic, rem hidrolik, bemper HDPE, ban Deli Tire, bobot 135 kg.",
@@ -487,9 +593,9 @@
         prod3Line: "Rangka berstandar racing untuk sirkuit atau event, warna powder coat dan grafis kustom, bergaransi rangka 1 tahun.",
         bizTitle: "Paket bisnis sirkuit rental dari nol",
         bizBody: "Dengan minimum 10 unit, pengelola memperoleh armada gokart, safety gear, paket suku cadang, pendampingan desain dan perawatan trek, serta panduan operasional. Unit dikirim dalam peti kayu ke seluruh Indonesia.",
-        bizM1Val: "MIN. 10 UNIT",
+        bizM1Val: "MIN. 10",
         bizM1Lbl: "Armada paket bisnis",
-        bizM3Val: "1 TAHUN",
+        bizM3Val: "1 THN",
         bizM3Lbl: "Garansi rangka",
         bizCta: "Rencanakan Sirkuit via WhatsApp",
         bizDetail: "Rincian Paket Bisnis",
@@ -506,7 +612,7 @@
       en: {
         pauseLogos: "Pause",
         playLogos: "Play",
-        viewSpecLink: "View specs",
+        viewFullSpec: "View Full Specs",
         fleetCaption: "Track archive photo; Cadet 160 cc photos on WhatsApp.",
         title: "GEGAZ Karting: Cikarang Kart Manufacturer Since 2009",
         desc: "PT GEGAZ Gokart Manufactura in Cikarang since 2009 (50 units/month). Cadet 160 cc and Adult 200/270 cc karts with HDPE bumpers from IDR 35M. Supplied 15 event karts for PT Honda Prospect Motor.",
@@ -524,6 +630,12 @@
         t3Label: "Tube frame + HDPE",
         t4Label: "Local builder",
         t4Val: "SINCE 2009",
+        rib1: "CIKARANG WORKSHOP",
+        rib2: "OD 32 MM CHASSIS",
+        rib3: "HONDA 4-STROKE",
+        rib4: "SINCE 2009",
+        rib5: "50 UNITS/MO",
+        rib6: "HDPE BUMPER",
         pillarsAria: "Three core business lines",
         p1Title: "Local kart manufacturing",
         p1Body: "Cadet (junior, Honda 4-stroke 160 cc), Adult Rental (200 / 270 cc), and Racing/Custom builds with HDPE bumpers crafted in Cikarang.",
@@ -534,6 +646,7 @@
         facTitle: "Built inside our Cikarang workshop",
         facMore: "Factory & Heritage",
         storySkip: "Skip",
+        storySwipeHint: "Swipe →",
         storyRailAria: "Production steps 01 to 05",
         s1Short: "Tube Cut",
         s2Short: "Jig & Weld",
@@ -560,6 +673,32 @@
         s5AltB: "GEGAZ karts packed inside wooden crates for nationwide dispatch",
         prodTitle: "GEGAZ kart lineup",
         prodPrice: "Starting from IDR 35M per unit",
+        garageTabAria: "Select a GEGAZ kart model",
+        gTab0: "Adult Rental",
+        gTab1: "Cadet 160",
+        gTab2: "Racing & Custom",
+        gSpecLbl1: "Engine",
+        gSpecLbl2: "Frame & Guard",
+        gSpecLbl3: "Weight / Setup",
+        gSpecLbl4: "Starting",
+        g0Tag: "HONDA 200 CC / 270 CC",
+        g0s1: "Honda 4-stroke 200 / 270 cc",
+        g0s2: "OD 32 mm + HDPE Bumpers",
+        g0s3: "135 kg · Hydraulic brake · Deli Tire",
+        g0s4: "Starting from IDR 35M",
+        gWaCta0: "Get Adult Rental Quote",
+        g1Tag: "HONDA 160 CC",
+        g1s1: "Honda 4-stroke 160 cc",
+        g1s2: "OD 32 mm + HDPE Bumpers",
+        g1s3: "Automatic gearbox · Hydraulic brake",
+        g1s4: "Starting from IDR 35M",
+        gWaCta1: "Get Cadet 160 Quote",
+        g2Tag: "OD 32 MM / 1-YEAR WARRANTY",
+        g2s1: "Built to track or event spec",
+        g2s2: "OD 32 mm · 1-Year Warranty",
+        g2s3: "Custom powder coat & graphics",
+        g2s4: "Quote via WhatsApp",
+        gWaCta2: "Discuss Custom Build",
         prod1Alt: "GEGAZ Adult Rental karts powered by Honda 4-stroke engines with HDPE bumpers",
         prod1Name: "Adult Rental Kart",
         prod1Line: "Honda 4-stroke 200 or 270 cc engine, automatic gearbox, hydraulic brake, HDPE bumpers, Deli Tire tires, 135 kg.",
@@ -572,9 +711,9 @@
         prod3Line: "Racing-standard chassis for track or event orders, custom powder coat and graphics, backed by a 1-year frame warranty.",
         bizTitle: "Launch a rental kart track from scratch",
         bizBody: "Starting at 10 karts, operators receive fleet units, safety gear, spare parts, track layout and maintenance guidance, plus operations manuals. Units ship in wooden crates across Indonesia.",
-        bizM1Val: "MIN. 10 KARTS",
+        bizM1Val: "MIN. 10",
         bizM1Lbl: "Minimum fleet size",
-        bizM3Val: "1 YEAR",
+        bizM3Val: "1 YR",
         bizM3Lbl: "Frame warranty",
         bizCta: "Plan Your Track on WhatsApp",
         bizDetail: "Business Package Details",

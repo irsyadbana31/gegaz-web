@@ -30,6 +30,11 @@ if (!("popover" in HTMLElement.prototype)) import("@oddbird/popover-polyfill");
 
   const SHARED_COPY = {
     id: {
+      preloaderKicker: "CIKARANG · SEJAK 2009",
+      cursorExplore: "JELAJAH",
+      cursorSwipe: "GESER",
+      cursorSelect: "PILIH",
+      cursorQuote: "TANYA",
       skip: "Langsung ke konten utama",
       navLabel: "Navigasi utama",
       langLabel: "Pilih bahasa",
@@ -63,6 +68,11 @@ if (!("popover" in HTMLElement.prototype)) import("@oddbird/popover-polyfill");
       next: "Berikutnya"
     },
     en: {
+      preloaderKicker: "CIKARANG · EST. 2009",
+      cursorExplore: "EXPLORE",
+      cursorSwipe: "SWIPE",
+      cursorSelect: "SELECT",
+      cursorQuote: "QUOTE",
       skip: "Skip to main content",
       navLabel: "Main navigation",
       langLabel: "Select language",
@@ -104,6 +114,7 @@ if (!("popover" in HTMLElement.prototype)) import("@oddbird/popover-polyfill");
     const pageCopy = (window.GEGAZ_PAGE_COPY && window.GEGAZ_PAGE_COPY[lang]) || {};
     return Object.assign({}, SHARED_COPY[lang] || SHARED_COPY.id, pageCopy);
   }
+  window.GEGAZ_GET_COPY = () => getMergedDict(currentLang);
 
   function updateThemeButtonLabel() {
     const dict = getMergedDict(currentLang);
@@ -123,6 +134,112 @@ if (!("popover" in HTMLElement.prototype)) import("@oddbird/popover-polyfill");
       try { localStorage.setItem("gegaz-theme", currentTheme); } catch {}
     }
     updateThemeButtonLabel();
+  }
+
+  // Floating transparent-to-solid header on Home (/)
+  function syncFloatingHeader() {
+    if (document.documentElement.getAttribute("data-page") !== "index") return;
+    document.documentElement.classList.toggle("is-scrolled", window.scrollY >= 60);
+  }
+  if (document.documentElement.getAttribute("data-page") === "index") {
+    syncFloatingHeader();
+    window.addEventListener("scroll", syncFloatingHeader, { passive: true });
+    window.addEventListener("pageshow", syncFloatingHeader);
+  }
+
+  // Cinematic Session Preloader (once per session, skipped under reduced motion / noscript)
+  function initPreloader() {
+    const preloader = document.getElementById("site-preloader");
+    if (!preloader) return;
+    const root = document.documentElement;
+    if (!root.classList.contains("has-intro")) {
+      preloader.hidden = true;
+      return;
+    }
+
+    const countEl = document.getElementById("preloader-count");
+    const fillEl = document.getElementById("preloader-fill");
+    const heroImg = document.getElementById("hero-source-img");
+    const duration = 820;
+    const start = performance.now();
+    let done = false;
+
+    const heroReady = heroImg
+      ? Promise.race([
+          (heroImg.complete && heroImg.naturalWidth > 0
+            ? (heroImg.decode ? heroImg.decode().catch(() => {}) : Promise.resolve())
+            : new Promise((res) => {
+                heroImg.addEventListener("load", () => {
+                  (heroImg.decode ? heroImg.decode().catch(() => {}) : Promise.resolve()).finally(res);
+                }, { once: true });
+                heroImg.addEventListener("error", res, { once: true });
+              })),
+          new Promise((res) => setTimeout(res, 380))
+        ])
+      : Promise.resolve();
+
+    function finishIntro() {
+      if (done) return;
+      done = true;
+      try { sessionStorage.setItem("gegaz-intro", "1"); } catch {}
+      if (countEl) countEl.textContent = "100";
+      if (fillEl) fillEl.style.transform = "scaleX(1)";
+      preloader.classList.add("is-exiting");
+      document.dispatchEvent(new CustomEvent("gegaz:introexit"));
+      setTimeout(() => {
+        root.classList.remove("has-intro");
+        preloader.classList.remove("is-exiting");
+        preloader.hidden = true;
+      }, 560);
+    }
+
+    function step(now) {
+      if (done) return;
+      const elapsed = now - start;
+      const p = Math.min(1, elapsed / duration);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const val = Math.min(99, Math.floor(eased * 100));
+      if (countEl) countEl.textContent = String(val).padStart(2, "0");
+      if (fillEl) fillEl.style.transform = "scaleX(" + Math.max(0.04, eased) + ")";
+      if (p < 1) {
+        requestAnimationFrame(step);
+      } else {
+        heroReady.then(finishIntro);
+      }
+    }
+
+    requestAnimationFrame(step);
+    setTimeout(finishIntro, 1800);
+  }
+
+  // Smooth Motorsport Page Shutter Transition for internal MPA navigation
+  function initPageShutter() {
+    const shutter = document.getElementById("page-shutter");
+    if (!shutter) return;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+
+    window.addEventListener("pageshow", () => {
+      shutter.classList.remove("is-covering");
+    });
+
+    document.addEventListener("click", (e) => {
+      if (reduced.matches || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const link = e.target.closest?.("a[href]");
+      if (!link) return;
+      if (link.target === "_blank" || link.hasAttribute("download")) return;
+      const rawHref = link.getAttribute("href") || "";
+      if (!rawHref || rawHref.startsWith("#") || rawHref.startsWith("mailto:") || rawHref.startsWith("tel:")) return;
+      let dest;
+      try { dest = new URL(link.href, location.href); } catch { return; }
+      if (dest.origin !== location.origin) return;
+      if (dest.pathname === location.pathname && dest.search === location.search) return;
+
+      e.preventDefault();
+      shutter.classList.add("is-covering");
+      setTimeout(() => {
+        window.location.href = dest.href;
+      }, 270);
+    });
   }
 
   const fleet = document.getElementById("fleet");
@@ -156,6 +273,147 @@ if (!("popover" in HTMLElement.prototype)) import("@oddbird/popover-polyfill");
       });
     });
     window.addEventListener("pageshow", updateEstimate);
+  }
+
+  // Interactive Garage Kart Switcher (/)
+  const GARAGE_MODELS = [
+    {
+      wordmark: "ADULT 270",
+      tagKey: "g0Tag",
+      nameKey: "prod1Name",
+      descKey: "prod1Line",
+      specs: ["g0s1", "g0s2", "g0s3", "g0s4"],
+      waKind: "adult",
+      waCtaKey: "gWaCta0",
+      specHref: "/products#produk-dewasa",
+      showNote: false
+    },
+    {
+      wordmark: "CADET 160",
+      tagKey: "g1Tag",
+      nameKey: "prod2Name",
+      descKey: "prod2Line",
+      specs: ["g1s1", "g1s2", "g1s3", "g1s4"],
+      waKind: "cadet",
+      waCtaKey: "gWaCta1",
+      specHref: "/products#produk-cadet",
+      showNote: true
+    },
+    {
+      wordmark: "RACING OD32",
+      tagKey: "g2Tag",
+      nameKey: "prod3Name",
+      descKey: "prod3Line",
+      specs: ["g2s1", "g2s2", "g2s3", "g2s4"],
+      waKind: "custom",
+      waCtaKey: "gWaCta2",
+      specHref: "/products#produk-racing",
+      showNote: false
+    }
+  ];
+
+  let activeGarageIndex = 0;
+  function renderGarageCopy(idx) {
+    const root = document.querySelector("[data-garage]");
+    if (!root) return;
+    const model = GARAGE_MODELS[idx] || GARAGE_MODELS[0];
+    const dict = getMergedDict(currentLang);
+
+    const setText = (id, key) => {
+      const el = document.getElementById(id);
+      if (el && dict[key] !== undefined) el.textContent = dict[key];
+    };
+    const wm = document.getElementById("garage-wordmark");
+    if (wm) wm.textContent = model.wordmark;
+    const corner = document.getElementById("garage-corner-tag");
+    if (corner) corner.textContent = "0" + (idx + 1) + " / 03";
+
+    setText("garage-tag", model.tagKey);
+    setText("garage-name", model.nameKey);
+    setText("garage-desc", model.descKey);
+    setText("garage-s1", model.specs[0]);
+    setText("garage-s2", model.specs[1]);
+    setText("garage-s3", model.specs[2]);
+    setText("garage-s4", model.specs[3]);
+
+    const note = document.getElementById("garage-note");
+    if (note) note.hidden = !model.showNote;
+
+    const waBtn = document.getElementById("garage-wa-cta");
+    if (waBtn) {
+      waBtn.setAttribute("data-wa", model.waKind);
+      const msg = (WA_TEXT[currentLang] && WA_TEXT[currentLang][model.waKind]) || WA_TEXT.id.general;
+      waBtn.setAttribute("href", WA_BASE + encodeURIComponent(msg));
+      if (dict[model.waCtaKey] !== undefined) waBtn.textContent = dict[model.waCtaKey];
+    }
+
+    const specLink = document.getElementById("garage-spec-link");
+    if (specLink) specLink.setAttribute("href", model.specHref);
+  }
+
+  function initInteractiveGarage() {
+    const root = document.querySelector("[data-garage]");
+    if (!root) return;
+    const tabs = [...root.querySelectorAll("[data-garage-tab]")];
+    const slides = [...root.querySelectorAll("[data-garage-slide]")];
+    const panel = document.getElementById("garage-panel");
+    const stage = root.querySelector("[data-garage-stage]");
+
+    function selectModel(nextIdx, focusTab) {
+      const normalized = (nextIdx + GARAGE_MODELS.length) % GARAGE_MODELS.length;
+      const prevIdx = activeGarageIndex;
+      activeGarageIndex = normalized;
+
+      tabs.forEach((t, i) => {
+        const selected = i === normalized;
+        t.setAttribute("aria-selected", selected ? "true" : "false");
+        t.setAttribute("tabindex", selected ? "0" : "-1");
+      });
+      if (panel && tabs[normalized]) {
+        panel.setAttribute("aria-labelledby", tabs[normalized].id);
+      }
+
+      // Ensure target image loads eagerly immediately on selection
+      const targetImg = slides[normalized]?.querySelector("img");
+      if (targetImg && targetImg.loading === "lazy") targetImg.loading = "eager";
+
+      renderGarageCopy(normalized);
+
+      if (prevIdx !== normalized) {
+        slides.forEach((s, i) => s.classList.toggle("is-active", i === normalized));
+        document.dispatchEvent(new CustomEvent("gegaz:garagechange", {
+          detail: { prev: prevIdx, next: normalized }
+        }));
+      }
+      if (focusTab && tabs[normalized]) tabs[normalized].focus();
+    }
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener("click", () => selectModel(idx, false));
+      tab.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") { e.preventDefault(); selectModel(idx + 1, true); }
+        else if (e.key === "ArrowLeft") { e.preventDefault(); selectModel(idx - 1, true); }
+        else if (e.key === "Home") { e.preventDefault(); selectModel(0, true); }
+        else if (e.key === "End") { e.preventDefault(); selectModel(tabs.length - 1, true); }
+      });
+    });
+
+    // Touch & pointer swipe on the visual stage
+    if (stage) {
+      let startX = 0;
+      let startY = 0;
+      stage.addEventListener("pointerdown", (e) => {
+        startX = e.clientX;
+        startY = e.clientY;
+      }, { passive: true });
+      stage.addEventListener("pointerup", (e) => {
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+          selectModel(dx < 0 ? activeGarageIndex + 1 : activeGarageIndex - 1, false);
+        }
+      }, { passive: true });
+    }
   }
 
   function applyLang(lang, persist) {
@@ -197,6 +455,7 @@ if (!("popover" in HTMLElement.prototype)) import("@oddbird/popover-polyfill");
       el.setAttribute("href", WA_BASE + encodeURIComponent(msg));
     });
 
+    renderGarageCopy(activeGarageIndex);
     updateEstimate();
     document.querySelectorAll(".lang-btn").forEach((btn) => {
       btn.setAttribute("aria-pressed", btn.dataset.lang === currentLang ? "true" : "false");
@@ -326,33 +585,23 @@ if (!("popover" in HTMLElement.prototype)) import("@oddbird/popover-polyfill");
 
     handle?.addEventListener("keydown", (e) => {
       const step = e.shiftKey ? 15 : 5;
-      if (e.key === "ArrowLeft") {
-        e.preventDefault();
-        setRimPosition(currentPct - step, true);
-      } else if (e.key === "ArrowRight") {
-        e.preventDefault();
-        setRimPosition(currentPct + step, true);
-      } else if (e.key === "Home") {
-        e.preventDefault();
-        setRimPosition(10, true);
-      } else if (e.key === "End") {
-        e.preventDefault();
-        setRimPosition(90, true);
-      }
+      if (e.key === "ArrowLeft") { e.preventDefault(); setRimPosition(currentPct - step, true); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); setRimPosition(currentPct + step, true); }
+      else if (e.key === "Home") { e.preventDefault(); setRimPosition(10, true); }
+      else if (e.key === "End") { e.preventDefault(); setRimPosition(90, true); }
     });
 
     rimCompare._setWipe = (pct) => setRimPosition(pct, false);
     setRimPosition(50, false);
   }
 
-  // Section reveals, hero entrance, scroll rail, and count-ups run in motion.js via GSAP ScrollTrigger.
-
-  // Init WAI-ARIA Hardware Tabs (if present)
-  const tablist = document.querySelector('[role="tablist"]');
+  // Init WAI-ARIA Hardware Tabs (/products)
+  const tablist = document.querySelector('.hw-tablist[role="tablist"]');
   if (tablist) {
     const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
     function positionIndicator() {
       const active = tablist.querySelector('[aria-selected="true"]');
+      if (!active) return;
       tablist.style.setProperty("--tab-x", active.offsetLeft + "px");
       tablist.style.setProperty("--tab-y", active.offsetTop + active.offsetHeight + "px");
       tablist.style.setProperty("--tab-width", active.offsetWidth + "px");
@@ -401,7 +650,7 @@ if (!("popover" in HTMLElement.prototype)) import("@oddbird/popover-polyfill");
     });
   }
 
-  // Init WhatsApp Redirect Inquiry Form (if present on /contact)
+  // Init WhatsApp Redirect Inquiry Form (/contact)
   const waForm = document.getElementById("wa-inquiry-form");
   if (waForm) {
     const statusBox = document.getElementById("form-status");
@@ -473,7 +722,10 @@ if (!("popover" in HTMLElement.prototype)) import("@oddbird/popover-polyfill");
     });
   }
 
-  // Apply initial theme & language (skip redundant DOM text rewrites when default Indonesian markup already matches)
+  initInteractiveGarage();
+  initPageShutter();
+
+  // Apply initial theme & language
   applyTheme(currentTheme, false);
   let savedLang = "id";
   try {
@@ -484,19 +736,21 @@ if (!("popover" in HTMLElement.prototype)) import("@oddbird/popover-polyfill");
     applyLang("en", false);
   } else {
     currentLang = "id";
+    renderGarageCopy(activeGarageIndex);
     updateEstimate();
     updateThemeButtonLabel();
   }
+
+  initPreloader();
   requestAnimationFrame(setupReel);
 
-  // Proactively flip lazy images inside below-the-fold media bands to eager well before entry
-  // without competing against initial Hero LCP on slow mobile connections.
+  // Preload below-the-fold images ahead of viewport arrival
   let preloadStarted = false;
   function startImagePreloader() {
     if (preloadStarted || !("IntersectionObserver" in window)) return;
     preloadStarted = true;
     const targets = document.querySelectorAll(
-      "[data-build-story], .product-grid, [data-pullback-showcase], [data-reel-root], .turnkey-media-col, .archive-grid-4, .split-media, .shipping-bento, .roster"
+      "[data-build-story], [data-garage], [data-pullback-showcase], [data-reel-root], .turnkey-media-editorial, .archive-grid-4, .split-media, .shipping-bento, .roster"
     );
     if (!targets.length) return;
     const io = new IntersectionObserver((entries) => {
@@ -508,7 +762,7 @@ if (!("popover" in HTMLElement.prototype)) import("@oddbird/popover-polyfill");
         });
         io.unobserve(entry.target);
       });
-    }, { rootMargin: "800px 0px" });
+    }, { rootMargin: "900px 0px" });
     targets.forEach((el) => io.observe(el));
   }
 
@@ -517,19 +771,7 @@ if (!("popover" in HTMLElement.prototype)) import("@oddbird/popover-polyfill");
     startImagePreloader();
     if (motionBooted) return;
     motionBooted = true;
-    ["scroll", "wheel", "pointerdown", "pointermove", "keydown", "touchstart"].forEach(ev => window.removeEventListener(ev, bootMotion));
     import("./motion.js").then(({ startMotion }) => startMotion()).catch(() => {});
   }
-  ["scroll", "wheel", "pointerdown", "keydown", "touchstart"].forEach(ev => window.addEventListener(ev, bootMotion, { once: true, passive: true }));
-  const isDesktopPointer = matchMedia("(min-width: 1024px) and (orientation: landscape) and (hover: hover) and (pointer: fine)").matches;
-  const scheduleMotion = () => {
-    startImagePreloader();
-    if (isDesktopPointer) {
-      window.addEventListener("pointermove", bootMotion, { once: true, passive: true });
-      if ("requestIdleCallback" in window) requestIdleCallback(bootMotion, { timeout: 1200 });
-      else setTimeout(bootMotion, 400);
-    }
-  };
-  if (document.readyState === "complete") scheduleMotion();
-  else window.addEventListener("load", scheduleMotion, { once: true });
+  requestAnimationFrame(bootMotion);
 })();

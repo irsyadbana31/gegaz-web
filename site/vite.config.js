@@ -105,6 +105,7 @@ export default defineConfig(async ({ isPreview }) => {
           const title = metadata.match(/<title>(.*?)<\/title>/)[1];
           const desc = metadata.match(/name="description" content="([^"]+)"/)[1];
           return readLayout()
+            .replace('{{page}}', page)
             .replace('<!-- metadata -->', metadata.trim())
             .replace('<!-- content -->', body.trim())
             .replaceAll('{{url}}', origin + path)

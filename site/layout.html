@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id" data-theme="light">
+<html lang="id" data-theme="light" data-page="{{page}}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -39,6 +39,10 @@
         document.documentElement.setAttribute("data-theme", t);
         var m = document.querySelector('meta[name="color-scheme"]');
         if (m) m.content = t;
+        var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!reduced && !sessionStorage.getItem("gegaz-intro")) {
+          document.documentElement.classList.add("has-intro");
+        }
       } catch (e) {}
     })();
   </script>
@@ -62,6 +66,24 @@
 </head>
 <body>
   <a class="skip-link" href="#main-content" data-i18n="skip">Langsung ke konten utama</a>
+
+  <div class="site-preloader" id="site-preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <img sizes="200px" class="preloader-logo" src="/images/logo/GEGAZ_KART_Logo_dark-v2.webp" alt="GEGAZ Karting" width="1200" height="520" loading="eager" decoding="sync">
+      <span class="preloader-kicker tabular" data-i18n="preloaderKicker">CIKARANG · SEJAK 2009</span>
+      <div class="preloader-meter">
+        <span class="preloader-count tabular" id="preloader-count">00</span>
+        <div class="preloader-bar"><span class="preloader-fill" id="preloader-fill"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-shutter" id="page-shutter" aria-hidden="true"></div>
+
+  <div class="motorsport-cursor" id="motorsport-cursor" aria-hidden="true">
+    <span class="cursor-dot"></span>
+    <span class="cursor-ring"><span class="cursor-label" id="cursor-label"></span></span>
+  </div>
 
   <header class="site-header">
     <div class="container header-inner">
@@ -127,7 +149,7 @@
           </svg>
         </button>
 
-        <a class="btn-primary" data-wa="general" href="https://wa.me/6281511977397?text=Halo%20GEGAZ%20Karting%2C%20saya%20ingin%20menanyakan%20informasi%20unit%20dan%20penawaran%20harga." target="_blank" rel="noopener noreferrer" data-i18n="headerCta">Minta Penawaran</a>
+        <a class="btn-primary" data-cursor="quote" data-wa="general" href="https://wa.me/6281511977397?text=Halo%20GEGAZ%20Karting%2C%20saya%20ingin%20menanyakan%20informasi%20unit%20dan%20penawaran%20harga." target="_blank" rel="noopener noreferrer" data-i18n="headerCta">Minta Penawaran</a>
 
         <button type="button" class="mobile-menu-btn" id="menu-open" aria-expanded="false" aria-controls="mobile-drawer" data-i18n="menuOpen">Menu</button>
       </div>
