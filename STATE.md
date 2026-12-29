@@ -1,5 +1,9 @@
 # GEGAZ Karting | Handover and verification ledger
 
+**29 December 2026 · main · Build Story Step 01/05 Decode Fix (`#story-step-1`)**
+
+Built on `f2845a0` (`site/index.html`): switched `#story-step-1` (`3375-IMG_2867.webp`) from `fetchpriority="low" decoding="async"` to `decoding="sync"` (keeping `loading="eager"`), and verified no CSS rule or GSAP state hides `#story-step-1` at `768x1024` portrait (`is-mobile-flow` active, `display: block`, `opacity: 1`, `clip-path: none`). Re-captured `anti-slop/stage2-2-2026-12-29/home-768x1024-dark.webp` after awaiting `complete && naturalWidth > 0 && decode()` on all 28 visible images plus 2 `requestAnimationFrame` ticks and visually confirmed Step `01 / 05` tube-cutting sparks plus Steps `02-05` and all product cards render 100% solid (`0` blank boxes, `0` overflow). Verified `npm run build && npm run check` exit `0` and Lighthouse CLI on `/`: Desktop **`100` Perf / `100` A11y / `100` BP / `100` SEO (`LCP 0.6 s`, `TBT 0 ms`, `CLS 0`)**, Mobile **`99` Perf / `100` A11y / `100` BP / `100` SEO (`LCP 2.0 s` / `1973 ms`, `TBT 30 ms`, `CLS 0`)**.
+
 **29 December 2026 · main · Stage 2.2 Real-Device Polish Pass**
 
 Built on `5ad4437` across `site/` based on real Android Chrome recordings & desktop-site-on-mobile captures (keeping Grade S+ desktop/mobile Hero, Products, Business Package, Contact, and 404 designs intact):
