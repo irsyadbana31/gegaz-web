@@ -488,8 +488,33 @@ if (!("popover" in HTMLElement.prototype)) import("@oddbird/popover-polyfill");
     updateThemeButtonLabel();
   }
   requestAnimationFrame(setupReel);
+
+  // Proactively flip lazy images inside below-the-fold media bands to eager well before entry
+  // without competing against initial Hero LCP on slow mobile connections.
+  let preloadStarted = false;
+  function startImagePreloader() {
+    if (preloadStarted || !("IntersectionObserver" in window)) return;
+    preloadStarted = true;
+    const targets = document.querySelectorAll(
+      "[data-build-story], .product-grid, [data-pullback-showcase], [data-reel-root], .turnkey-media-col, .archive-grid-4, .split-media, .shipping-bento, .roster"
+    );
+    if (!targets.length) return;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.querySelectorAll('img[loading="lazy"]').forEach((img) => {
+          img.loading = "eager";
+          if (img.complete && img.naturalWidth > 0) img.decode?.().catch(() => {});
+        });
+        io.unobserve(entry.target);
+      });
+    }, { rootMargin: "800px 0px" });
+    targets.forEach((el) => io.observe(el));
+  }
+
   let motionBooted = false;
   function bootMotion() {
+    startImagePreloader();
     if (motionBooted) return;
     motionBooted = true;
     ["scroll", "wheel", "pointerdown", "pointermove", "keydown", "touchstart"].forEach(ev => window.removeEventListener(ev, bootMotion));
@@ -498,6 +523,7 @@ if (!("popover" in HTMLElement.prototype)) import("@oddbird/popover-polyfill");
   ["scroll", "wheel", "pointerdown", "keydown", "touchstart"].forEach(ev => window.addEventListener(ev, bootMotion, { once: true, passive: true }));
   const isDesktopPointer = matchMedia("(min-width: 768px) and (hover: hover) and (pointer: fine)").matches;
   const scheduleMotion = () => {
+    startImagePreloader();
     if (isDesktopPointer) {
       window.addEventListener("pointermove", bootMotion, { once: true, passive: true });
       if ("requestIdleCallback" in window) requestIdleCallback(bootMotion, { timeout: 1200 });

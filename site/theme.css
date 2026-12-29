@@ -782,8 +782,8 @@ select:not(:disabled),
 }
 
 .hero-photo-wrap img {
-  object-position: 72% center;
-  transform-origin: 72% center;
+  object-position: 32% 68%;
+  transform-origin: 35% 65%;
 }
 
 .factory-hero-photo {
@@ -977,6 +977,27 @@ select:not(:disabled),
   clip-path: inset(0 0 0 50%);
 }
 
+.story-wipe-line {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  transform: translateX(50%);
+  opacity: 0.55;
+  will-change: transform, opacity;
+}
+
+.story-wipe-line::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  background-color: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 0 0 1px rgba(8, 17, 31, 0.25);
+}
+
 .story-scrim {
   position: absolute;
   inset: auto 0 0 0;
@@ -1153,6 +1174,11 @@ select:not(:disabled),
     will-change: clip-path;
   }
 
+  .story-scroll-track.is-scrubbed .story-wipe-line {
+    transform: translateX(0%);
+    opacity: 0;
+  }
+
   .story-scroll-track.is-scrubbed .story-media-layer img {
     will-change: transform;
   }
@@ -1187,6 +1213,19 @@ select:not(:disabled),
 
   .story-scroll-track.is-mobile-flow .story-step-name {
     display: none;
+  }
+
+  .story-scroll-track.is-mobile-flow .story-scene[data-has-wipe="true"] .story-media-base {
+    clip-path: none;
+  }
+
+  .story-scroll-track.is-mobile-flow .story-scene[data-has-wipe="true"] .story-media-wipe {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  .story-scroll-track.is-mobile-flow .story-wipe-line {
+    transform: translateX(0%);
+    opacity: 0;
   }
 
   .story-scene {
@@ -1297,9 +1336,9 @@ select:not(:disabled),
 .rim-tag {
   position: absolute;
   top: 12px;
-  z-index: 3;
+  z-index: 5;
   padding: 5px 10px;
-  background-color: rgba(8, 17, 31, 0.86);
+  background-color: rgba(8, 17, 31, 0.88);
   color: #FFFFFF;
   font-family: var(--font-display);
   font-size: 12px;
@@ -1335,7 +1374,7 @@ select:not(:disabled),
   position: absolute;
   top: 50%;
   left: var(--wipe, 50%);
-  z-index: 5;
+  z-index: 6;
   transform: translate(-50%, -50%);
   width: 46px;
   height: 46px;
@@ -1659,7 +1698,7 @@ select:not(:disabled),
 .client-logos .client-noah-park { height: 68px; }
 .client-logos .client-bigs-bali { height: 72px; }
 [data-theme="dark"] .client-logos img { filter: invert(1); }
-[data-theme="dark"] .client-logos .client-bigs-bali { filter: brightness(1.45); }
+[data-theme="dark"] .client-logos .client-bigs-bali { filter: brightness(1.06) contrast(1.18); }
 
 .product-body .photo-caption {
   font-size: 0.8125rem;
@@ -2400,7 +2439,7 @@ select:not(:disabled),
   font-size: 16px;
   background-color: #FFFFFF;
   color: var(--text-primary);
-  border: 1px solid var(--border-control);
+  border: 1px solid #94A3B8;
   border-radius: var(--radius-md);
 }
 
@@ -2408,6 +2447,7 @@ select:not(:disabled),
 :root[data-theme="dark"] .field-group select,
 :root[data-theme="dark"] .field-group textarea {
   background-color: var(--bg-canvas);
+  border-color: var(--border-control);
 }
 
 .field-group [aria-invalid="true"] {
@@ -2751,8 +2791,9 @@ a:active, button:active { text-decoration: underline; }
 .status-tag.estimate { color: var(--text-primary); border-inline-start: 2px solid var(--spot-marker); }
 
 @media (max-width: 639px) {
-  .hero-actions.factory-actions, .turnkey-copy .hero-actions { grid-template-columns: 1fr; }
-  .factory-actions a, .page-hero-actions a { width: 100%; }
+  .hero-actions.factory-actions, .turnkey-copy .hero-actions, .error-content .hero-actions { grid-template-columns: 1fr; }
+  .factory-actions a, .page-hero-actions a, .error-content .hero-actions a { width: 100%; }
+  .estimator-actions .btn-primary { padding: 10px 12px; font-size: 12.5px; letter-spacing: 0.03em; gap: 6px; }
   .metric-val, .tele-val { text-wrap: balance; }
   .btn-primary, .btn-outline { text-align: center; white-space: normal; }
 }
@@ -3537,7 +3578,10 @@ html:has(.lightbox[open]) { overflow: hidden; }
 
 @media (max-width: 639px) {
   .hero-photo-wrap { aspect-ratio: 4 / 3; }
-  .hero-photo-wrap img { object-position: 72% center; transform-origin: 72% center; }
+  .hero-photo-wrap img { object-position: center 65%; transform-origin: center 65%; }
+  .rim-tag { top: 8px; padding: 4px 8px; font-size: 10.5px; }
+  .rim-tag--before { left: 8px; }
+  .rim-tag--after { right: 8px; }
 }
 
 @media (max-width: 364px) {

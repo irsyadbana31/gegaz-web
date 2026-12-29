@@ -73,12 +73,17 @@ assert.match(missing, /404 \/ BATAS LINTASAN/);
 assert.match(missing, /404 \/ TRACK LIMITS/);
 for (const path of ['/', '/products']) assert(missing.split('<main')[1].split('</main>')[0].includes('href="' + path + '"'));
 const home = pages.get('/');
-const hero = home.match(/<img[^>]*src="\/images\/hero\/3164-IMG_3759.webp"[^>]*>/)[0];
+const hero = home.match(/<img[^>]*src="\/images\/circuit\/157-20230305_111224.webp"[^>]*>/)[0];
 assert(hero.includes('loading="eager"') && hero.includes('fetchpriority="high"'));
 assert.equal(home.match(/data-story-scene="/g)?.length, 5, 'Home Build Story 5 scenes');
+assert.match(home, /id="story-step-1"[\s\S]*?loading="eager"/, 'Build Story scene 01 eager');
+for (const m of home.matchAll(/<span[^>]*class="tele-val[^"]*"[^>]*>/g)) assert(m[0].includes('data-no-count'), 'tele-val no count-up');
+assert.match(home, /class="case-big-num[^"]*"[^>]*data-no-count/, 'case-big-num no count-up');
 assert.doesNotMatch(read('theme.css'), /100vh|band-dark/, 'No 100vh or band-dark in theme.css');
 assert.doesNotMatch(pages.get('/factory'), /heritage-crest/, 'No floating crest in /factory');
 assert.match(pages.get('/factory'), /data-pullback-frame/, 'Factory pull-back showcase');
+assert.match(pages.get('/factory'), /3431-IMG_3234\.webp"[^>]*loading="eager"/, 'Factory pullback 3431 eager');
+assert.match(pages.get('/factory'), /3353-IMG_7422\.webp"[^>]*loading="eager"/, 'Factory pullback 3353 eager');
 assert.match(pages.get('/products'), /data-rim-compare/, 'Products wheel rim wipe');
 // The browser must preload precisely the candidate that picture will select.
 const preload = home.match(/<link [^>]*as="image"[^>]*>/)[0];

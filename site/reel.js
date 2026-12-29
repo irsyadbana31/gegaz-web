@@ -21,7 +21,9 @@ export function setupReel() {
     const format = n => String(n).padStart(2, "0");
     let current = 0;
 
-    const targetLeft = idx => Math.max(0, figures[idx].offsetLeft - reel.offsetLeft);
+    const targetLeft = idx => figures[idx].offsetParent === reel
+      ? figures[idx].offsetLeft
+      : Math.max(0, figures[idx].offsetLeft - reel.offsetLeft);
 
     function select(index) {
       current = index;
@@ -100,6 +102,10 @@ export function setupReel() {
     dialog.addEventListener("close", () => shots[current].focus({ preventScroll: true }));
 
     nav.hidden = false;
+    clearTimeout(settle);
+    reel.style.scrollBehavior = "auto";
+    reel.scrollLeft = 0;
+    reel.style.scrollBehavior = "";
     select(0);
   });
 }

@@ -51,13 +51,13 @@ async function prepareMedia(source) {
     copyFileSync('public' + favicon, output + favicon);
   }
 
-  // Mobile 4:3 hero crop from the blue GEGAZ chassis hero photo focused on the tubular frame and sidepod.
-  const hero = '/images/hero/3164-IMG_3759.webp';
+  // Mobile 4:3 hero crop from the track-ready rental kart fleet photo focused on Kart #08 and lineup.
+  const hero = '/images/circuit/157-20230305_111224.webp';
   const photo = sharp('public' + hero);
   const { width, height } = await photo.metadata();
   const cropWidth = Math.round(height * 4 / 3);
   const mobileCrop = photo.extract({
-    left: Math.min(width - cropWidth, Math.round((width - cropWidth) * 0.72)),
+    left: Math.min(width - cropWidth, Math.round((width - cropWidth) * 0.14)),
     top: 0,
     width: cropWidth,
     height

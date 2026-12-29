@@ -200,6 +200,8 @@ function setupBuildStory() {
       }
       const wipe = scene.querySelector("[data-story-wipe]");
       if (wipe) gsap.set(wipe, { clipPath: "inset(0% 100% 0% 0%)" });
+      const wipeLine = scene.querySelector("[data-story-wipe-line]");
+      if (wipeLine) gsap.set(wipeLine, { xPercent: 0, opacity: 0 });
       const baseImg = scene.querySelector(".story-media-base img");
       if (baseImg) gsap.set(baseImg, { scale: i === 0 ? 1.04 : 1.06 });
       const wipeImg = wipe?.querySelector("img");
@@ -228,6 +230,7 @@ function setupBuildStory() {
       const start = i;
       const baseImg = scene.querySelector(".story-media-base img");
       const wipe = scene.querySelector("[data-story-wipe]");
+      const wipeLine = scene.querySelector("[data-story-wipe-line]");
       const wipeImg = wipe?.querySelector("img");
 
       if (i === 0) {
@@ -241,6 +244,11 @@ function setupBuildStory() {
         // Reading plateau: 0.24 -> 0.48
         if (wipe) {
           tl.to(wipe, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.28, ease: "power2.inOut" }, start + 0.48);
+          if (wipeLine) {
+            tl.fromTo(wipeLine, { xPercent: 0 }, { xPercent: 100, duration: 0.28, ease: "power2.inOut" }, start + 0.48);
+            tl.to(wipeLine, { opacity: 0.75, duration: 0.04, ease: "none" }, start + 0.48);
+            tl.to(wipeLine, { opacity: 0, duration: 0.04, ease: "none" }, start + 0.72);
+          }
           if (wipeImg) tl.to(wipeImg, { scale: 1, duration: 0.3, ease: "power2.out" }, start + 0.48);
         }
         // Hold final plateau through start + 1.0
@@ -289,6 +297,8 @@ function setupBuildStory() {
         gsap.set(scene, { clearProps: "clipPath" });
         const wipe = scene.querySelector("[data-story-wipe]");
         if (wipe) gsap.set(wipe, { clearProps: "clipPath" });
+        const wipeLine = scene.querySelector("[data-story-wipe-line]");
+        if (wipeLine) gsap.set(wipeLine, { clearProps: "transform,opacity" });
         scene.querySelectorAll("img").forEach(img => gsap.set(img, { clearProps: "transform" }));
       });
     };
@@ -301,22 +311,28 @@ function setupBuildStory() {
 
     scenes.forEach((scene, i) => {
       const wipe = scene.querySelector("[data-story-wipe]");
+      const wipeLine = scene.querySelector("[data-story-wipe-line]");
       if (wipe) {
-        gsap.fromTo(
+        const wipeTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: scene,
+            start: "top 68%",
+            end: "bottom 42%",
+            scrub: 0.25,
+            invalidateOnRefresh: true
+          }
+        });
+        wipeTl.fromTo(
           wipe,
           { clipPath: "inset(0% 100% 0% 0%)" },
-          {
-            clipPath: "inset(0% 0% 0% 0%)",
-            ease: "none",
-            scrollTrigger: {
-              trigger: scene,
-              start: "top 68%",
-              end: "bottom 42%",
-              scrub: 0.25,
-              invalidateOnRefresh: true
-            }
-          }
+          { clipPath: "inset(0% 0% 0% 0%)", ease: "none", duration: 1 },
+          0
         );
+        if (wipeLine) {
+          wipeTl.fromTo(wipeLine, { xPercent: 0 }, { xPercent: 100, ease: "none", duration: 1 }, 0);
+          wipeTl.fromTo(wipeLine, { opacity: 0 }, { opacity: 0.75, ease: "none", duration: 0.08 }, 0);
+          wipeTl.to(wipeLine, { opacity: 0, ease: "none", duration: 0.08 }, 0.92);
+        }
       }
       ScrollTrigger.create({
         trigger: scene,
@@ -346,6 +362,8 @@ function setupBuildStory() {
       scenes.forEach(scene => {
         const wipe = scene.querySelector("[data-story-wipe]");
         if (wipe) gsap.set(wipe, { clearProps: "clipPath" });
+        const wipeLine = scene.querySelector("[data-story-wipe-line]");
+        if (wipeLine) gsap.set(wipeLine, { clearProps: "transform,opacity" });
       });
     };
   });
@@ -421,7 +439,7 @@ function setupFactoryPullbackReveal() {
 
   tl.fromTo(
     frame,
-    { clipPath: "inset(10% 14% round 4px)" },
+    { clipPath: "inset(4% 6% round 4px)" },
     { clipPath: "inset(0% 0% round 4px)", ease: "power2.out", duration: 1 },
     0
   );
@@ -546,71 +564,6 @@ function setupProductCardsAndHondaReveal() {
   }
 }
 
-function setupCountUpOnce() {
-  const cells = document.querySelectorAll(".tele-val:not([data-no-count]), .case-big-num:not([data-no-count])");
-  cells.forEach(cell => {
-    ScrollTrigger.create({
-      trigger: cell,
-      start: "top 92%",
-      once: true,
-      onEnter: () => {
-        if (reduced.matches) return;
-        const finalText = cell.textContent;
-        const match = finalText.match(/\d+/);
-        if (!match) return;
-        const digits = match[0];
-        const target = Number(digits);
-        if (!Number.isFinite(target) || target <= 0) return;
-
-        const [prefix, suffix] = finalText.split(digits);
-        const slot = document.createElement("span");
-        slot.className = "count-slot tabular";
-        const label = document.createElement("span");
-        label.textContent = digits;
-        const display = document.createElement("span");
-        display.setAttribute("aria-hidden", "true");
-        display.textContent = "0".repeat(digits.length);
-        slot.append(label, display);
-        cell.replaceChildren(prefix, slot, suffix);
-
-        const state = { value: 0 };
-        let done = false;
-        let tween = null;
-
-        function restore(keepLangText) {
-          if (done) return;
-          done = true;
-          if (tween) tween.kill();
-          document.removeEventListener("gegaz:langchange", onLangChange);
-          if (!keepLangText && display.isConnected) {
-            cell.textContent = finalText;
-          }
-        }
-        function onLangChange() {
-          restore(true);
-        }
-
-        activeCleanups.push(() => restore(false));
-        document.addEventListener("gegaz:langchange", onLangChange);
-
-        tween = gsap.to(state, {
-          value: target,
-          duration: 0.8,
-          ease: "power3.out",
-          onUpdate: () => {
-            if (!display.isConnected) {
-              restore(true);
-              return;
-            }
-            display.textContent = String(Math.floor(state.value)).padStart(digits.length, "0");
-          },
-          onComplete: () => restore(false)
-        });
-      }
-    });
-  });
-}
-
 function setupSectionReveals() {
   const targets = document.querySelectorAll(REVEAL_SELECTOR);
   targets.forEach(el => {
@@ -719,7 +672,6 @@ function enableKinetic() {
     setupFactoryPullbackReveal();
     setupScrollRailAndParallax();
     setupProductCardsAndHondaReveal();
-    setupCountUpOnce();
     setupSectionReveals();
     setupMagneticPrimaryCtas();
   });
