@@ -1,4 +1,12 @@
 # GEGAZ Karting | Handover and verification ledger
+**29 December 2026 · main · Native touch hero and desktop WebGL fallback**
+
+Home fix `95c0092` keeps the native picture on touch devices. Only hover-capable fine pointers without touch points load the WebGL module when motion is enabled. Desktop uploads a full-size canvas texture and tests the first rendered frame before revealing it. At widths up to 680 px the hero can grow beyond the viewport, with at least 270 px reserved for the photo.
+
+- Production build and checks passed. With motion enabled, a forced all-black desktop readback sampled all three positions and kept the native image visible.
+- Local Lighthouse 13.9.1 on production builds, single runs. Mobile Performance rose from 69 to 93 and total blocking time fell from 1,160 to 170 ms. The 532 KB uncompressed WebGL bundle disappeared from the mobile request list. Desktop Performance scored 94 with WebGL loaded. Both profiles scored 100 for Accessibility, Best Practices and SEO.
+- Verified on gegaz-web.pages.dev in Light and Dark with motion enabled. Chromium CDP at 1440×900 mounted WebGL and at 375×812 used the native photo. Playwright WebKit on the iPhone 15 Pro profile and a short 393×540 viewport kept 277 px and 270 px of photo height respectively. Touch runs made no WebGL bundle requests. All eight completed checks showed non-black photo pixels, no horizontal overflow and zero console errors. One desktop navigation required a retry. The white and navy fades remain intact. Physical iPhone and SFSafariViewController testing remains unverified.
+
 **29 December 2026 · main · Light Home hero**
 
 Based on `cb56c00`. The unfiltered photo fades to white with separate desktop and mobile gradients. Light mode uses the portrait overlap on all screens to keep the kicker legible. The CTA, HUD and typography overrides are local to Home. The floating header and dark rules are unchanged.
