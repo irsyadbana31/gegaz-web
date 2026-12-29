@@ -232,7 +232,7 @@ function setupKineticRibbon() {
   });
 }
 
-// Stage 3: Desktop Pinned Horizontal Scroll Cinema Track + Mobile/Portrait 3D Swipe Coverflow Deck
+// Stage 3: Desktop pinned cinema + mobile/portrait swipe deck
 function setupBuildStory() {
   const root = document.querySelector("[data-build-story]");
   if (!root) return;
@@ -395,49 +395,65 @@ function setupBuildStory() {
       };
     }
 
-    // Mobile, Portrait Tablet (768x1024), Phone Desktop-Site (980x2180), & Touch:
-    // Compact Horizontal 3D Swipe Coverflow Deck (zero vertical bloat!)
+    // Native horizontal scrolling on touch and portrait layouts.
     root.classList.remove("is-horizontal");
     root.classList.add("is-swipe-deck");
 
+    let activeIndex = -1;
+    let scrollFrame = 0;
+
     function syncDeckActive() {
-      const vpLeft = viewport.scrollLeft;
+      scrollFrame = 0;
+      const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
       let best = 0;
-      let bestDist = Infinity;
-      scenes.forEach((sc, i) => {
-        const d = Math.abs(sc.offsetLeft - viewport.offsetLeft - vpLeft);
-        if (d < bestDist) {
-          bestDist = d;
-          best = i;
-        }
-      });
+      if (viewport.scrollLeft >= maxScroll - 8) {
+        // The last card can reach the right edge before it reaches the center.
+        best = scenes.length - 1;
+      } else {
+        const view = viewport.getBoundingClientRect();
+        const center = view.left + view.width / 2;
+        let bestDist = Infinity;
+        scenes.forEach((scene, i) => {
+          const rect = scene.getBoundingClientRect();
+          const distance = Math.abs(rect.left + rect.width / 2 - center);
+          if (distance < bestDist) {
+            bestDist = distance;
+            best = i;
+          }
+        });
+      }
+      if (activeIndex === best) return;
+      activeIndex = best;
       setActiveStep(best, 1);
     }
 
-    let scrollTimer = null;
     const onDeckScroll = () => {
-      clearTimeout(scrollTimer);
-      scrollTimer = setTimeout(syncDeckActive, 60);
+      if (!scrollFrame) scrollFrame = requestAnimationFrame(syncDeckActive);
     };
     viewport.addEventListener("scroll", onDeckScroll, { passive: true });
+    viewport.addEventListener("scrollend", onDeckScroll);
+    window.addEventListener("resize", onDeckScroll);
     viewport.scrollLeft = 0;
-    setActiveStep(0, 1);
+    syncDeckActive();
 
     const listeners = jumpBtns.map((btn, idx) => {
       const onClick = () => {
         const target = scenes[idx];
         if (!target) return;
-        const left = Math.max(0, target.offsetLeft - viewport.offsetLeft);
+        const left = idx === scenes.length - 1
+          ? Math.max(0, viewport.scrollWidth - viewport.clientWidth)
+          : target.getBoundingClientRect().left - scenes[0].getBoundingClientRect().left;
         viewport.scrollTo({ left, behavior: reduced.matches ? "auto" : "smooth" });
-        setActiveStep(idx, 1);
       };
       btn.addEventListener("click", onClick);
       return () => btn.removeEventListener("click", onClick);
     });
 
     return () => {
-      clearTimeout(scrollTimer);
+      cancelAnimationFrame(scrollFrame);
       viewport.removeEventListener("scroll", onDeckScroll);
+      viewport.removeEventListener("scrollend", onDeckScroll);
+      window.removeEventListener("resize", onDeckScroll);
       listeners.forEach(off => off());
       root.classList.remove("is-swipe-deck");
     };

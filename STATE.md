@@ -1,4 +1,10 @@
 # GEGAZ Karting | Handover and verification ledger
+**29 December 2026 · main · Swipe deck and hardware tabs**
+
+Based on `8eac347`. Home uses native proximity snapping, contained horizontal overscroll and opacity-only card emphasis. A single animation frame reads the nearest card center and only updates the rail when the active step changes. The final 8 px select step 05, and its button scrolls to the end. A scrollend listener reconciles the final position. Products hides the previous hardware panel immediately and fades in only the selected panel.
+
+- `npm run build && npm run check` passed. Chromium CDP (375x812, Android emulation) and Playwright WebKit (iPhone 15 Pro, 393x852) matched all five cards and pills by scrolling and tapping. The last pill held `aria-current="step"` at index 4, including after CDP touch flicks.
+- Products 03 to 04 showed no simultaneous panels across 26 Chromium and 5 WebKit samples. Both browsers reported zero console errors and zero horizontal document overflow. Tablet 768x1024 retained the deck and desktop 1440x900 retained pinned cinema. Physical Android frame pacing was not measured.
 
 **29 December 2026 · main · Stage 3.1 | Hero framing and iPhone polish**
 

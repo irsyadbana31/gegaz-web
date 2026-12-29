@@ -1419,11 +1419,13 @@ button {
   gap: 16px;
 }
 
-/* Default & Mobile/Portrait: Compact Horizontal 3D Swipe Coverflow Deck (Zero vertical 5-box stack!) */
+/* Native swipe deck for touch and portrait layouts. */
 .story-viewport {
   overflow-x: auto;
   overflow-y: hidden;
-  scroll-snap-type: x mandatory;
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
   padding-inline: var(--gutter);
@@ -1453,13 +1455,11 @@ button {
   border: 1px solid var(--border-subtle);
   background-color: #08111F;
   aspect-ratio: 4 / 3;
-  transform: scale(0.95);
   opacity: 0.88;
-  transition: transform 280ms var(--ease-out), opacity 280ms var(--ease-out);
+  transition: opacity 140ms var(--ease-out);
 }
 
 .story-scene.is-active {
-  transform: scale(1);
   opacity: 1;
 }
 
@@ -2745,20 +2745,9 @@ button {
   background-color: var(--bg-surface);
   padding-block: 8px;
 }
-.hw-panel[hidden] { display: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .hw-panel {
-    opacity: 1;
-    transform: translateY(0);
-    transition-property: opacity, transform, display;
-    transition-duration: 260ms;
-    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-    transition-behavior: allow-discrete;
-  }
-  .hw-panel[hidden] {
-    opacity: 0;
-    transform: translateY(6px);
-    pointer-events: none;
+  .hw-panel:not([hidden]) {
+    transition: opacity 260ms var(--ease-out), transform 260ms var(--ease-out);
   }
   @starting-style {
     .hw-panel:not([hidden]) {
