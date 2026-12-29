@@ -1388,12 +1388,18 @@ button {
 /* Scroll-Driven 3D Kart Architecture Stage (Dual-Theme Light & Dark Studio Parity) */
 .kart3d-section {
   --header-h: 77px;
+  padding-top: clamp(32px, 3vw, 44px);
   background-color: var(--bg-canvas);
   border-bottom: 1px solid var(--border-subtle);
 }
 
+.kart3d-section .datum-rule {
+  margin-bottom: 14px;
+}
+
 .kart3d-head {
   align-items: flex-end;
+  margin-bottom: 20px;
 }
 
 .kart3d-eyebrow {
@@ -1463,7 +1469,7 @@ button {
 .kart3d-stage-box {
   position: relative;
   width: 100%;
-  height: clamp(420px, calc(100svh - var(--header-h) - 56px), 580px);
+  height: clamp(400px, calc(100svh - var(--header-h) - 72px), 540px);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   background: radial-gradient(ellipse 80% 62% at 50% 72%, #FFFFFF 0%, #F5F5F0 68%, #ECECE6 100%);

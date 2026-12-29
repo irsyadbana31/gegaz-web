@@ -1,5 +1,12 @@
 # GEGAZ Karting | Handover and verification ledger
 
+**29 December 2026 · main · 3D Kart Ground Contact Shadow & Desktop Ch1 Full-Fit Final Polish**
+
+Built on `6fdbe06` across `site/kart3d.js`, `site/theme.css`, and re-rendered `site/public/images/models/gegaz-kart-fallback.webp` (`19.8 KB`; `460 KB` `gegaz-kart.glb`, lazy load, framing, mobile blueprint, Ch4 sticky pin, Home Hero, and inner pages untouched):
+1. **Grounded Light Mode Studio Shadow (`site/kart3d.js`, `site/public/images/models/gegaz-kart-fallback.webp`):** Expanded the baked ground contact shadow plane to `2.90 × 2.30 m` (`y = 0.001`, `renderOrder = -1`, `toneMapped: false` to prevent ACESFilmic washout), boosted Light Mode `shadowMat.opacity` to `0.80` (Dark Mode balanced at `0.84`), and sized `#0B1220` softbox penumbra, underbody bumper-skirt AO, and 4-tire contact spots cleanly past the `1.82 × 1.40 m` wrap-around HDPE bumper perimeter so the kart sits firmly grounded on `#F5F5F0`/`#FFFFFF` and in re-rendered `gegaz-kart-fallback.webp`.
+2. **Full Desktop Ch1 Stage & Caption Fit Inside `1440×900` (`site/theme.css`):** Tightened `.kart3d-section` top padding (`clamp(32px, 3vw, 44px)`), `.datum-rule` (`margin-bottom: 14px`), and `.kart3d-head` (`margin-bottom: 20px`), and capped `.kart3d-stage-box` height to `clamp(400px, calc(100svh - var(--header-h) - 72px), 540px)` so on initial Ch1 entry at `1440×900` the entire 3D stage and bottom `.kart3d-disclaimer` caption pill sit 100% visible inside the viewport (`stageTop: 272 px`, `stageBottom: 812 px`, `disclaimerBottom: 799 px` out of `900 px`), while Ch2–Ch4 sticky pin clearance stays locked at `stageTop: 101 px` / `badgeTop: 116 px` below `headerBottom: 81 px`.
+- **Verification PASS:** `npm run build && npm run check` exit `0` (before & after fallback re-render); Chromium CDP verified `glbLoadedAtTop: false`, `0` console/WebGL errors, `0` overflow, `0` `<44px` tap targets; visually audited updated `gegaz-kart-fallback.webp`, `kart3d-1440-light-ch1-blueprint.webp`, `kart3d-1440-light-ch3-engine.webp`, and `kart3d-1440-dark-en-ch4-overview.webp` PASS.
+
 **29 December 2026 · main · 3D Kart Architecture Stage Polish Pass (`#arsitektur-kart`)**
 
 Built on `e35c9dd` across `site/kart3d.js`, `site/theme.css`, `site/index.html`, `site/motion.js`, and re-rendered `site/public/images/models/gegaz-kart-fallback.webp` (`18.5 KB`; `site/public/models/gegaz-kart.glb` `460 KB`, lazy load, Light/Dark parity, ID/EN copy, Home Hero, and inner pages untouched):

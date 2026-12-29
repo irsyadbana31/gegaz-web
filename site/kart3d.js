@@ -46,14 +46,15 @@ function createContactShadowTexture() {
 
   ctx.clearRect(0, 0, size, size);
 
-  const drawEllipse = (cx, cy, rx, ry, alpha) => {
+  const drawEllipse = (cx, cy, rx, ry, alpha, coreStop = 0.25) => {
     ctx.save();
     ctx.translate(cx, cy);
     ctx.scale(rx, ry);
-    const g = ctx.createRadialGradient(0, 0, 0.1, 0, 0, 1);
-    g.addColorStop(0, `rgba(6, 12, 24, ${alpha})`);
-    g.addColorStop(0.5, `rgba(6, 12, 24, ${alpha * 0.52})`);
-    g.addColorStop(1, "rgba(6, 12, 24, 0)");
+    const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+    g.addColorStop(0, `rgba(11, 18, 32, ${alpha})`);
+    g.addColorStop(coreStop, `rgba(11, 18, 32, ${alpha * 0.88})`);
+    g.addColorStop(0.62, `rgba(11, 18, 32, ${alpha * 0.38})`);
+    g.addColorStop(1, "rgba(11, 18, 32, 0)");
     ctx.fillStyle = g;
     ctx.beginPath();
     ctx.arc(0, 0, 1, 0, Math.PI * 2);
@@ -61,14 +62,15 @@ function createContactShadowTexture() {
     ctx.restore();
   };
 
-  // Soft outer studio AO under full bumper & chassis footprint
-  drawEllipse(256, 256, 224, 174, 0.54);
-  drawEllipse(256, 256, 186, 134, 0.42);
-  // Crisp grounded tire contact patches (front +X right side, rear -X left side)
-  drawEllipse(346, 164, 50, 30, 0.82);
-  drawEllipse(346, 348, 50, 30, 0.82);
-  drawEllipse(150, 148, 58, 36, 0.88);
-  drawEllipse(150, 364, 58, 36, 0.88);
+  // Wide soft overhead-softbox floor shadow extending cleanly past the 1.82x1.40m bumper skirt (offset opposite key light)
+  drawEllipse(248, 266, 240, 224, 0.38, 0.46);
+  // Crisp underbody & bumper-skirt AO hugging and peeking ~10 cm past the wrap-around HDPE bumper (#0B1220)
+  drawEllipse(254, 260, 198, 186, 0.64, 0.58);
+  // Tight, dark grounded tire contact spots beneath all 4 wheel footprints (front +X, rear -X)
+  drawEllipse(348, 136, 46, 30, 0.92, 0.42);
+  drawEllipse(348, 376, 46, 30, 0.92, 0.42);
+  drawEllipse(157, 128, 54, 34, 0.95, 0.44);
+  drawEllipse(157, 384, 54, 34, 0.95, 0.44);
 
   const tex = new CanvasTexture(c);
   tex.colorSpace = SRGBColorSpace;
@@ -198,17 +200,19 @@ export function mountKart3D(sectionEl) {
   rimPinkLight.position.set(-2.8, 1.35, 2.7);
   scene.add(ambientLight, keyLight, fillLight, rimCoolLight, rimPinkLight);
 
-  // Soft baked ground contact shadow plane sitting cleanly at y = 0.002
+  // Soft baked ground contact shadow plane sitting cleanly at y = 0.002 (toneMapped: false prevents ACES washout)
   const shadowTex = createContactShadowTexture();
   const shadowMat = new MeshBasicMaterial({
     map: shadowTex,
     transparent: true,
-    opacity: 0.58,
-    depthWrite: false
+    opacity: 0.80,
+    depthWrite: false,
+    toneMapped: false
   });
-  const shadowPlane = new Mesh(new PlaneGeometry(2.55, 1.98), shadowMat);
+  const shadowPlane = new Mesh(new PlaneGeometry(2.90, 2.30), shadowMat);
   shadowPlane.rotation.x = -Math.PI / 2;
-  shadowPlane.position.set(0, 0.002, 0);
+  shadowPlane.position.set(0, 0.001, 0);
+  shadowPlane.renderOrder = -1;
   scene.add(shadowPlane);
 
   const kartRoot = new Group();
@@ -250,7 +254,7 @@ export function mountKart3D(sectionEl) {
       rimCoolLight.intensity = 2.1;
       rimPinkLight.color.setHex(0xd9166f);
       rimPinkLight.intensity = 2.45;
-      shadowMat.opacity = 0.85;
+      shadowMat.opacity = 0.84;
       renderer.toneMappingExposure = 1.08;
     } else {
       wireMaterial.color.setHex(0x0f172a);
@@ -262,7 +266,7 @@ export function mountKart3D(sectionEl) {
       rimCoolLight.intensity = 0.45;
       rimPinkLight.color.setHex(0x0a3d8f);
       rimPinkLight.intensity = 0.35;
-      shadowMat.opacity = 0.58;
+      shadowMat.opacity = 0.80;
       renderer.toneMappingExposure = 1.12;
     }
     needsRender = true;
