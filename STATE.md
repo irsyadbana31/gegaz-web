@@ -4,7 +4,8 @@
 Based on `cb56c00`. The unfiltered photo fades to white with separate desktop and mobile gradients. Light mode uses the portrait overlap on all screens to keep the kicker legible. The CTA, HUD and typography overrides are local to Home. The floating header and dark rules are unchanged.
 
 - Production build and checks passed. Chromium CDP at 375×812, 768×1024 and 1440×900 showed no console errors or horizontal overflow in either theme. The scrolled Light header was white. Minimum sampled Light hero text contrast was 4.89:1. Local Lighthouse Accessibility scored 100.
-- Desktop and tablet Dark screenshots matched the baseline pixel for pixel. An initial mobile comparison showed different font rendering in the secondary CTA.
+- Desktop and tablet Dark screenshots matched the baseline pixel for pixel. The mobile secondary CTA initially showed a font difference. Repeat captures at 375×812 matched pixel for pixel.
+- Verified b444583 on gegaz-web.pages.dev in both themes at all three widths. Reduced-motion Chromium recorded zero console errors and no horizontal overflow. A separate default-motion cloud browser with WebGL disabled logged Three.js context errors and displayed the fallback photo.
 
 **29 December 2026 · main · Square app icons and channel links**
 
