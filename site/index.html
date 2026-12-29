@@ -132,12 +132,6 @@
                 <path d="M5 12h13M13 6l6 6-6 6"/>
               </svg>
             </a>
-            <a class="story-skip-link" href="#produk">
-              <span data-i18n="storySkip">Lewati</span>
-              <svg class="ui-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
-                <path d="M12 5v13M6 13l6 6 6-6"/>
-              </svg>
-            </a>
           </div>
         </div>
       </div>
@@ -145,6 +139,7 @@
       <div class="story-scroll-track" data-build-story data-cursor="swipe">
         <div class="story-sticky-stage">
           <div class="story-stage-inner">
+            <p class="container cinema-context tabular" data-i18n="cinemaContext">Workshop Cikarang · 01 - 05</p>
             <div class="story-viewport" data-story-viewport>
               <div class="story-horizontal-track" data-story-track>
 
@@ -288,16 +283,19 @@
         <div class="garage-tablist" role="tablist" aria-label="Pilih model gokart GEGAZ" data-i18n-aria="garageTabAria">
           <button type="button" class="garage-tab" role="tab" id="garage-tab-adult" data-garage-tab="0" aria-selected="true" aria-controls="garage-panel" tabindex="0">
             <span class="garage-tab-num tabular">01</span>
+            <span class="garage-tab-short" data-i18n="gShort0">Dewasa</span>
             <span class="garage-tab-name" data-i18n="gTab0">Rental Dewasa</span>
             <span class="garage-tab-meta tabular">200 / 270 cc</span>
           </button>
           <button type="button" class="garage-tab" role="tab" id="garage-tab-cadet" data-garage-tab="1" aria-selected="false" aria-controls="garage-panel" tabindex="-1">
             <span class="garage-tab-num tabular">02</span>
+            <span class="garage-tab-short" data-i18n="gShort1">Cadet</span>
             <span class="garage-tab-name" data-i18n="gTab1">Cadet 160</span>
             <span class="garage-tab-meta tabular">160 cc</span>
           </button>
           <button type="button" class="garage-tab" role="tab" id="garage-tab-racing" data-garage-tab="2" aria-selected="false" aria-controls="garage-panel" tabindex="-1">
             <span class="garage-tab-num tabular">03</span>
+            <span class="garage-tab-short" data-i18n="gShort2">Racing</span>
             <span class="garage-tab-name" data-i18n="gTab2">Racing &amp; Custom</span>
             <span class="garage-tab-meta tabular">OD 32 mm</span>
           </button>
@@ -528,6 +526,7 @@
         facTitle: "Diproduksi langsung di workshop Cikarang",
         facMore: "Profil Pabrik & Arsip",
         storySkip: "Lewati",
+        cinemaContext: "Workshop Cikarang · 01 - 05",
         storySwipeHint: "Geser →",
         storyRailAria: "Tahap produksi 01 sampai 05",
         s1Short: "Potong Pipa",
@@ -557,6 +556,7 @@
         prodPrice: "Mulai dari Rp 35 juta per unit",
         garageTabAria: "Pilih model gokart GEGAZ",
         gTab0: "Rental Dewasa",
+        gShort0: "Dewasa", gShort1: "Cadet", gShort2: "Racing",
         gTab1: "Cadet 160",
         gTab2: "Racing & Custom",
         gSpecLbl1: "Mesin",
@@ -646,6 +646,7 @@
         facTitle: "Built inside our Cikarang workshop",
         facMore: "Factory & Heritage",
         storySkip: "Skip",
+        cinemaContext: "Cikarang workshop · 01 - 05",
         storySwipeHint: "Swipe →",
         storyRailAria: "Production steps 01 to 05",
         s1Short: "Tube Cut",
@@ -675,23 +676,24 @@
         prodPrice: "Starting from IDR 35M per unit",
         garageTabAria: "Select a GEGAZ kart model",
         gTab0: "Adult Rental",
+        gShort0: "Adult", gShort1: "Cadet", gShort2: "Racing",
         gTab1: "Cadet 160",
         gTab2: "Racing & Custom",
         gSpecLbl1: "Engine",
         gSpecLbl2: "Frame & Guard",
         gSpecLbl3: "Weight / Setup",
-        gSpecLbl4: "Starting",
+        gSpecLbl4: "Price",
         g0Tag: "HONDA 200 CC / 270 CC",
         g0s1: "Honda 4-stroke 200 / 270 cc",
         g0s2: "OD 32 mm + HDPE Bumpers",
         g0s3: "135 kg · Hydraulic brake · Deli Tire",
-        g0s4: "Starting from IDR 35M",
+        g0s4: "Starting at IDR 35M",
         gWaCta0: "Get Adult Rental Quote",
         g1Tag: "HONDA 160 CC",
         g1s1: "Honda 4-stroke 160 cc",
         g1s2: "OD 32 mm + HDPE Bumpers",
         g1s3: "Automatic gearbox · Hydraulic brake",
-        g1s4: "Starting from IDR 35M",
+        g1s4: "Starting at IDR 35M",
         gWaCta1: "Get Cadet 160 Quote",
         g2Tag: "OD 32 MM / 1-YEAR WARRANTY",
         g2s1: "Built to track or event spec",
@@ -701,7 +703,7 @@
         gWaCta2: "Discuss Custom Build",
         prod1Alt: "GEGAZ Adult Rental karts powered by Honda 4-stroke engines with HDPE bumpers",
         prod1Name: "Adult Rental Kart",
-        prod1Line: "Honda 4-stroke 200 or 270 cc engine, automatic gearbox, hydraulic brake, HDPE bumpers, Deli Tire tires, 135 kg.",
+        prod1Line: "Honda 4-stroke 200 or 270 cc engine, automatic gearbox, hydraulic brake, HDPE bumpers, Deli Tire, 135 kg.",
         prod2Alt: "Junior drivers operating GEGAZ karts on track along tire barriers",
         prod2Name: "Cadet Kart (Junior)",
         prod2Line: "Honda 4-stroke 160 cc engine, automatic gearbox, hydraulic brake, OD 32 mm frame, and wrap-around HDPE bumpers.",

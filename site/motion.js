@@ -249,6 +249,7 @@ function setupBuildStory() {
     jumpBtns.forEach((btn, i) => {
       if (i === idx) btn.setAttribute("aria-current", "step");
       else btn.removeAttribute("aria-current");
+      btn.classList.toggle("is-complete", i < idx);
       const fill = fills[i];
       if (!fill) return;
       const ratio = i < idx ? 1 : i > idx ? 0 : Math.max(0.08, Math.min(1, localProgress));
@@ -325,8 +326,9 @@ function setupBuildStory() {
             scrollTrigger: {
               trigger: scene,
               containerAnimation: horizTween,
-              start: "left 62%",
-              end: "right 42%",
+              // Finish frame 02 before it settles in the reading position.
+              start: scene.id === "story-step-2" ? "left 78%" : "left 62%",
+              end: scene.id === "story-step-2" ? "left 32%" : "right 42%",
               scrub: 0.25
             }
           });
@@ -484,7 +486,7 @@ function setupInteractiveGarageMotion() {
       gsap.fromTo(incomingImg, { scale: 1.08 }, { scale: 1, duration: 0.62, ease: "power3.out", clearProps: "transform" });
     }
     if (wordmark) {
-      gsap.fromTo(wordmark, { x: next > prev ? 44 : -44, opacity: 0.02 }, { x: 0, opacity: 0.08, duration: 0.5, ease: "power3.out", clearProps: "transform" });
+      gsap.fromTo(wordmark, { x: next > prev ? -28 : 0, opacity: 0.02 }, { x: 0, opacity: 0.5, duration: 0.5, ease: "power3.out", clearProps: "transform" });
     }
     if (hud) {
       gsap.fromTo(hud, { y: 10 }, { y: 0, duration: 0.36, ease: "power2.out", clearProps: "transform" });

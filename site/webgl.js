@@ -47,7 +47,8 @@ vec2 coverUv(vec2 uv, vec2 res, vec2 imgSize, vec2 focus) {
   } else {
     scale.x = screenAspect / imageAspect;
   }
-  vec2 centered = (uv - 0.5) / max(uZoom, 0.01) + 0.5;
+  vec2 origin = vec2(0.5, 0.0); // CSS transform-origin: center bottom
+  vec2 centered = (uv - origin) / max(uZoom, 0.01) + origin;
   vec2 mapped = (centered - focus) * scale + focus;
   return clamp(mapped, 0.002, 0.998);
 }
@@ -129,7 +130,7 @@ export function mountHeroWebGL(heroSection) {
 
   function getTargetDpr() {
     const raw = window.devicePixelRatio || 1;
-    return window.innerWidth <= 768 ? Math.min(raw, 1) : Math.min(raw, 1.5);
+    return Math.min(raw, 1.5);
   }
 
   renderer.setPixelRatio(getTargetDpr());
@@ -150,7 +151,7 @@ export function mountHeroWebGL(heroSection) {
     uTexture: { value: null },
     uResolution: { value: new Vector2(heroSection.clientWidth || 1280, heroSection.clientHeight || 720) },
     uImageSize: { value: new Vector2(img.naturalWidth || 1200, img.naturalHeight || 663) },
-    uFocus: { value: new Vector2(0.5, window.innerWidth <= 639 ? 0.5 : 0.38) },
+    uFocus: { value: new Vector2() },
     uMouse: { value: new Vector2(0.5, 0.5) },
     uMouseVel: { value: new Vector2(0, 0) },
     uSpeed: { value: 0 },
@@ -173,9 +174,8 @@ export function mountHeroWebGL(heroSection) {
   const lastMouse = new Vector2(0.5, 0.5);
   let targetScrollVel = 0;
   let lastScrollY = window.scrollY;
-  let startZoom = document.documentElement.classList.contains("has-intro") ? 1.12 : 1.0;
-  let targetZoom = 1.0;
-  uniforms.uZoom.value = startZoom;
+  let targetZoom = 1;
+  let prevTime = performance.now();
   let lastInteraction = 0;
   let slowFrameCount = 0;
   let lastRenderAt = 0;
@@ -191,30 +191,44 @@ export function mountHeroWebGL(heroSection) {
 
   function resize() {
     if (disposed || !renderer) return;
-    const w = Math.max(1, heroSection.clientWidth);
-    const h = Math.max(1, heroSection.clientHeight);
+    const w = Math.max(1, canvas.clientWidth);
+    const h = Math.max(1, canvas.clientHeight);
     renderer.setPixelRatio(getTargetDpr());
     renderer.setSize(w, h, false);
     uniforms.uResolution.value.set(w, h);
-    uniforms.uFocus.value.set(0.5, window.innerWidth <= 639 ? 0.5 : 0.38);
+    // CSS object-position uses a top origin. Texture UVs start at the bottom.
+    const style = getComputedStyle(img);
+    const [x, y] = style.objectPosition.split(" ").map(parseFloat);
+    uniforms.uFocus.value.set(x / 100, 1 - y / 100);
+    const nextZoom = Number(style.getPropertyValue("--hero-zoom")) || 1;
+    uniforms.uZoom.value *= nextZoom / targetZoom;
+    targetZoom = nextZoom;
     if (uniforms.uTexture.value) {
       renderer.render(scene, camera);
     }
   }
 
-  function bindTexture() {
-    if (disposed || !img.complete || img.naturalWidth === 0) return false;
-    const natW = img.naturalWidth;
-    const natH = img.naturalHeight;
-    const srcCanvas = document.createElement("canvas");
-    srcCanvas.width = natW;
-    srcCanvas.height = natH;
-    const ctx2d = srcCanvas.getContext("2d");
-    if (ctx2d) {
-      ctx2d.drawImage(img, 0, 0, natW, natH);
+  let sourceUrl;
+  async function bindTexture() {
+    if (disposed || !img.complete || !img.naturalWidth || img.currentSrc === sourceUrl) return;
+    const url = sourceUrl = img.currentSrc;
+    // A responsive img reports CSS dimensions. Upload the decoded bitmap at
+    // its true pixel size so the GPU allocation matches the selected source.
+    let bitmap;
+    try {
+      bitmap = await createImageBitmap(img, { imageOrientation: "flipY" });
+    } catch {
+      heroSection.classList.remove("is-webgl-ready");
+      return;
     }
-    if (texture) texture.dispose();
-    texture = new Texture(ctx2d ? srcCanvas : img);
+    if (disposed || url !== img.currentSrc) {
+      bitmap.close();
+      return;
+    }
+    texture?.image.close();
+    texture?.dispose();
+    texture = new Texture(bitmap);
+    texture.flipY = false;
     texture.colorSpace = SRGBColorSpace;
     texture.minFilter = LinearFilter;
     texture.magFilter = LinearFilter;
@@ -223,7 +237,7 @@ export function mountHeroWebGL(heroSection) {
     texture.generateMipmaps = false;
     texture.needsUpdate = true;
     uniforms.uTexture.value = texture;
-    uniforms.uImageSize.value.set(natW, natH);
+    uniforms.uImageSize.value.set(bitmap.width, bitmap.height);
     resize();
     heroSection.classList.add("is-webgl-ready");
     if (!isSoftwareRenderer) wakeLoop();
@@ -231,12 +245,11 @@ export function mountHeroWebGL(heroSection) {
   }
 
   const onImgLoad = () => { bindTexture(); };
-  if (!bindTexture()) {
-    img.addEventListener("load", onImgLoad, { once: true });
-  }
+  img.addEventListener("load", onImgLoad);
+  bindTexture();
 
   const onPointerMove = (e) => {
-    const rect = heroSection.getBoundingClientRect();
+    const rect = canvas.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
     const nx = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
     const ny = Math.max(0, Math.min(1, 1 - (e.clientY - rect.top) / rect.height));
@@ -253,13 +266,11 @@ export function mountHeroWebGL(heroSection) {
 
   const onIntroExit = () => {
     if (isSoftwareRenderer) {
-      uniforms.uZoom.value = 1.0;
-      targetZoom = 1.0;
+      uniforms.uZoom.value = targetZoom;
       if (uniforms.uTexture.value) renderer.render(scene, camera);
       return;
     }
-    uniforms.uZoom.value = 1.12;
-    targetZoom = 1.0;
+    uniforms.uZoom.value = targetZoom * 1.12;
     wakeLoop();
   };
 
@@ -291,7 +302,7 @@ export function mountHeroWebGL(heroSection) {
   let ro = null;
   if ("ResizeObserver" in window) {
     ro = new ResizeObserver(resize);
-    ro.observe(heroSection);
+    ro.observe(canvas);
   }
 
   heroSection.addEventListener("pointermove", onPointerMove, { passive: true });
@@ -301,7 +312,6 @@ export function mountHeroWebGL(heroSection) {
   document.addEventListener("visibilitychange", onVisChange);
   canvas.addEventListener("webglcontextlost", onContextLost);
 
-  let prevTime = performance.now();
   function tick(now) {
     rafId = 0;
     if (disposed || !inView || !tabVisible || !uniforms.uTexture.value) return;
@@ -366,6 +376,7 @@ export function mountHeroWebGL(heroSection) {
       canvas.removeEventListener("webglcontextlost", onContextLost);
       io?.disconnect();
       ro?.disconnect();
+      texture?.image.close();
       texture?.dispose();
       geometry?.dispose();
       material?.dispose();

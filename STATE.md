@@ -1,5 +1,16 @@
 # GEGAZ Karting | Handover and verification ledger
 
+**29 December 2026 · main · Stage 3.1 | Hero framing and iPhone polish**
+
+Based on `b0049af`. The Home hero reserves space for copy and the HUD before sizing the image. The WebGL shader and fallback share the crop, bottom zoom origin and responsive focus. Decoded image bitmaps keep the mobile texture at source resolution. DPR is capped at 1.5. The floating header fades to transparent, and the header and HUD account for the safe area.
+
+The Garage wordmark has its own row above the photos. Phone tabs have three equal columns and bilingual short labels. Adult Rental has a tighter crop and dark-theme sky vignette. The desktop cinema keeps the workshop label and Skip control in the pin, dims completed steps and finishes the second wipe before the centered reading position. The swipe deck omits Skip. Portrait shipping photos use 4:3. English price and Deli Tire wording were cleaned up, including the Products copy.
+
+- Production build and check passed. Five routes had zero duplicate photo stems or detected English localization leaks. The six prohibited tokens had zero matches in site HTML, CSS and JS source, built HTML and built CSS.
+- Chromium CDP passed all 12 Home combinations (1440x900, 980x2180 and 375x812, light/dark, ID/EN). Playwright WebKit passed all four combinations with the iPhone 15 Pro profile (393x852 at 3x). WebGL initialized in all 16, with no horizontal overflow, clipped tabs or runtime errors. Checked Garage switching and keyboard focus, desktop frame 02, swipe navigation and reduced-motion fallback. A separate Chromium run verified 59px top and 34px bottom insets, then switched portrait sizes. These were browser simulations.
+- [Seven reviewed WebP captures](anti-slop/stage3-1-2026-12-29/) cover the Home hero, cinema, Garage and full portrait pages.
+- Local Lighthouse 13.9.1 on the production Home build (performance / accessibility / best practices / SEO) measured 76/100/100/100 mobile, LCP 1883 ms, and 99/100/100/100 desktop, LCP 607 ms. Mobile blocking time reached 1030 ms, including WebGL initialization. These are local lab measurements before the Pages rollout.
+
 **29 December 2026 · main · Stage 3 - Paket A (Awwwards WebGL Hero, Horizontal Cinema & Anti-Boxy Elevation)**
 
 Built on `3a3ee69` across `site/` (installing `three` via `npm` and bundling locally with Vite, zero CDN; inner routes `/products`, `/business-package`, `/factory`, `/contact`, and `/404` preserved intact):
