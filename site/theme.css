@@ -1385,6 +1385,334 @@ button {
   }
 }
 
+/* Scroll-Driven 3D Kart Architecture Stage (Dual-Theme Light & Dark Studio Parity) */
+.kart3d-section {
+  background-color: var(--bg-canvas);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.kart3d-head {
+  align-items: flex-end;
+}
+
+.kart3d-eyebrow {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #BE1260;
+}
+
+:root[data-theme="dark"] .kart3d-eyebrow {
+  color: var(--spot-marker);
+}
+
+.kart3d-step-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kart3d-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+
+.kart3d-pill:hover,
+.kart3d-pill:focus-visible {
+  border-color: var(--text-primary);
+  color: var(--text-primary);
+}
+
+.kart3d-pill[aria-current="step"] {
+  background-color: var(--cta-bg);
+  border-color: var(--cta-bg);
+  color: var(--cta-text);
+}
+
+.kart3d-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr);
+  gap: 32px 44px;
+  align-items: start;
+}
+
+.kart3d-stage-col {
+  position: sticky;
+  top: 96px;
+  z-index: 2;
+}
+
+.kart3d-stage-box {
+  position: relative;
+  width: 100%;
+  height: clamp(420px, 66svh, 600px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: radial-gradient(ellipse 80% 62% at 50% 72%, #FFFFFF 0%, #F5F5F0 68%, #ECECE6 100%);
+  overflow: hidden;
+  user-select: none;
+}
+
+:root[data-theme="dark"] .kart3d-stage-box {
+  background: radial-gradient(ellipse 76% 62% at 50% 68%, #12213B 0%, #0A1527 56%, #08111F 100%);
+}
+
+.kart3d-fallback-img,
+.kart3d-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.kart3d-fallback-img {
+  object-fit: cover;
+  object-position: center;
+  transition: opacity 360ms var(--ease-out);
+}
+
+.kart3d-canvas {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 420ms var(--ease-out);
+}
+
+.kart3d-section.is-3d-ready .kart3d-canvas {
+  opacity: 1;
+}
+
+.kart3d-section.is-3d-ready .kart3d-fallback-img {
+  opacity: 0;
+}
+
+.kart3d-hud-top {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  right: 16px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  pointer-events: none;
+}
+
+.kart3d-mode-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background-color: rgba(255, 255, 255, 0.88);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+}
+
+:root[data-theme="dark"] .kart3d-mode-badge {
+  background-color: rgba(8, 17, 31, 0.82);
+  border-color: rgba(248, 250, 252, 0.16);
+}
+
+.kart3d-progress-track {
+  flex: 0 1 140px;
+  height: 3px;
+  background-color: var(--border-subtle);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.kart3d-progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: var(--spot-marker);
+  transform-origin: left;
+  transform: scaleX(0.08);
+}
+
+.kart3d-disclaimer {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 12px;
+  z-index: 3;
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background-color: rgba(255, 255, 255, 0.84);
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.4;
+  max-width: fit-content;
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+}
+
+:root[data-theme="dark"] .kart3d-disclaimer {
+  background-color: rgba(8, 17, 31, 0.78);
+  color: #CBD5E1;
+}
+
+.kart3d-chapters {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-block: 12px 24px;
+}
+
+.kart3d-chapter {
+  min-height: clamp(230px, 42svh, 340px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: 26px 24px;
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  transition: border-color 220ms var(--ease-out), background-color 220ms var(--ease-out), opacity 220ms var(--ease-out);
+}
+
+.kart3d-chapter.is-active {
+  border-color: var(--border-control);
+  border-left: 3px solid var(--spot-marker);
+}
+
+.kart3d-ch-tag {
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--spot-marker);
+}
+
+.kart3d-ch-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.18;
+  color: var(--text-primary);
+}
+
+.kart3d-ch-body {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.62;
+  color: var(--text-secondary);
+}
+
+.kart3d-ch-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin-top: 8px;
+}
+
+@media (max-width: 1023px), (orientation: portrait) and (max-width: 1180px) {
+  .kart3d-layout {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .kart3d-stage-col {
+    position: sticky;
+    top: 66px;
+    z-index: 6;
+    background-color: var(--bg-canvas);
+    padding-bottom: 6px;
+  }
+
+  .kart3d-stage-box {
+    height: clamp(260px, 42svh, 380px);
+  }
+
+  .kart3d-chapters {
+    gap: 14px;
+    padding-block: 4px 12px;
+  }
+
+  .kart3d-chapter {
+    min-height: auto;
+    padding: 20px 18px;
+  }
+}
+
+@media (max-width: 680px) {
+  .kart3d-head {
+    align-items: flex-start;
+  }
+
+  .kart3d-step-pills {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .kart3d-hud-top {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+  }
+
+  .kart3d-progress-track {
+    flex: 0 1 84px;
+  }
+
+  .kart3d-disclaimer {
+    left: 10px;
+    right: 10px;
+    bottom: 8px;
+    font-size: 11px;
+  }
+
+  .kart3d-ch-actions .btn-primary {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kart3d-canvas,
+  .kart3d-progress-track {
+    display: none;
+  }
+
+  .kart3d-fallback-img {
+    opacity: 1 !important;
+  }
+
+  .kart3d-chapter {
+    min-height: auto;
+    transition: none;
+  }
+}
+
 /* Shared index/title/body tokens used on inner pages (/products, /business-package, /factory) */
 .pillar-idx {
   font-family: var(--font-display);

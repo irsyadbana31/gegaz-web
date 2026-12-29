@@ -28,7 +28,7 @@ async function prepareMedia(source) {
   const sets = new Map();
   const images = new Set([...source.matchAll(/(?:src|href|srcset)="(\/images\/[^"]+\.webp)"/g)].map(m => m[1]));
   for (const url of images) {
-    if (!/^\/images\/(hero|factory|chassis-parts|shipping|circuit|logo|clients)\/[\w.-]+\.webp$/.test(url)
+    if (!/^\/images\/(hero|factory|chassis-parts|shipping|circuit|logo|clients|models)\/[\w.-]+\.webp$/.test(url)
       || /\/(3419|4114)-|Logo_Master/.test(url)) throw Error('Unapproved image ' + url);
     const input = 'public' + url;
     mkdirSync(dirname(output + url), { recursive: true });
@@ -71,8 +71,9 @@ export default defineConfig(async ({ isPreview }) => {
   for (const file of [
     '_headers', 'og-cover.jpg', 'site.webmanifest', 'favicon.ico',
     'favicon-32x32.png', 'favicon-48x48.png', 'apple-touch-icon.png',
-    'icon-192.png', 'icon-512.png'
+    'icon-192.png', 'icon-512.png', 'models/gegaz-kart.glb'
   ]) {
+    mkdirSync(dirname(output + '/' + file), { recursive: true });
     copyFileSync('public/' + file, output + '/' + file);
   }
   writeFileSync(output + '/robots.txt', 'User-agent: *\nAllow: /\nSitemap: ' + origin + '/sitemap.xml\n');

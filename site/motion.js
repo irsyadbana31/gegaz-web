@@ -91,6 +91,127 @@ function setupHeroWebGL() {
   });
 }
 
+// Lazy-loaded Scroll-Driven 3D Kart Architecture stage (fetches kart3d.js + .glb ONLY within 600px of viewport)
+function setupKart3D() {
+  const section = document.querySelector("[data-kart3d]");
+  if (!section || reduced.matches) return;
+
+  const chaptersWrap = section.querySelector("[data-kart3d-chapters]");
+  const chapters = [...section.querySelectorAll("[data-kart3d-chapter]")];
+  const pills = [...section.querySelectorAll("[data-kart3d-jump]")];
+  const badgeEl = section.querySelector("#kart3d-mode-badge");
+  const fillEl = section.querySelector("#kart3d-progress-fill");
+  if (!chaptersWrap || !chapters.length) return;
+
+  let kart3d = null;
+  let cancelled = false;
+  let loadStarted = false;
+  let currentChapter = 0;
+  let latestProgress = 0;
+
+  function syncBadgeText(idx) {
+    if (!badgeEl) return;
+    const key = "k3Badge" + idx;
+    badgeEl.dataset.i18n = key;
+    const lang = document.documentElement.lang === "en" ? "en" : "id";
+    const copy = window.GEGAZ_PAGE_COPY?.[lang];
+    if (copy && copy[key]) badgeEl.textContent = copy[key];
+  }
+
+  function setChapterUI(progress) {
+    latestProgress = Math.max(0, Math.min(1, progress));
+    if (fillEl) fillEl.style.transform = "scaleX(" + Math.max(0.06, latestProgress) + ")";
+    const idx = Math.min(chapters.length - 1, Math.floor(latestProgress * chapters.length));
+    if (idx !== currentChapter) {
+      currentChapter = idx;
+      chapters.forEach((ch, i) => ch.classList.toggle("is-active", i === idx));
+      pills.forEach((pill, i) => {
+        if (i === idx) pill.setAttribute("aria-current", "step");
+        else pill.removeAttribute("aria-current");
+      });
+      syncBadgeText(idx);
+    }
+    section.setAttribute("data-kart3d-chapter-active", String(currentChapter));
+    if (kart3d) kart3d.setProgress(latestProgress);
+  }
+
+  function startLoad() {
+    if (loadStarted || cancelled || reduced.matches) return;
+    loadStarted = true;
+    import("./kart3d.js")
+      .then(({ mountKart3D }) => {
+        if (cancelled || reduced.matches) return;
+        kart3d = mountKart3D(section);
+        if (kart3d) kart3d.setProgress(latestProgress, true);
+      })
+      .catch(() => {});
+  }
+
+  // Only fetch 3D chunk + GLB when within 600px of viewport (zero Hero LCP impact)
+  let loadIO = null;
+  if ("IntersectionObserver" in window) {
+    loadIO = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          loadIO.disconnect();
+          loadIO = null;
+          startLoad();
+        }
+      },
+      { rootMargin: "600px 0px" }
+    );
+    loadIO.observe(section);
+  } else {
+    startLoad();
+  }
+
+  const st = ScrollTrigger.create({
+    trigger: chaptersWrap,
+    start: "top 58%",
+    end: "bottom 58%",
+    scrub: 0.6,
+    invalidateOnRefresh: true,
+    onUpdate: (self) => {
+      setChapterUI(self.progress);
+    }
+  });
+
+  const pillHandlers = pills.map((pill, idx) => {
+    const onClick = () => {
+      startLoad();
+      const targetChapter = chapters[idx];
+      if (!targetChapter) return;
+      const offset = window.innerWidth <= 1023 ? -Math.round(window.innerHeight * 0.44 + 72) : -140;
+      if (lenis) {
+        lenis.scrollTo(targetChapter, { offset });
+      } else {
+        const y = Math.max(0, targetChapter.getBoundingClientRect().top + window.scrollY + offset);
+        window.scrollTo({ top: y, behavior: "smooth" });
+      }
+      setChapterUI(idx / Math.max(1, chapters.length - 1));
+    };
+    pill.addEventListener("click", onClick);
+    return () => pill.removeEventListener("click", onClick);
+  });
+
+  const onLangChange = () => syncBadgeText(currentChapter);
+  document.addEventListener("gegaz:langchange", onLangChange);
+  setChapterUI(0);
+
+  activeCleanups.push(() => {
+    cancelled = true;
+    loadIO?.disconnect();
+    loadIO = null;
+    st.kill();
+    pillHandlers.forEach((off) => off());
+    document.removeEventListener("gegaz:langchange", onLangChange);
+    if (kart3d) {
+      kart3d.dispose();
+      kart3d = null;
+    }
+  });
+}
+
 // Choreographed Hero entrance synced with preloader exit (or immediate on repeat visit)
 function runHeroEntrance() {
   const hero = document.querySelector(".hero-cinema");
@@ -858,6 +979,7 @@ function enableKinetic() {
     setupHeroWebGL();
     runHeroEntrance();
     setupKineticRibbon();
+    setupKart3D();
     setupBuildStory();
     setupInteractiveGarageMotion();
     setupMotorsportCursor();

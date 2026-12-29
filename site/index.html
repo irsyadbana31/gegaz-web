@@ -118,6 +118,82 @@
       </div>
     </section>
 
+    <section class="section kart3d-section" id="arsitektur-kart" data-kart3d aria-labelledby="kart3d-title">
+      <div class="container">
+        <div class="section-head kart3d-head">
+          <div class="datum-rule">
+            <span class="kart3d-eyebrow tabular" data-i18n="k3Eyebrow">ARSITEKTUR KART · CAD 3D</span>
+            <h2 class="section-h2" id="kart3d-title" data-i18n="k3Title">Arsitektur Gokart GEGAZ</h2>
+          </div>
+          <div class="kart3d-step-pills" role="group" aria-label="Pilih sudut arsitektur 3D" data-i18n-aria="k3RailAria">
+            <button type="button" class="kart3d-pill" data-kart3d-jump="0" aria-current="step"><span class="tabular">01</span></button>
+            <button type="button" class="kart3d-pill" data-kart3d-jump="1"><span class="tabular">02</span></button>
+            <button type="button" class="kart3d-pill" data-kart3d-jump="2"><span class="tabular">03</span></button>
+            <button type="button" class="kart3d-pill" data-kart3d-jump="3"><span class="tabular">04</span></button>
+          </div>
+        </div>
+
+        <div class="kart3d-layout">
+          <div class="kart3d-stage-col">
+            <div class="kart3d-stage-box" data-kart3d-stage>
+              <img
+                class="kart3d-fallback-img"
+                src="/images/models/gegaz-kart-fallback.webp"
+                sizes="(max-width: 1023px) 100vw, 62vw"
+                alt="Visual arsitektur 3D gokart rental GEGAZ rangka OD 32 mm, bemper keliling HDPE, dan mesin Honda 4-tak"
+                data-i18n-alt="k3FallbackAlt"
+                width="1280"
+                height="800"
+                loading="lazy"
+                decoding="async"
+              >
+              <canvas class="kart3d-canvas" id="kart3d-canvas" aria-hidden="true"></canvas>
+              <div class="kart3d-hud-top" aria-hidden="true">
+                <span class="kart3d-mode-badge tabular" id="kart3d-mode-badge" data-i18n="k3Badge0">01 / BLUEPRINT -> SOLID</span>
+                <span class="kart3d-progress-track"><span class="kart3d-progress-fill" id="kart3d-progress-fill"></span></span>
+              </div>
+              <p class="kart3d-disclaimer" data-i18n="k3Disclaimer">Visual arsitektur CAD · unit produksi aktual mengikuti spesifikasi pesanan.</p>
+            </div>
+          </div>
+
+          <div class="kart3d-chapters" data-kart3d-chapters>
+            <article class="kart3d-chapter is-active" data-kart3d-chapter="0" id="kart3d-ch-1">
+              <span class="kart3d-ch-tag tabular" data-i18n="k3Ch1Tag">01 / SASIS OD 32 MM</span>
+              <h3 class="kart3d-ch-title" data-i18n="k3Ch1Title">Rangka pipa OD 32 mm di jig internal</h3>
+              <p class="kart3d-ch-body tabular" data-i18n="k3Ch1Body">Rangka pipa OD 32 mm dilas di jig internal Cikarang, bergaransi rangka 1 tahun.</p>
+            </article>
+
+            <article class="kart3d-chapter" data-kart3d-chapter="1" id="kart3d-ch-2">
+              <span class="kart3d-ch-tag tabular" data-i18n="k3Ch2Tag">02 / BEMPER KELILING HDPE</span>
+              <h3 class="kart3d-ch-title" data-i18n="k3Ch2Title">Proteksi benturan lintasan harian</h3>
+              <p class="kart3d-ch-body tabular" data-i18n="k3Ch2Body">Pelindung bemper keliling HDPE untuk menahan benturan operasional lintasan rental harian.</p>
+            </article>
+
+            <article class="kart3d-chapter" data-kart3d-chapter="2" id="kart3d-ch-3">
+              <span class="kart3d-ch-tag tabular" data-i18n="k3Ch3Tag">03 / MESIN HONDA &amp; AXLE 30 MM</span>
+              <h3 class="kart3d-ch-title" data-i18n="k3Ch3Title">Drivetrain 4-tak &amp; velg internal</h3>
+              <p class="kart3d-ch-body tabular" data-i18n="k3Ch3Body">Mesin Honda 4-tak 200 / 270 cc, gearbox matic, rem hidrolik, axle 30 mm, dan velg aluminium internal.</p>
+            </article>
+
+            <article class="kart3d-chapter" data-kart3d-chapter="3" id="kart3d-ch-4">
+              <span class="kart3d-ch-tag tabular" data-i18n="k3Ch4Tag">04 / SIAP ARMADA RENTAL</span>
+              <h3 class="kart3d-ch-title" data-i18n="k3Ch4Title">Kapasitas 50 unit/bulan dari Sertajaya</h3>
+              <p class="kart3d-ch-body tabular" data-i18n="k3Ch4Body">Kapasitas 50 unit/bulan dari workshop Sertajaya, mulai dari Rp 35 juta per unit.</p>
+              <div class="kart3d-ch-actions">
+                <a class="btn-primary" data-cursor="quote" data-wa="general" href="https://wa.me/6281511977397?text=Halo%20GEGAZ%20Karting%2C%20saya%20ingin%20menanyakan%20informasi%20unit%20dan%20penawaran%20harga." target="_blank" rel="noopener noreferrer" data-i18n="headerCta">Minta Penawaran</a>
+                <a class="action-link" data-cursor="explore" href="/products">
+                  <span data-i18n="viewFullSpec">Lihat Spek Lengkap</span>
+                  <svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                    <path d="M5 12h13M13 6l6 6-6 6"/>
+                  </svg>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section section-stone build-story-section" id="galeri-pabrik" aria-labelledby="build-story-title">
       <div class="container">
         <div class="section-head story-section-head">
@@ -523,6 +599,27 @@
         p2Body: "Pengadaan armada mulai 10 unit, safety gear, paket suku cadang, konsultasi desain dan konstruksi trek, plus panduan operasional dan pemasaran.",
         p3Title: "Armada event & suku cadang",
         p3Body: "Pembangunan armada skala event korporat (termasuk pasokan untuk PT Honda Prospect Motor) serta suplai suku cadang langsung dari Sertajaya.",
+        k3Eyebrow: "ARSITEKTUR KART · CAD 3D",
+        k3Title: "Arsitektur Gokart GEGAZ",
+        k3RailAria: "Pilih sudut arsitektur 3D",
+        k3FallbackAlt: "Visual arsitektur 3D gokart rental GEGAZ rangka OD 32 mm, bemper keliling HDPE, dan mesin Honda 4-tak",
+        k3Disclaimer: "Visual arsitektur CAD · unit produksi aktual mengikuti spesifikasi pesanan.",
+        k3Badge0: "01 / BLUEPRINT -> SOLID",
+        k3Badge1: "02 / PROTEKSI HDPE",
+        k3Badge2: "03 / DRIVETRAIN & AXLE",
+        k3Badge3: "04 / OVERVIEW ARMADA",
+        k3Ch1Tag: "01 / SASIS OD 32 MM",
+        k3Ch1Title: "Rangka pipa OD 32 mm di jig internal",
+        k3Ch1Body: "Rangka pipa OD 32 mm dilas di jig internal Cikarang, bergaransi rangka 1 tahun.",
+        k3Ch2Tag: "02 / BEMPER KELILING HDPE",
+        k3Ch2Title: "Proteksi benturan lintasan harian",
+        k3Ch2Body: "Pelindung bemper keliling HDPE untuk menahan benturan operasional lintasan rental harian.",
+        k3Ch3Tag: "03 / MESIN HONDA & AXLE 30 MM",
+        k3Ch3Title: "Drivetrain 4-tak & velg internal",
+        k3Ch3Body: "Mesin Honda 4-tak 200 / 270 cc, gearbox matic, rem hidrolik, axle 30 mm, dan velg aluminium internal.",
+        k3Ch4Tag: "04 / SIAP ARMADA RENTAL",
+        k3Ch4Title: "Kapasitas 50 unit/bulan dari Sertajaya",
+        k3Ch4Body: "Kapasitas 50 unit/bulan dari workshop Sertajaya, mulai dari Rp 35 juta per unit.",
         facTitle: "Diproduksi langsung di workshop Cikarang",
         facMore: "Profil Pabrik & Arsip",
         storySkip: "Lewati",
@@ -643,6 +740,27 @@
         p2Body: "Fleet supply starting at 10 karts, safety gear, spare parts, track design and build guidance, plus operations and marketing manuals.",
         p3Title: "Event fleets & spare parts",
         p3Body: "Corporate event fleets (including builds for PT Honda Prospect Motor) plus direct spare parts support from our Sertajaya floor.",
+        k3Eyebrow: "KART ARCHITECTURE · 3D CAD",
+        k3Title: "GEGAZ Kart Architecture",
+        k3RailAria: "Select 3D architecture angle",
+        k3FallbackAlt: "3D CAD architecture visual of GEGAZ rental kart with OD 32 mm frame, wrap-around HDPE bumper, and Honda 4-stroke engine",
+        k3Disclaimer: "CAD architecture visual · production units follow ordered specification.",
+        k3Badge0: "01 / BLUEPRINT -> SOLID",
+        k3Badge1: "02 / HDPE PROTECTION",
+        k3Badge2: "03 / DRIVETRAIN & AXLE",
+        k3Badge3: "04 / FLEET OVERVIEW",
+        k3Ch1Tag: "01 / OD 32 MM CHASSIS",
+        k3Ch1Title: "OD 32 mm frame on our in-house jig",
+        k3Ch1Body: "OD 32 mm tubular steel frame welded on our Cikarang jig, backed by a 1-year frame warranty.",
+        k3Ch2Tag: "02 / WRAP-AROUND HDPE BUMPER",
+        k3Ch2Title: "Engineered for daily track impacts",
+        k3Ch2Body: "Full wrap-around HDPE bumper guard engineered for daily rental track impacts.",
+        k3Ch3Tag: "03 / HONDA ENGINE & 30 MM AXLE",
+        k3Ch3Title: "4-stroke drivetrain & in-house rims",
+        k3Ch3Body: "Honda 4-stroke 200 / 270 cc engine, automatic gearbox, hydraulic brake, 30 mm axle, and in-house aluminum rims.",
+        k3Ch4Tag: "04 / FLEET-READY PRODUCTION",
+        k3Ch4Title: "50 units/month capacity from Sertajaya",
+        k3Ch4Body: "50 units/month capacity from our Sertajaya workshop, starting from IDR 35M per unit.",
         facTitle: "Built inside our Cikarang workshop",
         facMore: "Factory & Heritage",
         storySkip: "Skip",
